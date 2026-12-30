@@ -1,0 +1,19 @@
+Mostrar os sinais do HTML
+O < começa uma marca e o & começa um código. Para mostrar esses sinais, escreva o código deles:
+
+  &lt;     mostra <
+  &gt;     mostra >
+  &amp;    mostra &
+  &quot;   mostra "
+
+Então, para mostrar a marca <em>, escreve-se:
+
+  <p>A marca &lt;em&gt; dá ênfase.</p>
+
+Os nomes vêm do inglês: lt é "menor que" e gt é "maior que".
+
+Existem códigos para outros sinais, como &copy; para o ©. Com o charset utf-8, no começo da página, você também pode escrever o © direto, e os acentos também.
+
+O strong diz que o trecho é importante, e o em dá ênfase. O navegador os mostra em negrito e em itálico.
+
+Onde se erra: achar que o sinal sozinho dá no mesmo. Um < seguido de espaço costuma aparecer, mas colado em uma letra ele vira uma marca, e o texto some sem aviso.

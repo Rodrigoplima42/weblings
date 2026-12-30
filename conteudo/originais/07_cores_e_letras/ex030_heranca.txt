@@ -1,0 +1,40 @@
+O que os filhos herdam
+
+A cor e a letra do bloco passam para o que está dentro dele, menos para o link, o campo e o botão, que têm os seus próprios.
+
+- O link fica da cor do texto em volta, qualquer que seja ela.
+- O campo e o botão usam a mesma letra e o mesmo tamanho do bloco.
+- A borda do bloco não passa para ninguém: já está certo.
+
+Não repita a cor nem o tamanho: peça para herdar.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <section class="contato">
+    <h2>Fale com a gente</h2>
+    <p>Ou leia as <a href="#duvidas">dúvidas comuns</a>.</p>
+    <input aria-label="Mensagem" value="Oi!">
+    <button>Mandar</button>
+  </section>
+</body>
+</html>
+=== estilo.css ===
+.contato {
+  padding: 16px;
+  border: 2px solid #5b2a86;
+  color: #5b2a86;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.contato a {
+  color: blue;
+}

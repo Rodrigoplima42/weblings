@@ -1,0 +1,46 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitura</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Clube de leitura</h1>
+  <p class="cartao">Este mês: Vidas Secas. <a href="#inscricao">Inscreva-se</a>.</p>
+  <input aria-label="Seu nome" placeholder="Seu nome">
+</body>
+</html>
+=== estilo.css ===
+:root {
+  color-scheme: light dark;
+  --fundo: #ffffff;
+  --letra: #1d2733;
+  --cartao: #eef2f7;
+  --link: #223f78;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #121920;
+    --letra: #e4ebf1;
+    --cartao: #1f2a35;
+    --link: #9cc4ff;
+  }
+}
+
+body {
+  background: var(--fundo);
+  color: var(--letra);
+}
+
+.cartao {
+  padding: 16px;
+  background: var(--cartao);
+}
+
+a {
+  color: var(--link);
+}

@@ -1,0 +1,43 @@
+Mandar um voto
+
+O voto devia ser mandado para votos.json, e só uma vez, mesmo com dois cliques seguidos. O que chega lá está vazio.
+
+- O pedido usa o método POST e leva um JSON com o nome: {"nome":"Quati"}.
+- Ele avisa que é um JSON, no cabeçalho Content-Type.
+- Dois cliques seguidos mandam um voto só.
+- No fim, aparece "Obrigado! Você votou em Quati".
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mascote</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <form id="votar">
+    <label>Mascote <input name="nome" value="Quati" required></label>
+    <button>Votar</button>
+  </form>
+  <p id="aviso" role="status"></p>
+</body>
+</html>
+=== script.js ===
+const formulario = document.querySelector("#votar");
+const aviso = document.querySelector("#aviso");
+const botao = formulario.querySelector("button");
+
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const nome = formulario.elements.nome.value;
+
+  const resposta = await fetch("votos.json", {
+    method: "GET",
+    data: { nome },
+  });
+  aviso.textContent = resposta.ok ? `Obrigado! Você votou em ${nome}` : "Não consegui votar.";
+});
+=== votos.json ===
+[]

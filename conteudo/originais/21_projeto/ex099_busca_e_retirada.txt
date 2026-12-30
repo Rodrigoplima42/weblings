@@ -1,0 +1,168 @@
+Projeto, passo 7: achar e retirar
+
+O HTML ganhou um campo de busca e um aviso escondido. Faça os dois funcionarem, e ponha um botão "Retirar" em cada oferta.
+
+- A busca olha o nome e o tipo, sem ligar para maiúsculas nem acentos. A função simples já está pronta para isso.
+- Sem nenhum resultado, o aviso aparece. Com resultado, ele some.
+- "Retirar" tira só aquela oferta, também durante uma busca, e a busca continua valendo.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mural de trocas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Mural de trocas</h1>
+    <a href="#oferecer">Oferecer algo</a>
+  </header>
+  <main>
+    <section>
+      <h2>No mural</h2>
+      <label>Buscar <input id="busca" type="search"></label>
+      <ul id="ofertas"></ul>
+      <p id="vazio" hidden>Nada no mural com esse nome.</p>
+    </section>
+    <section id="oferecer">
+      <h2>Oferecer algo</h2>
+      <form id="nova">
+        <p>
+          <label for="nome">O que é</label>
+          <input id="nome" name="nome" required maxlength="40">
+        </p>
+        <p>
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Escolha</option>
+            <option>Livro</option>
+            <option>Planta</option>
+            <option>Ferramenta</option>
+          </select>
+        </p>
+        <p>
+          <label for="dono">Seu nome</label>
+          <input id="dono" name="dono" required>
+        </p>
+        <button>Pôr no mural</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>Feito pelos vizinhos da Rua do Sol.</p>
+  </footer>
+</body>
+</html>
+=== estilo.css ===
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --marca: #17624a;
+  --fundo: #ffffff;
+  --letra: #1d2733;
+  --cartao: #eef5e6;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--letra);
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  padding: 12px 16px;
+  background: var(--marca);
+  color: white;
+}
+
+header a {
+  color: inherit;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+#ofertas {
+  padding: 0;
+  list-style: none;
+}
+
+#ofertas li {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--cartao);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#ofertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fundo: #121920;
+    --letra: #e4ebf1;
+    --cartao: #1f2a35;
+  }
+}
+=== script.js ===
+const lista = document.querySelector("#ofertas");
+const formulario = document.querySelector("#nova");
+const busca = document.querySelector("#busca");
+const vazio = document.querySelector("#vazio");
+
+let ofertas = [
+  { id: "a", nome: "Vaso de barro", tipo: "Planta", dono: "Bia" },
+  { id: "b", nome: "Furadeira", tipo: "Ferramenta", dono: "Seu Raul" },
+  { id: "c", nome: "Torto Arado", tipo: "Livro", dono: "Inês" },
+];
+
+/** Sem acentos e sem maiúsculas, para comparar. */
+function simples(texto) {
+  return texto.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase().trim();
+}
+
+function criarCartao({ nome, tipo, dono }) {
+  const cartao = document.createElement("li");
+  const titulo = document.createElement("h3");
+  titulo.textContent = nome;
+  const detalhe = document.createElement("p");
+  detalhe.textContent = `${tipo}, com ${dono}`;
+  cartao.append(titulo, detalhe);
+  return cartao;
+}
+
+function desenhar() {
+  lista.replaceChildren(...ofertas.map(criarCartao));
+}
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const { nome, tipo, dono } = Object.fromEntries(new FormData(formulario));
+  if (!nome.trim() || !dono.trim()) return;
+  ofertas.unshift({ id: crypto.randomUUID?.() ?? String(Math.random()), nome: nome.trim(), tipo, dono: dono.trim() });
+  desenhar();
+  formulario.reset();
+  formulario.elements.nome.focus();
+});
+
+desenhar();

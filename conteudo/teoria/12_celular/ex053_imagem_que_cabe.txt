@@ -1,0 +1,21 @@
+Imagens que se ajustam
+Estas duas linhas servem para quase toda imagem:
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+A imagem encolhe quando falta espaço e nunca estica além do tamanho dela. O height: auto mantém a proporção. O width e o height do HTML continuam úteis: o navegador reserva o lugar antes de a imagem chegar.
+
+Quando o espaço tem uma forma certa, como um quadrado, duas propriedades ajudam:
+
+  .capa {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+O aspect-ratio dá a forma, e o object-fit diz como a imagem entra nela. O object-position escolhe que parte aparece, como object-position: top.
+
+Onde se erra: mudar o width e deixar o height fixo. A imagem achata. E usar cover em algo que precisa aparecer inteiro, como um mapa ou um logotipo.

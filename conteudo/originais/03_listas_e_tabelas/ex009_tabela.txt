@@ -1,0 +1,51 @@
+A tabela torta
+
+A tabela dos ônibus tem um horário na coluna errada, e o leitor de tela não sabe quais células são títulos.
+
+- O 206 não passa no sábado. A célula do sábado dele deve existir e ter um traço: -
+- As três células de cima ("Linha", "Sábado" e "Domingo") são títulos de coluna.
+- O número de cada linha de ônibus é o título da linha dele.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horários</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Primeiro ônibus</h1>
+  <table>
+    <thead>
+      <tr>
+        <td>Linha</td>
+        <td>Sábado</td>
+        <td>Domingo</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>104</td>
+        <td>5h30</td>
+        <td>6h30</td>
+      </tr>
+      <tr>
+        <td>206</td>
+        <td>7h00</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
+=== estilo.css ===
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 14px;
+  border: 1px solid #8a97a5;
+}

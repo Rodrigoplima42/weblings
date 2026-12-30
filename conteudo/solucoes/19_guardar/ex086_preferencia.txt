@@ -1,0 +1,34 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitura</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button id="letra" aria-pressed="false">Letra grande</button>
+  <p>O sol nem tinha saído, e a padaria já cheirava a pão.</p>
+</body>
+</html>
+=== estilo.css ===
+.grande p {
+  font-size: 28px;
+}
+=== script.js ===
+const botao = document.querySelector("#letra");
+
+function aplicar(grande) {
+  document.body.classList.toggle("grande", grande);
+  botao.setAttribute("aria-pressed", grande);
+}
+
+aplicar(localStorage.getItem("grande") === "true");
+
+botao.addEventListener("click", () => {
+  const grande = !document.body.classList.contains("grande");
+  aplicar(grande);
+  localStorage.setItem("grande", grande);
+});

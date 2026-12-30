@@ -1,0 +1,40 @@
+Setas e Esc
+
+A galeria devia andar com as setas do teclado e fechar com o Esc.
+
+- Seta para a direita: próxima foto. Seta para a esquerda: a anterior.
+- Depois da última vem a primeira, e antes da primeira, a última.
+- Esc esconde a galeria.
+- Com outras teclas, nada acontece.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="galeria">
+    <p id="foto">Farol</p>
+    <small>Use as setas, e Esc para fechar.</small>
+  </div>
+</body>
+</html>
+=== script.js ===
+const fotos = ["Farol", "Dunas", "Mangue", "Vila"];
+const galeria = document.querySelector("#galeria");
+let atual = 0;
+
+function mostrar(posicao) {
+  atual = posicao;
+  document.querySelector("#foto").textContent = fotos[atual];
+}
+
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Right") mostrar(atual + 1);
+  if (evento.key === "Left") mostrar(atual - 1);
+  if (evento.key = "Escape") galeria.hidden = true;
+});

@@ -1,0 +1,31 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="galeria">
+    <p id="foto">Farol</p>
+    <small>Use as setas, e Esc para fechar.</small>
+  </div>
+</body>
+</html>
+=== script.js ===
+const fotos = ["Farol", "Dunas", "Mangue", "Vila"];
+const galeria = document.querySelector("#galeria");
+let atual = 0;
+
+function mostrar(posicao) {
+  atual = (posicao + fotos.length) % fotos.length;
+  document.querySelector("#foto").textContent = fotos[atual];
+}
+
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "ArrowRight") mostrar(atual + 1);
+  if (evento.key === "ArrowLeft") mostrar(atual - 1);
+  if (evento.key === "Escape") galeria.hidden = true;
+});

@@ -1,0 +1,7 @@
+O atributo checked do HTML diz só como a caixa começa. O estado de agora está em outro lugar.
+~
+Use a propriedade: foto.checked = todas.checked;
+~
+"Todas" só fica marcada quando o número de marcadas é igual ao de fotos.
+~
+O meio-termo é outra propriedade: todas.indeterminate = marcadas > 0 && marcadas < fotos.length;

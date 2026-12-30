@@ -1,0 +1,26 @@
+Animações
+O @keyframes descreve os momentos de uma animação, de 0% a 100%:
+
+  @keyframes piscar {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.2; }
+    100% { opacity: 1; }
+  }
+
+O que faltar no começo ou no fim é o valor normal do elemento. Também se escreve from e to, no lugar de 0% e 100%.
+
+O animation usa o que foi descrito:
+
+  .luz { animation: piscar 1.5s ease-in-out infinite; }
+
+São o nome, o tempo, o ritmo e quantas vezes. Sem dizer quantas, roda uma vez só e volta ao normal.
+
+A diferença para a transition: ela precisa de algo que mude, como o mouse, e vai de um valor a outro. A animação começa sozinha e pode ter vários momentos.
+
+Muita gente tem tontura ou enjoo com movimento. O prefers-reduced-motion diz se a pessoa pediu menos:
+
+  @media (prefers-reduced-motion: reduce) {
+    .luz { animation: none; }
+  }
+
+Onde se erra: um nome diferente nos dois lados. Como tudo no CSS, não dá erro. E animar algo ao lado de um texto: ninguém consegue ler.

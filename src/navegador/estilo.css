@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --papel: light-dark(#fff, #1b242e); --fundo: light-dark(#e9eef2, #121920); --tinta: light-dark(#1d2733, #e4ebf1); --traco: light-dark(#cfd8e0, #334250); }
+* { box-sizing: border-box; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.4 system-ui, sans-serif; }
+header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px; border-bottom: 3px solid #6fafd6; background: var(--papel); }
+h1 { margin: 0; font-size: 17px; }
+#situacao { flex: 1; margin: 0; }
+#situacao.certo { color: light-dark(#13804b, #3ddc91); font-weight: 700; }
+#situacao.errado { color: light-dark(#c22f3d, #ff8c8c); }
+button { min-height: 34px; padding: 2px 14px; border: 1px solid var(--traco); border-radius: 9px; background: none; color: inherit; font: inherit; cursor: pointer; }
+button[aria-pressed="true"] { border-color: #a9d8f5; background: #a9d8f5; color: #1d2733; }
+#previa { min-height: 0; overflow: hidden; }
+#previa iframe { display: block; width: 100%; height: 100%; margin: 0 auto; border: 0; background: #fff; color-scheme: light; }
+#previa.estreita iframe { width: 360px; max-width: 100%; }
+#previa.escura iframe { background: Canvas; color-scheme: dark; }
+/* Precisa estar na tela: fora dela, o navegador deixa de desenhar o quadro. */
+.quadro-da-conferencia { position: fixed; top: 0; left: 0; z-index: -1; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.quadro-da-conferencia iframe { border: 0; color-scheme: light; }

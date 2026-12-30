@@ -1,0 +1,28 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alarme</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p id="estado">Silêncio</p>
+  <button id="tocar">Tocar</button>
+  <button id="parar">Parar</button>
+</body>
+</html>
+=== script.js ===
+const estado = document.querySelector("#estado");
+
+function mostrar(texto) {
+  estado.textContent = texto;
+}
+
+function parar() {
+  mostrar("Silêncio");
+}
+
+document.querySelector("#parar").addEventListener("click", parar);
+document.querySelector("#tocar").addEventListener("click", () => mostrar("Tocando!"));

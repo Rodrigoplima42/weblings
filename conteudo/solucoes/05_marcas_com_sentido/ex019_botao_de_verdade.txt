@@ -1,0 +1,26 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tocador</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Rádio Vila</h1>
+  <button type="button" class="controle" aria-label="Voltar">⏮</button>
+  <button type="button" class="controle" aria-label="Tocar">▶</button>
+  <button type="button" class="controle" aria-label="Avançar">⏭</button>
+</body>
+</html>
+=== estilo.css ===
+.controle {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #223f78;
+  color: white;
+  font-size: 22px;
+}

@@ -1,0 +1,18 @@
+Filtrar uma lista
+O filter devolve um array novo, só com os que servem. O array original não muda, e por isso apagar a busca traz todos de volta:
+
+  const baratos = produtos.filter((produto) => produto.preco < 20);
+
+Para comparar textos sem ligar para maiúsculas e acentos, transforme os dois lados:
+
+  function simples(texto) {
+    return texto.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+  }
+
+O normalize("NFD") escreve "é" como duas partes, o e e o acento. O \p{Mn} acha essas marcas soltas.
+
+O hidden esconde o elemento da tela e do leitor de tela. Um cuidado: um display no CSS do elemento passa por cima dele.
+
+Uma lista que ficou vazia precisa dizer isso. Sem um aviso, a pessoa não sabe se não há nada, se está carregando ou se quebrou.
+
+Onde se erra: transformar só um dos lados. "sao" nunca vai estar em "São Luís". E filtrar o que já foi filtrado, guardando o resultado por cima da lista inteira: ao apagar a busca, faltam cidades.

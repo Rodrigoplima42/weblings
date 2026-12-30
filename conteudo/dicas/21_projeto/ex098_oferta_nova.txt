@@ -1,0 +1,7 @@
+O evento é o submit. A primeira coisa é impedir a página de recarregar.
+~
+Os dados saem todos de uma vez: Object.fromEntries(new FormData(formulario)).
+~
+Para o começo do array, unshift. Depois, desenhar().
+~
+Para o id, crypto.randomUUID(), que só existe em páginas seguras, ou um número que só aumenta. E, no fim, formulario.reset() e formulario.elements.nome.focus().

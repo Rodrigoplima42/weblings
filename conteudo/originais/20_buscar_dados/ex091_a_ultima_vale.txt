@@ -1,0 +1,43 @@
+A resposta atrasada
+
+Clique em "Trem" e, logo em seguida, em "Barca". A resposta do trem demora mais e chega por último, e a página mostra o trem, com o título da barca.
+
+- Vale sempre a última escolha, seja qual for a ordem em que as respostas chegam.
+- Nenhum erro aparece no console.
+
+Na prévia, os dois demoram o mesmo. A conferência faz o trem demorar mais.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horários</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button data-linha="trem">Trem</button>
+  <button data-linha="barca">Barca</button>
+  <h2 id="titulo"></h2>
+  <p id="horarios"></p>
+</body>
+</html>
+=== script.js ===
+const titulo = document.querySelector("#titulo");
+const horarios = document.querySelector("#horarios");
+async function mostrar(linha, nome) {
+  titulo.textContent = nome;
+  horarios.textContent = "...";
+  const resposta = await fetch(`${linha}.json`);
+  const dados = await resposta.json();
+  horarios.textContent = dados.join(", ");
+}
+
+for (const botao of document.querySelectorAll("button")) {
+  botao.addEventListener("click", () => mostrar(botao.dataset.linha, botao.textContent));
+}
+=== trem.json ===
+["6h10", "7h40", "9h00"]
+=== barca.json ===
+["8h00", "12h00"]

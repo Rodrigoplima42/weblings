@@ -1,0 +1,7 @@
+A posição foi guardada quando a lista tinha quatro cartas. Depois de apagar a primeira, em que posição está a segunda?
+~
+A posição muda, e o id, não. Procure a carta pelo id.
+~
+cartas = cartas.filter((outra) => outra.id !== carta.id); fica com todas, menos esta.
+~
+Na tela, a função já conhece a linha dela: linha.remove();

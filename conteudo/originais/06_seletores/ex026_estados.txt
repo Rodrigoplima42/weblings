@@ -1,0 +1,39 @@
+O botão sob o mouse e sob o teclado
+
+Aperte Tab na prévia: não dá para saber em que link você está, porque alguém tirou o contorno. E, ao passar o mouse, nada muda.
+
+- Com o mouse em cima, o link fica com o fundo #223f78 e a letra branca.
+- Com o foco do teclado, ele ganha um contorno (outline) de 3px, visível.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav>
+    <a href="#casa">Casa</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</body>
+</html>
+=== estilo.css ===
+nav a {
+  display: inline-block;
+  padding: 10px 16px;
+  color: #223f78;
+}
+
+nav a :hover {
+  background: #223f78;
+  color: white;
+}
+
+a:focus {
+  outline: none;
+}

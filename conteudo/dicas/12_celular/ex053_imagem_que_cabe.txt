@@ -1,0 +1,7 @@
+Para a foto grande, você quer um limite, e não um tamanho fixo. Você já usou um limite para o texto.
+~
+max-width: 100% não deixa passar do pai, e height: auto recalcula a altura.
+~
+Para o quadrado, aspect-ratio: 1 faz a altura acompanhar a largura. Tire a altura fixa.
+~
+O object-fit diz como a imagem preenche o espaço: fill espreme, contain mostra tudo e cover corta o que sobra.

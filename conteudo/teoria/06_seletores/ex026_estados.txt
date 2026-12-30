@@ -1,0 +1,17 @@
+Mouse, teclado e outros estados
+Alguns seletores valem só enquanto algo acontece:
+
+  a:hover             o mouse está em cima
+  a:active            está sendo apertado
+  input:focus         está com o foco
+  a:focus-visible     está com o foco, e a pessoa precisa ver isso
+  input:checked       está marcado
+  button:disabled     está desligado
+
+Eles vão colados no seletor, sem espaço.
+
+Quem navega pelo teclado usa o Tab para andar e só sabe onde está pelo contorno. O :focus-visible aparece para o teclado, e não para cada clique do mouse, que é o que incomodava muita gente.
+
+O outline é parecido com o border, mas não ocupa espaço: nada pula quando ele aparece.
+
+Onde se erra: escrever outline: none e não pôr nada no lugar. E deixar algo importante só no :hover: no celular não há mouse, e a pessoa nunca vê.

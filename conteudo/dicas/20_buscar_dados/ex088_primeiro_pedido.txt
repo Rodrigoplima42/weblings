@@ -1,0 +1,7 @@
+O fetch devolve uma promessa, e não a resposta. O que falta para esperar por ela?
+~
+São duas esperas: uma pela resposta e outra pelo conteúdo dela.
+~
+O text() traz um texto só. Para virar uma lista de objetos, use o json().
+~
+const resposta = await fetch("livros.json"); e const livros = await resposta.json();

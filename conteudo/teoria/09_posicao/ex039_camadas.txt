@@ -1,0 +1,14 @@
+A pilha
+Quando dois elementos ocupam o mesmo lugar, um cobre o outro. Sem dizer nada, quem tem position cobre quem não tem, e, entre iguais, o que vem depois no HTML cobre o anterior.
+
+O z-index muda a ordem: o maior fica por cima.
+
+  .aviso { position: fixed; z-index: 5; }
+
+Ele é ignorado em um elemento static. A exceção são os itens de um flex ou de um grid.
+
+Um elemento com position e z-index também fecha uma pilha própria: o que está dentro dele só disputa com os outros de dentro. Se o pai está em 1 e o vizinho dele em 2, um filho com 999 continua atrás do vizinho.
+
+Onde se erra: aumentar o número até 9999 sem olhar o position nem a pilha do pai. Use poucos valores, com folga: 10 para o menu, 20 para o fundo, 30 para a janela.
+
+Para janelas de verdade, o elemento dialog, aberto com showModal(), fica por cima de tudo sem z-index.

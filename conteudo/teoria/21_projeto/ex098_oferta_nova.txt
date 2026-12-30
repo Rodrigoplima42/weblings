@@ -1,0 +1,23 @@
+O caminho de um dado
+Todo formulário de uma página viva segue os mesmos passos:
+
+1. Impedir o envio de verdade.
+2. Ler os dados.
+3. Conferir e arrumar: tirar espaços, recusar o vazio.
+4. Mudar os dados da página, no array.
+5. Desenhar de novo.
+6. Preparar para o próximo: limpar e pôr o foco.
+
+  formulario.reset();
+  formulario.elements.titulo.focus();
+
+O required do HTML aceita um campo só com espaços. O trim do script resolve.
+
+O foco no lugar certo faz diferença para quem usa o teclado: dá para preencher vários, um atrás do outro, sem tocar no mouse.
+
+O id pode ser qualquer coisa que não se repita. Um contador serve, enquanto os dados não saem desta página:
+
+  let proximo = 1;
+  const id = proximo++;
+
+Onde se erra: pôr o cartão novo direto na página, sem passar pelo array. Aparece igual, e some na próxima vez que algo redesenhar a lista.

@@ -1,0 +1,43 @@
+Linhas compridas demais
+
+Em uma tela larga, o olho se perde ao voltar para o começo da linha seguinte. Arrume o artigo:
+
+- O texto tem no máximo 60 letras de largura, medidas em ch.
+- O título fica no centro.
+- "por Lia Souza" aparece todo em maiúsculas, com 2px entre as letras, sem mudar o HTML.
+- O link perde o sublinhado do navegador e ganha um pontilhado: text-decoration: underline dotted.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artigo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <article>
+    <h1>O rio que mudou de lugar</h1>
+    <p class="autora">por Lia Souza</p>
+    <p class="texto">Quem olha o mapa antigo da cidade estranha: o rio passava do outro lado da igreja. A obra que mudou o curso dele levou onze anos e está contada em <a href="#fotos">fotos da época</a>, guardadas por uma família do bairro.</p>
+  </article>
+</body>
+</html>
+=== estilo.css ===
+h1 {
+  align: center;
+}
+
+.autora {
+  text-decoration: uppercase;
+  word-spacing: 2px;
+}
+
+.texto {
+  min-width: 60px;
+}
+
+a {
+  text-decoration: underline-dotted;
+}

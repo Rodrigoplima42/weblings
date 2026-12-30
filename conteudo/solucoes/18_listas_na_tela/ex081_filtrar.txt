@@ -1,0 +1,38 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cidades</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <label>Buscar <input id="busca"></label>
+  <ul id="cidades"></ul>
+  <p id="vazio">Nenhuma cidade encontrada</p>
+</body>
+</html>
+=== script.js ===
+const cidades = ["São Luís", "São Paulo", "Belém", "Goiânia", "Maceió"];
+const busca = document.querySelector("#busca");
+
+/** Sem acentos, sem maiúsculas e sem espaços nas pontas. */
+function simples(texto) {
+  return texto.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase().trim();
+}
+
+function desenhar() {
+  const achadas = cidades.filter((cidade) => simples(cidade).includes(simples(busca.value)));
+  document.querySelector("#cidades").replaceChildren(
+    ...achadas.map((cidade) => {
+      const linha = document.createElement("li");
+      linha.textContent = cidade;
+      return linha;
+    }),
+  );
+  document.querySelector("#vazio").hidden = achadas.length > 0;
+}
+
+busca.addEventListener("input", desenhar);
+desenhar();

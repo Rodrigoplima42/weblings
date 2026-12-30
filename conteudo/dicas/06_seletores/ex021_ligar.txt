@@ -1,0 +1,7 @@
+São dois enganos na mesma linha do head. Um é o nome do arquivo.
+~
+O rel diz o que o arquivo é para a página. O nome certo, para uma folha de estilo, é stylesheet.
+~
+<link rel="stylesheet" href="estilo.css">
+~
+No CSS, entre a propriedade e o valor vão dois-pontos: color: #223f78;

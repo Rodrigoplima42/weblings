@@ -1,0 +1,45 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button id="buscar">Buscar notícias</button>
+  <p id="estado" role="status"></p>
+  <ul id="noticias"></ul>
+</body>
+</html>
+=== script.js ===
+const botao = document.querySelector("#buscar");
+const estado = document.querySelector("#estado");
+const lista = document.querySelector("#noticias");
+
+function desenhar(noticias) {
+  lista.replaceChildren(
+    ...noticias.map((noticia) => {
+      const linha = document.createElement("li");
+      linha.textContent = noticia;
+      return linha;
+    }),
+  );
+}
+
+botao.addEventListener("click", async () => {
+  estado.textContent = "Carregando...";
+  botao.disabled = true;
+  try {
+    const resposta = await fetch("noticias.json");
+    desenhar(await resposta.json());
+    estado.textContent = "";
+  } catch {
+    estado.textContent = "Sem conexão. Tente de novo.";
+  } finally {
+    botao.disabled = false;
+  }
+});
+=== noticias.json ===
+["Chove no sertão", "Feira muda de rua", "Time da vila é campeão"]

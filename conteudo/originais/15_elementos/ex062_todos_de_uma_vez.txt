@@ -1,0 +1,31 @@
+Só o primeiro mudou
+
+Os preços deviam ganhar "R$ " na frente, e só o primeiro ganhou. No fim, a página devia dizer quantos produtos há.
+
+- Todos os preços ficam como "R$ 12".
+- A última linha diz "3 produtos". A conta vem da página: com mais produtos, o número muda.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feira</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <ul>
+    <li>Banana <span class="preco">6</span></li>
+    <li>Manga <span class="preco">9</span></li>
+    <li>Caju <span class="preco">12</span></li>
+  </ul>
+  <p id="quantos"></p>
+</body>
+</html>
+=== script.js ===
+const precos = document.querySelector(".preco");
+
+precos.textContent = `R$ ${precos.textContent}`;
+
+document.querySelector("#quantos").textContent = `${precos.size} produtos`;

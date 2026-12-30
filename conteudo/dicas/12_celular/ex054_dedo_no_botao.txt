@@ -1,0 +1,7 @@
+O que está fora do @media vale para o celular também. Comece deixando essa parte como o celular precisa.
+~
+flex-direction: column empilha, e cada item já estica na largura toda.
+~
+A linha do texto tem 20px. Com 12px de padding em cima e embaixo, dá 44px.
+~
+Dentro do @media (min-width: 700px), volte para flex-direction: row.

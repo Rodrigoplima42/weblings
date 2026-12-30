@@ -1,0 +1,38 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horários</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button data-linha="trem">Trem</button>
+  <button data-linha="barca">Barca</button>
+  <h2 id="titulo"></h2>
+  <p id="horarios"></p>
+</body>
+</html>
+=== script.js ===
+const titulo = document.querySelector("#titulo");
+const horarios = document.querySelector("#horarios");
+let ultima;
+
+async function mostrar(linha, nome) {
+  ultima = linha;
+  titulo.textContent = nome;
+  horarios.textContent = "...";
+  const resposta = await fetch(`${linha}.json`);
+  const dados = await resposta.json();
+  if (linha !== ultima) return;
+  horarios.textContent = dados.join(", ");
+}
+
+for (const botao of document.querySelectorAll("button")) {
+  botao.addEventListener("click", () => mostrar(botao.dataset.linha, botao.textContent));
+}
+=== trem.json ===
+["6h10", "7h40", "9h00"]
+=== barca.json ===
+["8h00", "12h00"]

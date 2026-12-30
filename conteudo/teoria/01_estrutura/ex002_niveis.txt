@@ -1,0 +1,14 @@
+Os seis níveis de título
+O HTML tem títulos do h1 ao h6. O número diz o que está dentro do quê:
+
+  <h1>Manual da bicicleta</h1>
+  <h2>Freios</h2>
+  <h3>Trocar a pastilha</h3>
+  <h3>Regular o cabo</h3>
+  <h2>Corrente</h2>
+
+Cada h3 pertence ao h2 que veio antes dele. O comum é ter um h1 só, com o assunto da página.
+
+Quem usa um leitor de tela pula de título em título para achar o que quer. Os buscadores também olham para eles.
+
+Onde se erra: escolher o nível pela letra. O tamanho é assunto do CSS, que muda a letra de qualquer título. E pular um nível, de h2 para h4, faz parecer que falta uma parte.

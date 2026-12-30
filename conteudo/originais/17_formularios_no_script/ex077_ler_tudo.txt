@@ -1,0 +1,45 @@
+O pedido incompleto
+
+Ao enviar o pedido, o resumo devia mostrar o sabor, os extras e se é para entregar. Quase tudo sai errado.
+
+O resumo fica assim, com os extras separados por vírgula e espaço:
+- "Tapioca de coco com queijo, mel. Entregar."
+- "Tapioca de carne com nada. Retirar no balcão."
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tapioca</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <form id="pedido">
+    <select name="sabor" aria-label="Sabor">
+      <option value="coco">Coco</option>
+      <option value="carne">Carne</option>
+    </select>
+    <label><input type="checkbox" name="extra" value="queijo"> Queijo</label>
+    <label><input type="checkbox" name="extra" value="mel"> Mel</label>
+    <label><input type="checkbox" name="extra" value="canela"> Canela</label>
+    <label><input type="checkbox" name="entregar"> Entregar</label>
+    <button>Pedir</button>
+  </form>
+  <p id="resumo"></p>
+</body>
+</html>
+=== script.js ===
+const pedido = document.querySelector("#pedido");
+
+pedido.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const dados = new FormData();
+
+  const sabor = dados.sabor;
+  const extras = dados.get("extra");
+  const entrega = pedido.entregar.value ? "Entregar" : "Retirar no balcão";
+
+  document.querySelector("#resumo").textContent = `Tapioca de ${sabor} com ${extras}. ${entrega}.`;
+});

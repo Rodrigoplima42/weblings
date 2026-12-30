@@ -1,0 +1,7 @@
+A busca não apaga nada do array: ela só muda o que o desenhar mostra.
+~
+No desenhar: filtre as ofertas, desenhe só as achadas e acerte o vazio.hidden.
+~
+Para olhar o nome e o tipo juntos: simples(`${nome} ${tipo}`).includes(simples(busca.value))
+~
+No criarCartao, receba também o id. No clique do botão: ofertas = ofertas.filter((outra) => outra.id !== id); e desenhar(). E ouça o input da busca.

@@ -1,0 +1,45 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartões</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="cartao">
+    <p>Excursão ao planetário</p>
+    <button class="apagar">Apagar</button>
+  </div>
+  <p>Aberturas: <span id="aberturas">0</span></p>
+  <p><a href="regras.html" id="ver-regras">Regras</a></p>
+  <p id="regras" hidden>Leve água e chegue 10 minutos antes.</p>
+</body>
+</html>
+=== estilo.css ===
+.cartao {
+  padding: 16px;
+  border: 1px solid #8a97a5;
+  cursor: pointer;
+}
+=== script.js ===
+const cartao = document.querySelector(".cartao");
+const contador = document.querySelector("#aberturas");
+let aberturas = 0;
+
+cartao.addEventListener("click", () => {
+  aberturas += 1;
+  contador.textContent = aberturas;
+});
+
+document.querySelector(".apagar").addEventListener("click", (evento) => {
+  evento.stopPropagation();
+  cartao.remove();
+});
+
+document.querySelector("#ver-regras").addEventListener("click", (evento) => {
+  evento.preventDefault();
+  document.querySelector("#regras").hidden = false;
+});

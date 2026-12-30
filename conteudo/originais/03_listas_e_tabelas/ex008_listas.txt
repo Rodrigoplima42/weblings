@@ -1,0 +1,33 @@
+A receita sem ordem
+
+Na receita, a ordem dos passos importa, e a dos ingredientes, não. Está ao contrário. Além disso, os dois tipos de recheio deviam ser uma lista dentro do item "Recheio".
+
+- Ingredientes com bolinhas, e preparo com números.
+- "Queijo" e "Goiabada" ficam em uma lista com bolinhas, dentro do item "Recheio".
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastel</title>
+</head>
+<body>
+  <h1>Pastel de feira</h1>
+  <h2>Ingredientes</h2>
+  <ol id="ingredientes">
+    <li>Massa</li>
+    <li>Óleo</li>
+    <li>Recheio</li>
+        <li>Queijo</li>
+        <li>Goiabada</li>
+  </ol>
+  <h2>Preparo</h2>
+  <ul id="preparo">
+    <li>Corte a massa em círculos.</li>
+    <li>Ponha o recheio e feche.</li>
+    <li>Frite em óleo quente.</li>
+  </ul>
+</body>
+</html>

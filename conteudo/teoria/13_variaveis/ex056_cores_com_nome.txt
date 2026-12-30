@@ -1,0 +1,26 @@
+Variáveis no CSS
+Uma variável começa com dois traços, e o valor dela é lido com var( ):
+
+  :root {
+    --espaco: 16px;
+    --tinta: #1d2733;
+  }
+
+  .cartao {
+    padding: var(--espaco);
+    color: var(--tinta);
+  }
+
+O :root é o elemento html. O que se cria nele é herdado por toda a página.
+
+Como ela é herdada, pode ser trocada em um pedaço:
+
+  .escuro { --tinta: white; }
+
+Tudo o que está dentro de .escuro e usa var(--tinta) muda junto, sem regras novas.
+
+O var aceita uma reserva, para quando a variável não existe: var(--tinta, black).
+
+Dê nomes pelo papel, e não pela aparência. --marca continua certo quando a cor muda, e --roxo, não.
+
+Onde se erra: um nome digitado errado. O navegador não avisa: a linha inteira fica sem valor. As maiúsculas também contam: --Marca é outra variável.

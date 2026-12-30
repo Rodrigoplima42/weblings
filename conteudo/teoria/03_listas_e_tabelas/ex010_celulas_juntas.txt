@@ -1,0 +1,13 @@
+Células que ocupam mais espaço
+O colspan estica a célula para o lado, e o rowspan, para baixo:
+
+  <tr><td colspan="3">Feriado</td></tr>
+
+  <tr><td rowspan="2">Manhã</td><td>8h</td></tr>
+  <tr><td>9h</td></tr>
+
+O número é quantas colunas, ou linhas, a célula ocupa ao todo, contando com a dela.
+
+Onde se erra: esticar uma célula e não tirar as que ficaram no lugar dela. Com rowspan="2", a linha de baixo já tem uma célula ocupada, e escreve uma a menos. Se escrever todas, a última sai para fora da tabela.
+
+Junte células só quando o dado é mesmo um só. Muitas junções deixam a tabela difícil de entender para quem a ouve.

@@ -1,0 +1,48 @@
+Quem fica por cima
+
+O fundo escuro devia ficar entre a página e a janela. Em vez disso, ele cobre a janela, e o menu fica por cima dele.
+
+- A janela fica por cima de tudo.
+- O fundo escuro cobre a página inteira, inclusive o menu, e fica atrás da janela.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sair</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="menu">Meus pedidos · Sair</nav>
+  <p>Você tem 2 pedidos a caminho.</p>
+  <div class="janela">
+    <p>Quer mesmo sair?</p>
+    <button>Sair</button>
+  </div>
+  <div class="fundo"></div>
+</body>
+</html>
+=== estilo.css ===
+.menu {
+  position: relative;
+  z-index: 10;
+  padding: 40px 12px;
+  background: #223f78;
+  color: white;
+}
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+}
+
+.janela {
+  margin: 0 auto;
+  z-index: 30;
+  width: 260px;
+  padding: 20px;
+  background: white;
+}

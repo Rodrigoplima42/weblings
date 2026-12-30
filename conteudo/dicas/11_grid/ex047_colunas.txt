@@ -1,0 +1,5 @@
+Eles estão empilhados porque a propriedade descreve as linhas. Você quer descrever as colunas.
+~
+grid-template-columns recebe a largura de cada coluna. 100% é a largura do pai inteiro, sem descontar o menu.
+~
+A unidade que quer dizer "uma parte do que sobra" é fr: grid-template-columns: 200px 1fr;

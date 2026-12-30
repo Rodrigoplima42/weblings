@@ -1,0 +1,14 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula de HTML</title>
+</head>
+<body>
+  <h1>Aula de HTML</h1>
+  <p id="primeira">Use a marca &lt;strong&gt; para o que é <strong>importante</strong>.</p>
+  <p id="segunda">O sinal &amp;lt; vira &lt; na página.</p>
+</body>
+</html>

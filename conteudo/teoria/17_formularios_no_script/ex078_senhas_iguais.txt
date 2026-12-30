@@ -1,0 +1,20 @@
+Regras que só o script sabe
+O navegador tem as próprias regras: required, minlength, pattern. Para uma regra sua, o setCustomValidity marca o campo como errado e diz por quê:
+
+  dia.setCustomValidity("Fechamos às segundas.");
+
+Enquanto houver uma mensagem, o formulário não é enviado, e o navegador a mostra ao lado do campo. Para dizer que está certo, a mensagem é vazia:
+
+  dia.setCustomValidity("");
+
+Para perguntar:
+
+  campo.checkValidity()         true ou false
+  campo.validationMessage       o texto do problema
+  formulario.reportValidity()   mostra os problemas na tela
+
+No CSS, :user-invalid pinta o campo errado, mas só depois que a pessoa mexeu nele.
+
+O formulario.elements traz os campos pelo name.
+
+Onde se erra: esquecer de limpar a mensagem. O campo fica errado para sempre, mesmo depois de corrigido. E conferir só no submit: o evento nem acontece, porque o navegador já barrou o envio.

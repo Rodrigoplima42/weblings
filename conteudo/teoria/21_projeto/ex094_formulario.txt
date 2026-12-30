@@ -1,0 +1,13 @@
+Um formulário completo
+Para cada dado que você quer, escreva quatro coisas: o rótulo, o campo certo, o name e a regra.
+
+  <label for="quando">Quando</label>
+  <input id="quando" name="quando" type="date" required>
+
+Uma opção sem value envia o próprio texto. Isso é prático enquanto o texto e o valor forem iguais.
+
+Peça só o que vai usar. Cada campo a mais é um motivo para a pessoa desistir.
+
+O formulário funciona sem nenhum script: as regras do HTML já barram o que está errado. O script, nos próximos passos, só decide o que fazer com os dados.
+
+Onde se erra: esquecer o name. O campo aparece, a pessoa preenche, e o dado nunca chega, sem nenhum aviso.

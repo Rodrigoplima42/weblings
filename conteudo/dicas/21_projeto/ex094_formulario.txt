@@ -1,0 +1,7 @@
+São três rótulos e três campos: dois input e um select. O nome com que cada um é enviado é o name.
+~
+O rótulo se liga pelo for e pelo id: <label for="nome">O que é</label> e <input id="nome" name="nome">.
+~
+Obrigatório é required, e "até 40 letras" é maxlength="40".
+~
+No select, a primeira opção é <option value="">Escolha</option>. As outras podem ficar sem o value: vai o texto delas.

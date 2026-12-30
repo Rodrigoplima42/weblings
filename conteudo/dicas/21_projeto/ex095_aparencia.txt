@@ -1,0 +1,7 @@
+Comece pelo que vale para tudo: * { box-sizing: border-box; } e o body.
+~
+A variável: :root { --marca: #17624a; } e, no header, background: var(--marca).
+~
+O link do header é azul por conta do navegador. Com color: inherit, ele fica da cor da letra em volta.
+~
+O main: max-width: 960px; margin: 0 auto; padding: 0 16px; E a lista: padding: 0; list-style: none;

@@ -1,0 +1,7 @@
+Depois de um await, o mundo pode ter mudado. Como saber se esta ainda é a escolha que vale?
+~
+Guarde, fora da função, qual foi a última linha pedida.
+~
+Depois das esperas e antes de escrever, compare: se a linha desta chamada não é a última, saia.
+~
+let ultima; fora. Dentro, ultima = linha; no começo, e if (linha !== ultima) return; antes de mostrar os horários.

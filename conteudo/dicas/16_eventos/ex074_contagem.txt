@@ -1,0 +1,7 @@
+O setInterval repete para sempre, até alguém mandar parar. O que ele devolve?
+~
+Ele devolve um número, que serve para pará-lo: clearInterval(relogio).
+~
+Cada clique cria mais um relógio. Desligue o botão no começo, com comecar.disabled = true.
+~
+No fim, com falta em 0: clearInterval(relogio); e comecar.disabled = false;

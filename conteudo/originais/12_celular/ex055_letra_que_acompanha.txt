@@ -1,0 +1,27 @@
+O título que acompanha a tela
+
+O título é enorme no celular e pequeno na tela larga. Ele deve acompanhar a largura, dentro de limites:
+
+- O tamanho é 6% da largura da tela: 6vw.
+- Nunca menor que 28px, nem maior que 60px.
+- Em uma linha só de CSS, sem o @media.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feira</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Feira do livro usado</h1>
+  <p>Sábado, das 9h às 17h, na praça.</p>
+</body>
+</html>
+=== estilo.css ===
+h1 {
+  font-size: clamp(60px, 28px, 6vw);
+  line-height: 1.1;
+}

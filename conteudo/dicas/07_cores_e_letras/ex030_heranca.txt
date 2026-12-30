@@ -1,0 +1,7 @@
+Existe um valor que serve em qualquer propriedade e quer dizer "o mesmo do meu pai".
+~
+Esse valor é inherit.
+~
+No link, color: inherit. Falta uma regra para o input e o button.
+~
+font: inherit traz de uma vez a família, o tamanho e o resto: .contato input, .contato button { font: inherit; }

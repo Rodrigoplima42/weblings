@@ -1,0 +1,17 @@
+A função e a chamada da função
+O nome de uma função, sem parênteses, é a própria função. Com parênteses, é o resultado de chamá-la:
+
+  botao.addEventListener("click", salvar);      guarda a função
+  botao.addEventListener("click", salvar());    chama agora, e guarda o que ela devolveu
+
+No segundo caso, a função costuma devolver undefined, e o clique não faz nada.
+
+Quando é preciso passar um valor, use uma função no meio:
+
+  botao.addEventListener("click", () => pintar("azul"));
+
+A função guardada recebe um objeto com os detalhes do evento. Cuidado ao passar direto uma função que espera outra coisa: ela recebe o evento no lugar.
+
+Alguns nomes de eventos: click, input, change, submit, keydown, pointerenter, scroll.
+
+Onde se erra: escrever "onclick" no addEventListener. O "on" só existe no atributo do HTML, e o navegador fica esperando um evento que nunca vem, sem avisar.

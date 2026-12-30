@@ -1,0 +1,33 @@
+Um menu para a mesma página
+
+O menu devia levar a cada parte do cardápio, e nenhum dos três links sai do lugar.
+
+- Ligue cada link à parte dele.
+- "Voltar ao topo", no fim da página, leva ao título.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio</title>
+</head>
+<body>
+  <h1>Cardápio</h1>
+  <nav>
+    <a href="pratos">Pratos</a>
+    <a href="#bebidas">Bebidas</a>
+    <a href="#Doces">Doces</a>
+  </nav>
+
+  <h2 id="pratos">Pratos</h2>
+  <p>Feijoada, moqueca e galinhada.</p>
+  <h2 class="bebidas">Bebidas</h2>
+  <p>Suco de caju, mate e água de coco.</p>
+  <h2 id="doces">Doces</h2>
+  <p>Pudim, cocada e quindim.</p>
+
+  <p><a href="#topo">Voltar ao topo</a></p>
+</body>
+</html>

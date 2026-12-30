@@ -1,0 +1,22 @@
+Os dados mandam na tela
+Um jeito de pensar que evita muitos enganos: os dados ficam em uma variável, e uma função desenha a tela a partir deles.
+
+  let tarefas = [];
+
+  function desenhar() {
+    lista.replaceChildren(...tarefas.map(criarLinha));
+    total.textContent = tarefas.length;
+  }
+
+  function adicionar(tarefa) {
+    tarefas.push(tarefa);
+    desenhar();
+  }
+
+Quem muda algo mexe só nos dados e chama o desenhar. Nada mais escreve na tela, e ela nunca discorda dos dados.
+
+O replaceChildren troca tudo o que há dentro. Sem argumentos, esvazia.
+
+Redesenhar tudo parece desperdício, mas é rápido para centenas de itens. O React, o Vue e outros nasceram dessa ideia, com cuidado para mudar só o que for diferente.
+
+Onde se erra: mexer nos dados em um lugar e na tela em outro. Um dos dois um dia é esquecido. E redesenhar um campo em que a pessoa está escrevendo: ele perde o foco.

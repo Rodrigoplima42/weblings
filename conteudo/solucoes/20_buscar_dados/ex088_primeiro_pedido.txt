@@ -1,0 +1,33 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estante</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>Estante</h1>
+  <ul id="livros"></ul>
+</body>
+</html>
+=== script.js ===
+async function carregar() {
+  const resposta = await fetch("livros.json");
+  const livros = await resposta.json();
+
+  for (const livro of livros) {
+    const linha = document.createElement("li");
+    linha.textContent = `${livro.titulo}, de ${livro.autor}`;
+    document.querySelector("#livros").append(linha);
+  }
+}
+
+carregar();
+=== livros.json ===
+[
+  { "titulo": "Vidas Secas", "autor": "Graciliano Ramos" },
+  { "titulo": "A Hora da Estrela", "autor": "Clarice Lispector" },
+  { "titulo": "Quarto de Despejo", "autor": "Carolina Maria de Jesus" }
+]

@@ -1,0 +1,41 @@
+A class que apaga as outras
+
+Clicar em "Destacar" devia ligar e desligar o destaque do cartão. Ele liga, perde a borda e não desliga mais.
+
+- Um clique põe a class "destaque", e outro a tira.
+- O cartão nunca perde a class "cartao".
+- O texto do botão alterna entre "Destacar" e "Tirar destaque".
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartão</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="cartao" id="aviso">Reunião na quinta, às 19h.</div>
+  <button id="destacar">Destacar</button>
+</body>
+</html>
+=== estilo.css ===
+.cartao {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 2px solid #8a97a5;
+}
+
+.destaque {
+  background: #ffe9a8;
+}
+=== script.js ===
+const aviso = document.querySelector("#aviso");
+const botao = document.querySelector("#destacar");
+
+botao.addEventListener("click", () => {
+  aviso.className = "destaque";
+  botao.textContent = "Tirar destaque";
+});

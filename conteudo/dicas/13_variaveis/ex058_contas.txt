@@ -1,0 +1,7 @@
+O calc faz contas com medidas diferentes, mas é exigente com os espaços.
+~
+Em volta do + e do - tem de haver um espaço de cada lado: calc(100vh - var(--alto)).
+~
+São duas fichas e um espaço só. Tire o espaço da largura toda e divida o que resta por dois.
+~
+width: calc((100% - var(--espaco)) / 2);

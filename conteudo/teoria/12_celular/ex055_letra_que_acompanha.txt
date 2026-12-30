@@ -1,0 +1,18 @@
+Escolher com min, max e clamp
+O CSS sabe comparar medidas:
+
+  width: min(500px, 100%);      a menor das duas
+  width: max(200px, 30%);       a maior das duas
+  padding: clamp(12px, 4vw, 48px);
+
+O clamp junta as duas: um mínimo, o que você quer e um máximo. Ele usa o do meio, a não ser que passe dos limites.
+
+O min(500px, 100%) parece ao contrário, e é útil: a caixa tem 500px, mas nunca passa do pai.
+
+Dá para misturar unidades e fazer contas dentro deles:
+
+  font-size: clamp(1.5rem, 1rem + 3vw, 4rem);
+
+Somar um pouco de rem ao vw faz a letra crescer também quando a pessoa aumenta o zoom ou o tamanho padrão.
+
+Onde se erra: usar só vw na letra. No celular ela fica minúscula, na televisão fica gigante, e o zoom do navegador não a muda.

@@ -1,0 +1,71 @@
+Uma página só de caixas
+
+Tudo aqui é div, que não quer dizer nada. Troque as divs pelos elementos que dizem o que é cada parte. O CSS já está pronto para eles.
+
+- O alto da página, com o título e o menu: header.
+- O menu: nav.
+- O conteúdo principal: main.
+- Cada notícia: article.
+- O pé da página: footer.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jornal da Vila</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div>
+    <h1>Jornal da Vila</h1>
+    <div>
+      <a href="#noticias">Notícias</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+
+  <div id="noticias">
+    <div>
+      <h2>Feira muda de rua</h2>
+      <p>A partir de sábado, ela será na Rua do Sol.</p>
+    </div>
+    <div>
+      <h2>Praça ganha horta</h2>
+      <p>Os moradores plantam aos domingos.</p>
+    </div>
+  </div>
+
+  <div id="contato">
+    <p>Escreva para vila@jornal.example</p>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+header,
+footer {
+  padding: 12px 24px;
+  background: #223f78;
+  color: white;
+}
+
+nav a {
+  margin-right: 12px;
+  color: #ffdda6;
+}
+
+main {
+  padding: 12px 24px;
+}
+
+article {
+  margin-bottom: 16px;
+  padding: 4px 16px;
+  border-left: 4px solid #f0913a;
+}

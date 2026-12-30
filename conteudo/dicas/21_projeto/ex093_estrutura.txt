@@ -1,0 +1,7 @@
+Monte primeiro as caixas de fora: header, main e footer, um depois do outro. Só então encha cada uma.
+~
+O link: <a href="#oferecer">Oferecer algo</a>. E a segunda parte: <section id="oferecer">.
+~
+Cada oferta: <li><h3>Vaso de barro</h3><p>Planta, com Bia</p></li>
+~
+O main fica assim: <section> com h2 e <ul id="ofertas">, </section>, e depois <section id="oferecer"> com o h2 dela.

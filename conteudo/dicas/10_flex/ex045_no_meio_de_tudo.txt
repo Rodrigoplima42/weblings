@@ -1,0 +1,7 @@
+São três coisas: a direção da fila, a altura da caixa e o alinhamento.
+~
+flex-direction: column põe um embaixo do outro. E só há o que centralizar na altura se a caixa for mais alta que o texto.
+~
+min-height: 100vh dá à caixa a altura da tela.
+~
+Em coluna, quem centraliza na altura é o justify-content: center, e o align-items cuida dos lados.

@@ -1,0 +1,20 @@
+Criar, pôr e tirar elementos
+O createElement cria um elemento solto. Ele só aparece depois de entrar na página:
+
+  const foto = document.createElement("img");
+  foto.src = "praia.jpg";
+  foto.alt = "Praia vazia";
+  galeria.append(foto);
+
+Onde pôr:
+
+  pai.append(novo)       no fim do pai
+  pai.prepend(novo)      no começo do pai
+  outro.before(novo)     antes do outro
+  outro.after(novo)      depois do outro
+
+Para tirar, elemento.remove(). Para esvaziar um pai, pai.replaceChildren().
+
+Um elemento está em um lugar só. Pôr de novo o mesmo elemento o muda de lugar, e não faz uma cópia. Para copiar, elemento.cloneNode(true).
+
+Onde se erra: criar o elemento fora da função e estranhar que só exista um. E lembrar que cada função guarda os nomes de quando foi criada: por isso cada "Apagar" sabe qual é a linha dele.

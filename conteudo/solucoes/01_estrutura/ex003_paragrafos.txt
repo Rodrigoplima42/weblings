@@ -1,0 +1,24 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso</title>
+</head>
+<body>
+  <h1>Aviso aos moradores</h1>
+
+  <p>A água será desligada na terça, das 9h às 12h.</p>
+
+  <p>A limpeza da caixa é feita uma vez por ano.</p>
+
+  <p>Dúvidas? Fale com a portaria.</p>
+
+  <p>
+    Edifício Ipê<br>
+    Rua do Sol, 45<br>
+    Belo Horizonte
+  </p>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Página</title>
+<script>
+  // Recebe a página do aluno e se transforma nela. Se vier junto uma conferência, usa a página como uma pessoa usaria e
+  // conta o que viu. As regras do servidor continuam valendo: daqui não se busca nada.
+  addEventListener("message", ({ source, data }) => {
+    if (source !== parent) return;
+    const contar = (tipo, dados) => parent.postMessage({ tipo, ...dados }, "*");
+    const esperar = (ms) => new Promise((pronto) => setTimeout(pronto, ms));
+
+    document.open(); // apaga o que esta página ouvia, então o que vem abaixo precisa vir depois
+    for (const nome of ["log", "info", "warn", "error"]) {
+      const original = console[nome].bind(console);
+      console[nome] = (...valores) => {
+        original(...valores);
+        contar("console", { texto: valores.map(mostrar).join(" ") });
+      };
+    }
+    addEventListener("error", ({ target, message, filename, lineno, colno }) => {
+      if (target !== window) contar("falta", { arquivo: target.getAttribute?.("src") ?? target.getAttribute?.("href") ?? "" });
+      else contar("erro", { texto: message, noScript: Boolean(filename?.startsWith("data:")), linha: lineno, coluna: colno });
+    }, true);
+    addEventListener("unhandledrejection", ({ reason }) => contar("erro", { texto: `Uncaught (in promise) ${reason}` }));
+
+    // Um envio ou um link de verdade trocaria de página.
+    let ultimoEnvio;
+    addEventListener("submit", (evento) => {
+      ultimoEnvio = { trocariaDePagina: !evento.defaultPrevented };
+      evento.preventDefault();
+      if (ultimoEnvio.trocariaDePagina && !data.conferencia) contar("recarregar");
+    });
+    addEventListener("click", (evento) => {
+      const link = evento.target.closest?.("a[href]");
+      if (!link || evento.defaultPrevented || link.getAttribute("href").startsWith("#")) return;
+      evento.preventDefault();
+      contar("link", { texto: `Este link levaria a ${link.getAttribute("href")}` });
+    });
+
+    // Os laços do aluno passam por aqui a cada volta. O relógio zera quando o navegador retoma o controle.
+    let ate = 0;
+    window.__volta = () => {
+      if (ate === 0) {
+        ate = performance.now() + 1000;
+        setTimeout(() => (ate = 0));
+      } else if (performance.now() > ate) throw new Error("um laço não termina");
+    };
+
+    // Neste quadro isolado, o navegador nega o localStorage e a rede. Estes fazem o mesmo papel para o script do aluno.
+    const guardados = new Map(Object.entries(data.guardado ?? {}));
+    const pedidos = [];
+    trocar(window, "localStorage", imitarArmazem(guardados, () => contar("guardar", { guardado: Object.fromEntries(guardados) })));
+    trocar(window, "sessionStorage", imitarArmazem(new Map(), () => {}));
+    window.fetch = buscar;
+    imitarImagens();
+
+    if (data.conferencia) addEventListener("load", () => setTimeout(conferir, 30));
+    document.write(data.html);
+    document.close();
+
+    function trocar(objeto, nome, valor) {
+      Object.defineProperty(objeto, nome, { value: valor, configurable: true });
+    }
+
+    function imitarArmazem(dados, aoMudar) {
+      const metodos = {
+        getItem: (nome) => dados.get(String(nome)) ?? null,
+        setItem(nome, valor) {
+          dados.set(String(nome), String(valor));
+          aoMudar();
+        },
+        removeItem(nome) {
+          dados.delete(String(nome));
+          aoMudar();
+        },
+        clear() {
+          dados.clear();
+          aoMudar();
+        },
+        key: (posicao) => [...dados.keys()][posicao] ?? null,
+      };
+      return new Proxy({}, {
+        get: (_, nome) => (nome === "length" ? dados.size : Object.hasOwn(metodos, nome) ? metodos[nome] : dados.get(nome)),
+        set: (_, nome, valor) => (metodos.setItem(nome, valor), true),
+        deleteProperty: (_, nome) => (metodos.removeItem(nome), true),
+        has: (_, nome) => dados.has(nome) || Object.hasOwn(metodos, nome),
+        ownKeys: () => [...dados.keys()],
+        getOwnPropertyDescriptor: (_, nome) => (dados.has(nome) ? { value: dados.get(nome), enumerable: true, configurable: true, writable: true } : undefined),
+      });
+    }
+
+    /** Responde com os arquivos do exercício. A conferência pode mudar a resposta, com o reabrir. */
+    async function buscar(pedido, opcoes = {}) {
+      const endereco = String(pedido?.url ?? pedido);
+      const nome = endereco.replace(/^\.?\//, "").replace(/[?#].*$/, "");
+      const metodo = String(opcoes.method ?? "GET").toUpperCase();
+      pedidos.push({ endereco, nome, metodo, corpo: opcoes.body, cabecalhos: opcoes.headers });
+      const { status, fora, demora = data.conferencia ? 10 : 400, texto = status ? "Erro no servidor" : data.arquivos?.[nome] } = data.rede?.[nome] ?? {};
+      await new Promise((pronto, desistir) => {
+        const cancelar = () => desistir(opcoes.signal.reason);
+        if (opcoes.signal?.aborted) return cancelar();
+        opcoes.signal?.addEventListener("abort", cancelar);
+        setTimeout(pronto, demora);
+      });
+      if (fora || /^[a-z]+:/i.test(endereco)) throw new TypeError("Failed to fetch");
+      const tipo = { headers: { "Content-Type": nome.endsWith(".json") ? "application/json" : "text/plain" } };
+      if (status) return new Response(texto, { status, ...tipo });
+      if (texto === undefined) {
+        contar("console", { texto: `(O endereço ${endereco} não existe: a resposta foi 404)` });
+        return new Response("Não encontrado", { status: 404 });
+      }
+      return metodo === "GET" ? new Response(texto, tipo) : new Response(opcoes.body, { status: 201, ...tipo });
+    }
+
+    /** Uma imagem que o script põe na página também sai dos arquivos do exercício. */
+    function imitarImagens() {
+      const { get, set } = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      const escritos = new WeakMap();
+      const porAtributo = HTMLImageElement.prototype.setAttribute;
+      Object.defineProperty(HTMLImageElement.prototype, "src", {
+        configurable: true,
+        enumerable: true,
+        get() {
+          return escritos.get(this) ?? get.call(this);
+        },
+        set(nome) {
+          escritos.set(this, String(nome));
+          set.call(this, data.imagens?.[String(nome).replace(/^\.\//, "")] ?? nome);
+        },
+      });
+      HTMLImageElement.prototype.setAttribute = function (nome, valor) {
+        if (String(nome).toLowerCase() === "src") this.src = valor;
+        else porAtributo.call(this, nome, valor);
+      };
+    }
+
+    function mostrar(valor) {
+      if (typeof valor === "string") return valor;
+      if (valor instanceof Element) return valor.outerHTML;
+      if (valor instanceof Error) return String(valor);
+      try {
+        return JSON.stringify(valor) ?? String(valor);
+      } catch {
+        return String(valor);
+      }
+    }
+
+    async function conferir() {
+      const pedidas = [];
+      const ajudas = {
+        confere: (nome, tarefa) => pedidas.push([nome, tarefa]),
+        um: (seletor) => document.querySelector(seletor),
+        todos: (seletor) => [...document.querySelectorAll(seletor)],
+        estilo: (elemento) => getComputedStyle(elemento),
+        lugar: (elemento) => elemento.getBoundingClientRect(),
+        esperar,
+        async clicar(elemento) {
+          elemento.click();
+          await esperar(5);
+        },
+        digitar(campo, texto) {
+          campo.value = texto;
+          for (const nome of ["input", "change"]) campo.dispatchEvent(new Event(nome, { bubbles: true }));
+        },
+        /** Como o Enter no campo. Não devolve nada se o navegador nem deixou enviar. */
+        async enviar(formulario) {
+          ultimoEnvio = undefined;
+          formulario.requestSubmit();
+          await esperar(5);
+          return ultimoEnvio;
+        },
+        async largura(valor) {
+          contar("largura", { valor });
+          for (let i = 0; i < 100 && innerWidth !== valor; i++) await esperar(10);
+        },
+        /** O texto como se lê, sem as quebras de linha e os espaços a mais do código. */
+        texto: (elemento) => (elemento?.textContent ?? "").replace(/\s+/g, " ").trim(),
+        /** Uma cor escrita de qualquer jeito, do jeito que o estilo() a devolve. */
+        cor(escrita) {
+          const amostra = document.createElement("i");
+          amostra.style.color = escrita;
+          document.documentElement.append(amostra);
+          const pronta = getComputedStyle(amostra).color;
+          amostra.remove();
+          return pronta;
+        },
+        contraste,
+        /** Aperta e solta uma tecla. Devolve o evento, para ver se o script o impediu. */
+        async teclar(elemento, tecla, opcoes = {}) {
+          const [aperta, solta] = ["keydown", "keyup"].map((tipo) => new KeyboardEvent(tipo, { key: tecla, bubbles: true, cancelable: true, ...opcoes }));
+          elemento.dispatchEvent(aperta);
+          elemento.dispatchEvent(solta);
+          await esperar(5);
+          return aperta;
+        },
+        comEstado,
+        /** O modo do sistema de quem visita: true para escuro. */
+        async escuro(ligado) {
+          contar("escuro", { ligado });
+          for (let i = 0; i < 100 && matchMedia("(prefers-color-scheme: dark)").matches !== ligado; i++) await esperar(10);
+          terminarTransicoes();
+        },
+        async comMenosMovimento(tarefa) {
+          const desfazer = mudarRegras((regra) => {
+            const antes = regra.media?.mediaText;
+            if (!antes?.includes("prefers-reduced-motion")) return;
+            regra.media.mediaText = antes.replace(/\(prefers-reduced-motion(: *reduce)?\)/g, "(min-width: 0px)").replace(/\(prefers-reduced-motion: *no-preference\)/g, "(max-width: 0px)");
+            return () => (regra.media.mediaText = antes);
+          });
+          try {
+            return await tarefa();
+          } finally {
+            desfazer();
+          }
+        },
+        guardado: () => Object.fromEntries(guardados),
+        pedidos: () => pedidos,
+        /** Entre duas conferências: fecha a página e abre outra vez, com o que ficou guardado e as mudanças pedidas, como { rede }. */
+        reabrir: (mudancas = {}) => pedidas.push([null, mudancas]),
+      };
+      new Function(...Object.keys(ajudas), data.conferencia)(...Object.values(ajudas));
+      const conferencias = data.feitas ?? [];
+      for (const [posicao, [nome, tarefa]] of pedidas.entries()) {
+        if (posicao < (data.proxima ?? 0)) continue;
+        if (nome === null) return contar("reabrir", { dados: { guardado: Object.fromEntries(guardados), ...(typeof tarefa === "function" ? tarefa() : tarefa), feitas: conferencias, proxima: posicao + 1 } });
+        let falha;
+        try {
+          falha = await tarefa();
+        } catch (erro) {
+          falha = `Não consegui conferir: ${erro.message}`;
+        }
+        conferencias.push({ nome, falha });
+      }
+      contar("fim", { conferencias });
+    }
+
+    /** Aplica a mudança a cada regra do CSS, inclusive as de dentro de outras. Devolve como desfazer. */
+    function mudarRegras(mudar) {
+      const desfazer = [];
+      const percorrer = (regras) => {
+        for (const regra of regras) {
+          desfazer.push(mudar(regra));
+          if (regra.cssRules) percorrer(regra.cssRules);
+        }
+      };
+      for (const folha of document.styleSheets) percorrer(folha.cssRules);
+      return () => desfazer.forEach((voltar) => voltar?.());
+    }
+
+    /** Um script não leva o mouse a lugar nenhum. No lugar de :hover, :focus e :active, as regras passam a valer por uma classe. */
+    async function comEstado(elemento, estado, tarefa) {
+      const nomes = estado === "focus" ? ["focus", "focus-visible"] : [estado];
+      const marcados = [];
+      const marcar = (alvo, nome) => {
+        alvo.classList.add(`__${nome}`);
+        marcados.push([alvo, `__${nome}`]);
+      };
+      const desfazer = mudarRegras((regra) => {
+        const antes = regra.selectorText;
+        const depois = antes?.replace(/:(hover|active|focus-visible|focus-within|focus)(?![\w-])/g, ".__$1");
+        if (depois === antes) return;
+        regra.selectorText = depois;
+        return () => (regra.selectorText = antes);
+      });
+      for (const nome of nomes) marcar(elemento, nome);
+      for (let pai = estado === "focus" ? elemento : elemento.parentElement; pai; pai = pai.parentElement) marcar(pai, estado === "focus" ? "focus-within" : estado);
+      terminarTransicoes();
+      try {
+        return await tarefa();
+      } finally {
+        for (const [alvo, classe] of marcados) alvo.classList.remove(classe);
+        desfazer();
+        terminarTransicoes();
+      }
+    }
+
+    function terminarTransicoes() {
+      for (const animacao of document.getAnimations()) if (animacao instanceof CSSTransition) animacao.finish();
+    }
+
+    /** De 1 (iguais) a 21 (preto no branco), entre a letra e o fundo que está atrás dela. */
+    function contraste(elemento) {
+      const partes = (cor) => (cor.match(/[\d.]+/g) ?? []).map(Number);
+      let atras = elemento;
+      while (atras && partes(getComputedStyle(atras).backgroundColor)[3] === 0) atras = atras.parentElement;
+      const brilho = (cor) => {
+        const [r, g, b] = partes(cor).map((valor) => (valor / 255 <= 0.04045 ? valor / 255 / 12.92 : ((valor / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [claro, escuro] = [getComputedStyle(elemento).color, atras ? getComputedStyle(atras).backgroundColor : "rgb(255, 255, 255)"].map(brilho).sort((a, b) => b - a);
+      return (claro + 0.05) / (escuro + 0.05);
+    }
+  }, { once: true });
+</script>
+</html>

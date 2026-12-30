@@ -1,0 +1,7 @@
+Escureça a cor da letra do parágrafo. No botão, a letra é branca: mude o fundo.
+~
+Em #b5bcc4, cada par é uma quantidade de vermelho, verde e azul, de 00 a ff. Quanto menores, mais escura a cor.
+~
+O opacity deixa transparente o elemento inteiro, com o texto. Para só o fundo, a transparência vai na cor.
+~
+background: rgb(0 0 0 / 0.5); e sem o opacity.

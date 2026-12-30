@@ -1,0 +1,18 @@
+O que vem da página é texto
+Tudo o que se lê da página chega como texto: o value de um campo, o textContent, um atributo.
+
+  campo.value + 1        "7" + 1 dá "71"
+  Number(campo.value) + 1        dá 8
+
+Com -, * e /, o JavaScript converte sozinho, e o engano só aparece no +.
+
+O Number de um texto vazio é 0, e o de algo que não é número é NaN. Para saber, use Number.isNaN(valor). Os campos do tipo number também têm o valueAsNumber.
+
+Para mostrar, o caminho é o contrário:
+
+  (3.5).toFixed(2)        "3.50"
+  (1234.5).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+
+O segundo já põe o R$, o ponto dos milhares e a vírgula.
+
+Onde se erra: guardar o texto já arrumado e fazer contas com ele. Number("15,00") é NaN, por causa da vírgula. Faça a conta com o número e arrume só na hora de mostrar.

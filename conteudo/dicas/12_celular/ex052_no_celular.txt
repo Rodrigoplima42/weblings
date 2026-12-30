@@ -1,0 +1,5 @@
+O bloco @media só vale quando a condição entre parênteses é verdadeira. Em que telas ele está valendo?
+~
+min-width: 600px quer dizer "de 600px para cima".
+~
+Para valer de 600px para baixo, a condição é max-width: 600px.

@@ -1,0 +1,21 @@
+Os dois eixos do flex
+Um flex tem o eixo principal, que é a direção da fila, e o eixo cruzado, que a atravessa.
+
+O justify-content distribui os itens ao longo da fila:
+
+  flex-start      no começo
+  center          no meio
+  flex-end        no fim
+  space-between   as pontas encostam, e a sobra fica entre eles
+  space-around    a sobra fica em volta de cada um
+
+O align-items os alinha na outra direção:
+
+  stretch         todos esticam até a altura do maior (o de início)
+  flex-start      em cima
+  center          no meio
+  baseline        pela linha do texto
+
+O justify-content só faz diferença quando sobra espaço na fila.
+
+Onde se erra: decorar "justify é para o lado, align é para cima". Isso vale em uma linha. Com flex-direction: column, a fila desce, e as duas trocam de papel.

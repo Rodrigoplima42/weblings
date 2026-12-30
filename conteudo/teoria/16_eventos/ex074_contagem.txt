@@ -1,0 +1,15 @@
+Esperar e repetir
+O setTimeout chama uma função uma vez, depois de um tempo. O setInterval chama de novo a cada tempo. Os dois contam em milissegundos:
+
+  setTimeout(() => aviso.remove(), 3000);
+
+  const relogio = setInterval(atualizar, 1000);
+  clearInterval(relogio);
+
+Eles não param o script: a linha seguinte roda na hora, e a função fica para depois.
+
+O que eles devolvem é um número, para cancelar com clearTimeout ou clearInterval. Se você não guardar esse número, não há como parar.
+
+O tempo pedido é o mínimo. Se a página está ocupada, ou em uma aba escondida, demora mais. Para um cronômetro certo, guarde a hora do começo, com Date.now(), e calcule a diferença a cada passo.
+
+Onde se erra: criar um relógio a cada clique, sem parar o anterior. Os dois mexem na mesma página, e ela enlouquece. Cancele o antigo, ou não deixe começar outro.

@@ -1,0 +1,39 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarefas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button id="nova">Nova tarefa</button>
+  <ul id="tarefas">
+    <li>Regar a <b>horta</b></li>
+    <li>Consertar o portão</li>
+  </ul>
+</body>
+</html>
+=== estilo.css ===
+#tarefas {
+  padding: 20px 40px;
+  background: #eef2f7;
+}
+
+.feita {
+  text-decoration: line-through;
+}
+=== script.js ===
+const lista = document.querySelector("#tarefas");
+
+lista.addEventListener("click", (evento) => {
+  evento.target.closest("li")?.classList.toggle("feita");
+});
+
+document.querySelector("#nova").addEventListener("click", () => {
+  const tarefa = document.createElement("li");
+  tarefa.innerHTML = "Tarefa <b>nova</b>";
+  lista.append(tarefa);
+});

@@ -1,0 +1,36 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etiquetas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <ul class="etiquetas">
+    <li>Pão de queijo</li>
+    <li>Doce de leite</li>
+    <li>Café coado</li>
+    <li>Bolo de rolo</li>
+    <li>Suco de cajá</li>
+    <li>Queijo da serra</li>
+  </ul>
+</body>
+</html>
+=== estilo.css ===
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #dccbf7;
+}

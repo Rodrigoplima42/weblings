@@ -1,0 +1,29 @@
+O estilo que não chega
+
+O arquivo estilo.css está pronto, mas a página continua sem cor nenhuma. O problema está em como o HTML o chama.
+
+Conserte a ligação e, no estilo.css, a linha que o navegador ignora: o título devia ser azul.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorveteria</title>
+  <link rel="style" href="estilos.css">
+</head>
+<body>
+  <h1>Sorveteria Polo</h1>
+  <p>Hoje tem graviola e tapioca.</p>
+</body>
+</html>
+=== estilo.css ===
+body {
+  background: #fff4dd;
+  font-family: sans-serif;
+}
+
+h1 {
+  color #223f78;
+}

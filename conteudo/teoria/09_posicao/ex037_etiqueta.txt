@@ -1,0 +1,17 @@
+Tirar um elemento da fila
+Normalmente, cada elemento fica depois do anterior. O position muda isso:
+
+  static      o normal
+  relative    fica no lugar, e serve de referência para os de dentro
+  absolute    sai da fila, e vai para onde você disser
+  fixed       como o absolute, mas preso à tela
+  sticky      fica no lugar até encostar na borda, e então gruda
+
+O absolute é medido a partir do ancestral mais próximo que tenha um position que não seja static. Se não houver, a partir da página:
+
+  .foto { position: relative; }
+  .legenda { position: absolute; bottom: 0; left: 0; }
+
+As medidas são top, right, bottom e left. O inset: 0 põe zero nas quatro, e o elemento cobre o pai inteiro.
+
+Onde se erra: esquecer o relative no pai. E montar a página toda com absolute: como os elementos saem da fila, ninguém abre espaço para eles, e tudo se sobrepõe quando o texto cresce.

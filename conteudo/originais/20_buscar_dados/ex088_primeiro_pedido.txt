@@ -1,0 +1,39 @@
+O pedido que ainda não chegou
+
+A página busca os livros em livros.json, que está na mesma pasta, e devia listá-los. O que aparece não é o que veio.
+
+- Cada livro vira um item: "Vidas Secas, de Graciliano Ramos".
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estante</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>Estante</h1>
+  <ul id="livros"></ul>
+</body>
+</html>
+=== script.js ===
+async function carregar() {
+  const resposta = fetch("livros.json");
+  const livros = resposta.text();
+
+  for (const livro of livros) {
+    const linha = document.createElement("li");
+    linha.textContent = `${livro.titulo}, de ${livro.autor}`;
+    document.querySelector("#livros").append(linha);
+  }
+}
+
+carregar();
+=== livros.json ===
+[
+  { "titulo": "Vidas Secas", "autor": "Graciliano Ramos" },
+  { "titulo": "A Hora da Estrela", "autor": "Clarice Lispector" },
+  { "titulo": "Quarto de Despejo", "autor": "Carolina Maria de Jesus" }
+]

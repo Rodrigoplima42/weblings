@@ -1,0 +1,18 @@
+Uma função para cada peça
+Quando a página se repete, uma função fabrica a peça, e outra monta o conjunto:
+
+  function criarLinha({ hora, assunto }) {
+    const linha = document.createElement("li");
+    linha.textContent = `${hora}: ${assunto}`;
+    return linha;
+  }
+
+  agenda.replaceChildren(...compromissos.map(criarLinha));
+
+O map chama a função para cada item e junta o que ela devolve. Os três pontos espalham o array, porque o replaceChildren recebe os filhos separados por vírgula.
+
+As chaves nos parênteses da função tiram as propriedades do objeto direto para nomes.
+
+Um li fora da página não aparece, mas já existe, e pode ser testado sozinho.
+
+Onde se erra: esquecer o return. O map então dá uma lista de undefined, e a página mostra a palavra "undefined" três vezes. E juntar um HTML em um texto, com innerHTML: um nome com < quebra tudo, ou coisa pior.

@@ -1,0 +1,21 @@
+Bordas, cantos e sombras
+A borda junta o tamanho, o tipo e a cor:
+
+  border: 3px solid teal;
+  border-top: 1px dotted gray;
+  border: 0;
+
+O tipo é obrigatório. O de início é none, e por isso "border: 3px teal" não mostra nada.
+
+O border-radius arredonda os cantos. Com 50% em um quadrado, vira um círculo, e em um retângulo, uma elipse:
+
+  border-radius: 12px;
+  border-radius: 12px 12px 0 0;    só os de cima
+
+A sombra pede quanto ela anda para o lado, para baixo, o quanto se espalha e a cor:
+
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+
+Ela não ocupa espaço, e pode ser mais de uma, com vírgula.
+
+Onde se erra: estranhar que o fundo ou a imagem de dentro continue com o canto reto. O canto corta o fundo do próprio elemento, e não o dos filhos. Para cortar os filhos também, use overflow: hidden.

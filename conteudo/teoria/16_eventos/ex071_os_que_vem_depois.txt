@@ -1,0 +1,14 @@
+Um ouvinte para a lista toda
+Um clique acontece no elemento e depois "sobe": no pai, no avô, até o document. Por isso dá para ouvir no pai o que acontece com qualquer filho, inclusive os que ainda não existem:
+
+  tabela.addEventListener("click", (evento) => {
+    const linha = evento.target.closest("tr");
+    if (!linha) return;
+    linha.classList.toggle("escolhida");
+  });
+
+O closest começa no próprio elemento e sobe até achar um que combine com o seletor. Se não achar, devolve null.
+
+O outro caminho é pôr o ouvinte em cada elemento na hora de criá-lo. Funciona bem para poucos, e fica repetido quando eles nascem em mais de um lugar.
+
+Onde se erra: comparar o target com o que se espera, como evento.target.localName === "li". Basta um negrito dentro do item para falhar. O closest não tem esse problema.

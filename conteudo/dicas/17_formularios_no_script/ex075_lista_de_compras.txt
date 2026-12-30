@@ -1,0 +1,7 @@
+Enviar um formulário troca de página, a não ser que o script diga que vai cuidar disso.
+~
+A função do addEventListener recebe o evento, e evento.preventDefault() impede o que o navegador ia fazer.
+~
+O innerHTML lê o texto como HTML. Qual é o outro, que põe só o texto?
+~
+Para o vazio: const item = campo.value.trim(); e, se item for "", um return antes de criar a linha.

@@ -1,0 +1,23 @@
+A resposta também pode ser um não
+Toda resposta tem um número, o status:
+
+  200 a 299    deu certo
+  404          não existe
+  403          não pode
+  500 a 599    o problema é do outro lado
+
+O fetch só dá erro se a resposta não chegou, como sem internet. Um 404 é uma resposta como as outras, e quem confere é você:
+
+  const resposta = await fetch(endereco);
+  if (!resposta.ok) {
+    mostrarAviso(resposta.status);
+    return;
+  }
+
+O ok é true quando o status vai de 200 a 299.
+
+Sem conferir, o json() tenta ler a página de erro como se fossem os dados, e a mensagem fala de JSON, longe do motivo de verdade.
+
+Para um endereço com algo que a pessoa escreveu, use encodeURIComponent(texto), porque um espaço ou um & mudaria o endereço.
+
+Onde se erra: tratar só o caso bom, porque no teste ele sempre dá certo. Troque o endereço por um que não existe e veja o que a sua página faz.

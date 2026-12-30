@@ -1,0 +1,17 @@
+Guardar listas e objetos
+Para guardar algo que não é um texto, transforme em JSON:
+
+  const pessoa = { nome: "Lia", anos: 9 };
+
+  localStorage.setItem("pessoa", JSON.stringify(pessoa));
+  const deVolta = JSON.parse(localStorage.getItem("pessoa"));
+
+O texto fica assim: {"nome":"Lia","anos":9}
+
+O JSON aceita textos, números, true e false, null, arrays e objetos. Uma função e um undefined somem. Uma data vira texto, e volta como texto.
+
+O que volta é uma cópia. Mudar o objeto não muda o que está guardado: é preciso guardar de novo.
+
+Na primeira visita não há nada, e o getItem devolve null. JSON.parse(null) é null, e o erro aparece adiante, ao usar a lista. Por isso a reserva: ?? "[]", entre aspas, porque o parse quer um texto.
+
+Onde se erra: guardar o array direto. ["a", "b"] vira "a,b", e parece funcionar com um item só.

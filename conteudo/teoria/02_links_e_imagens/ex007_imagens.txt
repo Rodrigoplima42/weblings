@@ -1,0 +1,15 @@
+Imagens e o texto delas
+O img mostra uma imagem, e não tem marca que fecha:
+
+  <img src="fotos/farol.jpg" alt="Farol branco à beira do mar" width="400" height="300">
+
+O src é o endereço, como o href de um link. O alt é o texto que fica no lugar da imagem: o leitor de tela o lê em voz alta, e o navegador o mostra se a imagem não abrir.
+
+O width e o height, sem unidade, reservam o espaço antes de a imagem chegar, e o texto não pula.
+
+O alt depende do papel da imagem:
+- Se ela informa algo, diga o que ela mostra, em uma frase curta.
+- Se é um enfeite, use alt="", e o leitor de tela passa direto.
+- Se está dentro de um link, diga aonde o link leva.
+
+Onde se erra: esquecer o alt. Sem ele, muitos leitores de tela leem o nome do arquivo. E "imagem de" não ajuda, porque o leitor já avisa que é uma imagem.

@@ -1,0 +1,7 @@
+Ponha uma opção a mais no começo. O que ela envia, se ninguém escolher outra?
+~
+Com value="" na primeira opção e required no select, o navegador não deixa enviar sem escolher.
+~
+O value de cada option é o que vai no envio, e pode ser diferente do texto.
+~
+O campo de várias linhas é o textarea, que tem marca que fecha. O rows diz quantas linhas aparecem.

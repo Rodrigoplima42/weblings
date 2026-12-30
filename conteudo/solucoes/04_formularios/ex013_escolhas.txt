@@ -1,0 +1,22 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza</title>
+</head>
+<body>
+  <h1>Monte a sua pizza</h1>
+  <form>
+    <fieldset>
+      <legend>Tamanho</legend>
+      <label><input type="radio" name="tamanho" value="p"> Pequena</label>
+      <label><input type="radio" name="tamanho" value="m" checked> Média</label>
+      <label><input type="radio" name="tamanho" value="g"> Grande</label>
+    </fieldset>
+    <p><label><input type="checkbox" name="borda"> Borda recheada</label></p>
+    <button>Pedir</button>
+  </form>
+</body>
+</html>

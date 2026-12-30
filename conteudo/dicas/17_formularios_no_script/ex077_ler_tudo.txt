@@ -1,0 +1,7 @@
+O FormData precisa saber de qual formulário ler. E os valores saem com um método, e não com um ponto e o nome.
+~
+get traz o primeiro valor com aquele nome, e getAll traz todos, em um array.
+~
+O value de um checkbox é "on", marcado ou não. Um que não está marcado nem entra no FormData: use dados.has("entregar").
+~
+dados.getAll("extra").join(", ") || "nada" cuida dos três casos: nenhum, um ou vários.

@@ -1,0 +1,7 @@
+O endereço pedido é sempre o mesmo: "cidade.json". Ele devia mudar com a cidade.
+~
+Com crases, dá para pôr a variável no meio: `${cidade}.json`
+~
+A resposta tem a propriedade ok, que é true só quando deu certo.
+~
+Antes do json(): if (!resposta.ok) { clima.textContent = `Não achei o clima de ${nome}`; return; }

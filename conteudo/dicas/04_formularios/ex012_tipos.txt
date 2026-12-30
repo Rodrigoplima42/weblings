@@ -1,0 +1,7 @@
+O atributo type muda o campo: há um para data, um para número e um para senha.
+~
+São date, number e password.
+~
+O number aceita min e max. O valor com que o campo começa fica no value.
+~
+O das pessoas: type="number" min="1" max="8" value="2".

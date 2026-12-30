@@ -1,0 +1,45 @@
+A etiqueta no canto
+
+A etiqueta "Novo" devia ficar no canto de cima, à direita, do cartão dela. Ela foi parar no canto da página.
+
+- A etiqueta fica a 10px do alto e a 10px da direita do cartão.
+- Nos dois cartões, cada um com a sua.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livros</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="cartao">
+    <span class="etiqueta">Novo</span>
+    <h2>Torto Arado</h2>
+    <p>Itamar Vieira Junior</p>
+  </div>
+  <div class="cartao">
+    <span class="etiqueta">Novo</span>
+    <h2>Olhos d'água</h2>
+    <p>Conceição Evaristo</p>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.cartao {
+  width: 320px;
+  margin: 20px;
+  padding: 20px;
+  background: #eef2f7;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 8px;
+  background: #c2419b;
+  color: white;
+}

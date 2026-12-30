@@ -1,0 +1,23 @@
+Em coluna, e no meio
+O flex-direction muda a direção da fila:
+
+  row              para o lado (o de início)
+  column           para baixo
+  row-reverse      para o lado, do fim para o começo
+
+Em coluna, o justify-content passa a cuidar da altura, e o align-items, dos lados.
+
+Para pôr algo bem no meio, a receita é:
+
+  .caixa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+  }
+
+Sem uma altura, a caixa tem o tamanho do conteúdo, e não sobra nada para dividir.
+
+Com o grid, é mais curto: display: grid e place-items: center.
+
+Onde se erra: usar row-reverse ou order para mudar a ordem de algo importante. Só a tela muda: o Tab e o leitor de tela seguem o HTML, e a pessoa se perde.

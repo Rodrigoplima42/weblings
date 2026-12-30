@@ -1,0 +1,14 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padaria da Ana</title>
+</head>
+<body>
+  <h1>Padaria da Ana</h1>
+  <p>Pão quentinho às 7h e às 17h.</p>
+  <p>Rua das Flores, 120.</p>
+</body>
+</html>

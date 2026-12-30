@@ -1,0 +1,15 @@
+Herança
+Algumas propriedades passam do pai para os filhos. Em geral, são as do texto: color, font-family, font-size, line-height, text-align. Por isso basta escolher a letra uma vez, no body.
+
+As da caixa não passam: border, padding, margin, background, width. Seria estranho cada palavra em negrito ganhar uma borda.
+
+A herança é fraca: qualquer regra que fale do próprio elemento ganha dela, até as que já vêm no navegador. É o caso do link, que ele pinta de azul, e dos campos e botões, que têm uma letra só deles.
+
+Para pedir a herança de volta:
+
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; }
+
+A segunda regra aparece no começo de quase todo site.
+
+Onde se erra: estranhar que o tamanho no body não mude o botão, e repetir o número nele. Quando o texto mudar, o botão fica para trás.

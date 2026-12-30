@@ -1,0 +1,19 @@
+Textos que parecem outra coisa
+O que sai do localStorage é texto, e um texto só é falso quando está vazio:
+
+  Boolean("false")     true
+  Boolean("0")         true
+  Boolean("")          false
+  Boolean(null)        false
+
+Para um sim ou não, compare com o texto guardado:
+
+  const som = localStorage.getItem("som") === "ligado";
+
+Se nada foi guardado, null não é igual a "ligado", e o resultado é false. Se o normal é estar ligado, pergunte pelo contrário: !== "desligado".
+
+Outra saída é guardar só quando está ligado e apagar quando não está, com o removeItem.
+
+Uma função que recebe o estado e arruma a página toda, como o aplicar daqui, serve para o começo e para o clique. Assim os dois nunca ficam diferentes.
+
+Onde se erra: testar só o caminho de ligar. Quase todo defeito de preferência está em desligar e voltar.

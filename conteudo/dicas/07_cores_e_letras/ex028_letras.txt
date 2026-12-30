@@ -1,0 +1,7 @@
+O navegador usa a primeira letra da lista que conseguir. Em que ordem elas deviam estar?
+~
+Um tamanho precisa de unidade. Já o line-height fica melhor sem nenhuma: o número é "quantas vezes a letra".
+~
+font-weight é o peso, como o negrito. O itálico é o estilo da letra.
+~
+font-family: Georgia, serif; font-size: 1.125rem; line-height: 1.6; font-style: italic;

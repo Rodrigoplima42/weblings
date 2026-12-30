@@ -1,0 +1,7 @@
+A regra do "a" vale para todos os links. Como dizer "só os que estão dentro do nav"?
+~
+Dois seletores com um espaço no meio querem dizer "este, dentro daquele": .caixa p
+~
+O espaço vale para qualquer profundidade. Para "filho direto", o sinal é >.
+~
+nav a e .principal > li.

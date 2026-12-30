@@ -1,0 +1,30 @@
+Rótulos que não funcionam
+
+Em um formulário, clicar no rótulo leva o cursor para o campo dele. Clique em "Nome" e em "E-mail" na prévia: nenhum dos dois funciona.
+
+- Ligue cada rótulo ao seu campo.
+- Faça o campo de e-mail ser do tipo certo, para o celular abrir o teclado com @.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novidades por e-mail</title>
+</head>
+<body>
+  <h1>Receba as novidades</h1>
+  <form>
+    <p>
+      <label>Nome</label>
+      <input id="nome" name="nome">
+    </p>
+    <p>
+      <label for="email">E-mail</label>
+      <input id="e-mail" name="email" type="text">
+    </p>
+    <button>Assinar</button>
+  </form>
+</body>
+</html>

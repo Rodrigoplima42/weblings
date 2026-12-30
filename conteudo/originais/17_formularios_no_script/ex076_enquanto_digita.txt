@@ -1,0 +1,44 @@
+Letras que faltam
+
+O contador devia mudar a cada letra. Ele só muda quando se sai do campo, e a conta está ao contrário.
+
+- Ele mostra quantas letras ainda cabem, de 40, já desde o começo da página.
+- Muda a cada letra, também ao colar e ao apagar.
+- Quando passa do limite, ele ganha a class "passou", e o botão é desligado. Quando volta a caber, os dois voltam ao normal.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recado curto</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <label for="recado">Recado</label>
+  <textarea id="recado">Oi!</textarea>
+  <p id="faltam"></p>
+  <button id="mandar">Mandar</button>
+</body>
+</html>
+=== estilo.css ===
+.passou {
+  color: #b3261e;
+  font-weight: bold;
+}
+=== script.js ===
+const LIMITE = 40;
+const recado = document.querySelector("#recado");
+const faltam = document.querySelector("#faltam");
+const mandar = document.querySelector("#mandar");
+
+function contar() {
+  const resto = recado.value.length - LIMITE;
+  faltam.textContent = resto;
+  if (resto < 0) faltam.classList.add("passou");
+  if (resto < 0) mandar.disabled = true;
+}
+
+recado.addEventListener("change", contar);

@@ -1,0 +1,61 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jornal da Vila</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Jornal da Vila</h1>
+    <nav>
+      <a href="#noticias">Notícias</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="noticias">
+    <article>
+      <h2>Feira muda de rua</h2>
+      <p>A partir de sábado, ela será na Rua do Sol.</p>
+    </article>
+    <article>
+      <h2>Praça ganha horta</h2>
+      <p>Os moradores plantam aos domingos.</p>
+    </article>
+  </main>
+
+  <footer id="contato">
+    <p>Escreva para vila@jornal.example</p>
+  </footer>
+</body>
+</html>
+=== estilo.css ===
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+header,
+footer {
+  padding: 12px 24px;
+  background: #223f78;
+  color: white;
+}
+
+nav a {
+  margin-right: 12px;
+  color: #ffdda6;
+}
+
+main {
+  padding: 12px 24px;
+}
+
+article {
+  margin-bottom: 16px;
+  padding: 4px 16px;
+  border-left: 4px solid #f0913a;
+}

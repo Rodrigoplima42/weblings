@@ -1,0 +1,7 @@
+O querySelector para no primeiro. Há outro, que traz todos.
+~
+O querySelectorAll devolve uma lista. A lista não tem textContent: quem tem é cada item dela.
+~
+Percorra com for (const preco of precos) { ... } e mude um de cada vez.
+~
+O tamanho dessa lista é precos.length.

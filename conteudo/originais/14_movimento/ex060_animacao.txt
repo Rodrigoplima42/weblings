@@ -1,0 +1,33 @@
+O barco parado
+
+O barco devia subir e descer sem parar, e está imóvel. E há quem passe mal com movimento na tela, e avise isso no sistema.
+
+- O barco usa a animação que já está escrita: sobe 12px no meio e volta, em 2 segundos, para sempre.
+- Para quem pede menos movimento, o barco fica parado.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porto</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Passeio de barco</h1>
+  <div class="barco">⛵</div>
+</body>
+</html>
+=== estilo.css ===
+@keyframes ondas {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.barco {
+  width: 60px;
+  font-size: 48px;
+  animation: balanco 2s ease-in-out;
+}

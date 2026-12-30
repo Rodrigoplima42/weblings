@@ -1,0 +1,15 @@
+Flex: arrumar os filhos em uma linha
+Com display: flex, os filhos de um elemento ficam lado a lado:
+
+  .menu {
+    display: flex;
+    gap: 10px;
+  }
+
+O gap é o espaço entre eles. Ele não aparece antes do primeiro nem depois do último.
+
+O flex vale só para os filhos diretos. Os netos continuam como antes, um embaixo do outro.
+
+De início, os itens ficam em uma linha, encostados à esquerda, e todos com a altura do mais alto.
+
+Onde se erra: pôr o flex no item, e não no pai. O flex não diz "me ponha ao lado dos outros", e sim "ponha os meus filhos lado a lado".

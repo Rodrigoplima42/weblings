@@ -1,0 +1,32 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contagem</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p id="numero">Pronto?</p>
+  <button id="comecar">Começar</button>
+</body>
+</html>
+=== script.js ===
+const numero = document.querySelector("#numero");
+const comecar = document.querySelector("#comecar");
+
+comecar.addEventListener("click", () => {
+  let falta = 3;
+  numero.textContent = falta;
+  comecar.disabled = true;
+
+  const relogio = setInterval(() => {
+    falta -= 1;
+    numero.textContent = falta === 0 ? "Já!" : falta;
+    if (falta === 0) {
+      clearInterval(relogio);
+      comecar.disabled = false;
+    }
+  }, 200);
+});

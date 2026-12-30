@@ -1,0 +1,7 @@
+padding é o espaço de dentro da borda, e margin, o de fora. Aqui estão trocados.
+~
+Com dois valores, o primeiro é em cima e embaixo, e o segundo, dos lados.
+~
+Para o espaço entre cartões não valer para o primeiro, fale de "um cartão que vem logo depois de outro".
+~
+.cartao { padding: 16px 24px; } e .cartao + .cartao { margin-top: 20px; }

@@ -1,0 +1,7 @@
+Um link para dentro da página tem duas pontas: o # no href e o id no destino. Confira as duas em cada um.
+~
+Sem o #, "pratos" é o nome de um arquivo.
+~
+O id diferencia maiúsculas de minúsculas, e uma class não serve de destino.
+~
+O último link procura um id="topo", que ninguém tem. Ponha no h1.

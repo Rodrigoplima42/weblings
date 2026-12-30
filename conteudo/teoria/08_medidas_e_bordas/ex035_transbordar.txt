@@ -1,0 +1,20 @@
+Quando não cabe
+Se o conteúdo é maior que a caixa, ele sai por cima do que vem depois. O overflow muda isso:
+
+  overflow: visible;   sai da caixa (o de início)
+  overflow: hidden;    corta
+  overflow: auto;      põe uma barra, só se precisar
+
+Uma palavra não quebra no meio, e um endereço comprido é uma palavra só. Para permitir:
+
+  overflow-wrap: anywhere;
+
+As reticências pedem três coisas juntas: não quebrar a linha, cortar e pedir os três pontos:
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+Na maioria das vezes, o melhor é não fixar a altura, e deixar a caixa crescer com o texto.
+
+Onde se erra: usar height quando se queria min-height. O texto de hoje cabe, e o de amanhã, ou o traduzido, não. E cortar com hidden algo que a pessoa precisa ler inteiro.

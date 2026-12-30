@@ -1,0 +1,36 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="aula">
+    <div class="codigo">
+      <pre>const frase = "Quem tem boca vai a Roma, e quem tem mapa também, desde que saiba para que lado fica o norte";</pre>
+    </div>
+    <div class="texto">Um texto comprido entre aspas ocupa uma linha só.</div>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.aula {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  background: #1d2733;
+  color: #e4ebf1;
+}
+
+.texto {
+  background: #ffe9a8;
+}

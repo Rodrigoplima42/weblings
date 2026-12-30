@@ -1,0 +1,26 @@
+O cadastro que aceita tudo
+
+O navegador sabe conferir um formulário sem nenhum script, se você disser as regras. Este cadastro aceita qualquer coisa:
+
+- "Apelido" é obrigatório e tem de 3 a 12 letras.
+- "CEP" é obrigatório e tem cinco algarismos, um traço e três algarismos, como 30110-012.
+- "Site" pode ficar vazio, mas, se for preenchido, precisa ser um endereço da internet.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro</title>
+</head>
+<body>
+  <h1>Cadastro</h1>
+  <form>
+    <p><label>Apelido <input name="apelido"></label></p>
+    <p><label>CEP <input name="cep" inputmode="numeric"></label></p>
+    <p><label>Site <input name="site"></label></p>
+    <button>Cadastrar</button>
+  </form>
+</body>
+</html>

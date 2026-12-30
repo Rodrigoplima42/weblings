@@ -1,0 +1,41 @@
+A busca exigente
+
+A busca de cidades só acha quem escreve igualzinho, com maiúsculas e acentos. E, quando nada combina, a página fica vazia, sem explicar.
+
+- "sao" acha São Luís e São Paulo. "LUIS" acha São Luís.
+- Espaços no começo e no fim não atrapalham.
+- Sem resultado, aparece "Nenhuma cidade encontrada". Com resultado, essa frase fica escondida.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cidades</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <label>Buscar <input id="busca"></label>
+  <ul id="cidades"></ul>
+  <p id="vazio">Nenhuma cidade encontrada</p>
+</body>
+</html>
+=== script.js ===
+const cidades = ["São Luís", "São Paulo", "Belém", "Goiânia", "Maceió"];
+const busca = document.querySelector("#busca");
+
+function desenhar() {
+  const achadas = cidades.filter((cidade) => cidade.includes(busca.value));
+  document.querySelector("#cidades").replaceChildren(
+    ...achadas.map((cidade) => {
+      const linha = document.createElement("li");
+      linha.textContent = cidade;
+      return linha;
+    }),
+  );
+  document.querySelector("#vazio").hidden = true;
+}
+
+busca.addEventListener("input", desenhar);
+desenhar();

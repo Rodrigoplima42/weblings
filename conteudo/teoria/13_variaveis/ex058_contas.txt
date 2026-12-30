@@ -1,0 +1,17 @@
+O calc
+O calc faz contas dentro de um valor, e pode misturar unidades:
+
+  width: calc(100% - 200px);
+  padding: calc(var(--base) * 2);
+  font-size: calc(1rem + 1vw);
+
+O navegador refaz a conta quando a tela ou a variável muda.
+
+As regras:
+- Em volta de + e de -, um espaço de cada lado. Sem ele, o traço parece parte do nome.
+- Em * e em /, um dos lados é um número puro: 10px * 2, e não 10px * 2px.
+- Os parênteses funcionam como na escola.
+
+Com flex e grid, muitas contas deixam de ser necessárias: o 1fr e o flex: 1 já são "o resto". O calc continua útil para o que foge da grade.
+
+Onde se erra: repetir um número mágico, como calc(100vh - 64px), em vários lugares. Quando o menu mudar, alguém vai ficar para trás. Guarde o número em uma variável.

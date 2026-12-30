@@ -1,0 +1,44 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horários</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Primeiro ônibus</h1>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Linha</th>
+        <th scope="col">Sábado</th>
+        <th scope="col">Domingo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">104</th>
+        <td>5h30</td>
+        <td>6h30</td>
+      </tr>
+      <tr>
+        <th scope="row">206</th>
+        <td>-</td>
+        <td>7h00</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
+=== estilo.css ===
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 14px;
+  border: 1px solid #8a97a5;
+}

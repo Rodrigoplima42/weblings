@@ -1,0 +1,16 @@
+Quem está dentro de quem
+Um espaço entre dois seletores escolhe pelo lugar:
+
+  .cartao p { }      todo p dentro de um .cartao, em qualquer profundidade
+  .cartao > p { }    só os p que são filhos diretos do .cartao
+
+Há também os vizinhos:
+
+  h2 + p { }         o p que vem logo depois de um h2
+  h2 ~ p { }         todo p depois de um h2, no mesmo pai
+
+O navegador lê da direita para a esquerda: acha cada p e pergunta se ele está dentro de um .cartao.
+
+Onde se erra: a diferença que um espaço faz. ".cartao.novo" é um elemento com as duas classes, e ".cartao .novo" é um .novo dentro de um .cartao.
+
+Seletores muito compridos, como "main div ul li a", quebram quando o HTML muda. Quase sempre uma class resolve melhor.

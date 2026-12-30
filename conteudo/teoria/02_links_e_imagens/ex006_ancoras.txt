@@ -1,0 +1,14 @@
+Links para dentro da página
+O id dá um nome a um elemento, e ele não pode se repetir na página. Um href que começa com # leva até o elemento com esse id:
+
+  <a href="#horarios">Ver os horários</a>
+  ...
+  <h2 id="horarios">Horários</h2>
+
+O id é escrito sem o #. Ele só aparece no link, para dizer "nesta página".
+
+Também dá para ir a uma parte de outra página: contato.html#mapa.
+
+Um id não pode ter espaços, e o normal é usar só letras minúsculas, números e traços.
+
+Onde se erra: trocar id por class. A class agrupa vários elementos, para o CSS, e pode se repetir. Um link não sabe ir até ela.

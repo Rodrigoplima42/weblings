@@ -1,0 +1,33 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planta</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="site">
+    <header>Alto</header>
+    <main>Conteúdo</main>
+    <nav>Menu</nav>
+    <footer>Pé</footer>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.site {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  grid-template-areas:
+    "alto alto "
+    "menu meio"
+    "pe   pe  ";
+  gap: 8px;
+}
+
+header { grid-area: alto; background: #ffdda6; }
+main { grid-area: meio; background: #eef5e6; min-height: 120px; }
+nav { grid-area: menu; background: #dfe9f5; }
+footer { grid-area: pe; background: #dccbf7; }

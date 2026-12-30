@@ -1,0 +1,20 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receitas da vó</title>
+</head>
+<body>
+  <h1>Receitas da vó</h1>
+  <h2>Bolos</h2>
+  <h3>Bolo de fubá</h3>
+  <p>Fica melhor no dia seguinte.</p>
+  <h3>Bolo de cenoura</h3>
+  <p>A cobertura é de chocolate.</p>
+  <h2>Sopas</h2>
+  <h3>Sopa de abóbora</h3>
+  <p>Com gengibre, para os dias frios.</p>
+</body>
+</html>

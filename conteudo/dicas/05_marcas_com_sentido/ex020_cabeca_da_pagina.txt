@@ -1,0 +1,7 @@
+O idioma fica no atributo lang do html. O do português do Brasil é pt-BR.
+~
+Para o celular, falta um <meta name="viewport">. Os outros exercícios têm um, igual ao que você precisa.
+~
+A descrição também é um meta: <meta name="description" content="...">, com o seu texto no content.
+~
+O lang vale em qualquer elemento. Ponha "Sunset Trail" em um <span lang="en">.

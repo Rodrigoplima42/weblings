@@ -1,0 +1,18 @@
+Guardar no navegador
+O localStorage guarda textos com um nome, no navegador da pessoa. Eles continuam lá depois de fechar a página:
+
+  localStorage.setItem("apelido", "Bia");
+  localStorage.getItem("apelido");       "Bia"
+  localStorage.getItem("outro");         null
+  localStorage.removeItem("apelido");
+  localStorage.clear();                  apaga tudo
+
+O ?? dá um valor para quando vier null:
+
+  const apelido = localStorage.getItem("apelido") ?? "visitante";
+
+Cada site tem o seu, e um não vê o do outro. Cabem uns 5 MB. O sessionStorage é igual, mas some ao fechar a aba.
+
+Na prévia daqui, o que você guarda continua quando você salva o arquivo, e some ao trocar de exercício.
+
+Onde se erra: guardar ali uma senha ou algo importante. Qualquer script da página lê, e a pessoa pode limpar o navegador a qualquer hora. E esquecer que tudo vira texto: um elemento vira [object ...], e um número volta como "7".

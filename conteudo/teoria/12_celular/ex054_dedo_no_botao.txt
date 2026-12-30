@@ -1,0 +1,16 @@
+Começar pelo celular
+Há dois jeitos de escrever uma página para várias telas:
+- Da grande para a pequena, com max-width: a página normal é a larga, e o @media conserta o celular.
+- Da pequena para a grande, com min-width: a página normal é a do celular, e o @media aproveita o espaço que aparece.
+
+O segundo costuma dar menos trabalho. No celular, quase tudo é uma coluna, que é como o navegador já faz:
+
+  .lista { display: grid; gap: 8px; }
+
+  @media (min-width: 800px) {
+    .lista { grid-template-columns: 1fr 1fr; }
+  }
+
+O dedo cobre uns 44px da tela, e por isso esse é o tamanho recomendado para o que se toca. Aumente a área com padding, e não só a letra: tudo dentro do link é clicável.
+
+Onde se erra: pôr margin em vez de padding. O espaço aparece, mas o toque nele não faz nada. E um a dentro de um texto não ganha altura com padding, porque não é um bloco. Dentro de um flex, ele vira um.

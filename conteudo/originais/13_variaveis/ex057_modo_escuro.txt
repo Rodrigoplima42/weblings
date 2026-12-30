@@ -1,0 +1,53 @@
+De noite, no escuro
+
+Quem usa o computador no modo escuro abre esta página e leva um clarão. Use o botão "Modo escuro", em cima da prévia, para ver.
+
+- No modo claro, fundo #ffffff e letra #1d2733.
+- No escuro, fundo #121920 e letra #e4ebf1. O cartão também muda: já há uma cor para ele.
+- O contraste do link é de pelo menos 4,5 nos dois.
+- Os campos do navegador também ficam escuros: use o color-scheme.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitura</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Clube de leitura</h1>
+  <p class="cartao">Este mês: Vidas Secas. <a href="#inscricao">Inscreva-se</a>.</p>
+  <input aria-label="Seu nome" placeholder="Seu nome">
+</body>
+</html>
+=== estilo.css ===
+:root {
+  --fundo: #ffffff;
+  --letra: #1d2733;
+  --cartao: #eef2f7;
+  --link: #223f78;
+}
+
+@media (prefers-color-mode: dark) {
+  body {
+    --fundo: #121920;
+    --letra: #e4ebf1;
+    --cartao: #1f2a35;
+  }
+}
+
+body {
+  background: var(--fundo);
+  color: var(--letra);
+}
+
+.cartao {
+  padding: 16px;
+  background: #eef2f7;
+}
+
+a {
+  color: var(--link);
+}

@@ -1,0 +1,25 @@
+Links que não chegam lá
+
+Clique nos três links da prévia: a barra em cima dela diz aonde cada um levaria. Nenhum está certo.
+
+- "Biblioteca" vai para o site https://biblioteca.example
+- "Escreva para nós" abre um e-mail para oi@bairro.example
+- "Agenda" vai para a página agenda.html, que fica na mesma pasta desta.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bairro Vivo</title>
+</head>
+<body>
+  <h1>Bairro Vivo</h1>
+  <ul>
+    <li><a href="biblioteca.example">Biblioteca</a></li>
+    <li><a href="oi@bairro.example">Escreva para nós</a></li>
+    <li><a link="agenda.html">Agenda</a></li>
+  </ul>
+</body>
+</html>

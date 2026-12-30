@@ -1,0 +1,7 @@
+grid-column: 2 quer dizer "vá para a segunda coluna". Para ocupar duas, há uma palavra.
+~
+A palavra é span: grid-column: span 2. Para as linhas, a propriedade é grid-row.
+~
+Em 1 / 3, os números são as linhas que separam as colunas, e não as colunas. Três colunas têm quatro dessas linhas.
+~
+A faixa: grid-column: 1 / -1, em que -1 é a última linha. O 1 / 4 dá no mesmo.

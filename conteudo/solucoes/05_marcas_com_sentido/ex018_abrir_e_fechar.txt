@@ -1,0 +1,22 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dúvidas</title>
+</head>
+<body>
+  <h1>Dúvidas</h1>
+
+  <details open>
+    <summary>Quantos livros posso levar?</summary>
+    <p>Até cinco, por duas semanas.</p>
+  </details>
+
+  <details>
+    <summary>Posso renovar pela internet?</summary>
+    <p>Sim, uma vez, se ninguém estiver na fila.</p>
+  </details>
+</body>
+</html>

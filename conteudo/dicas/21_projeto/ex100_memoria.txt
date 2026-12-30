@@ -1,0 +1,7 @@
+São duas funções. Uma guarda, com JSON.stringify, e é chamada depois de oferecer e depois de retirar.
+~
+A outra roda na abertura: se há algo guardado, usa. Se não, busca o ofertas.json. Nos dois casos, desenha.
+~
+O getItem devolve null quando nada foi guardado, e "[]" quando a pessoa esvaziou o mural. "[]" é um texto que não está vazio, e por isso conta como guardado.
+~
+Ponha tudo em um try. Uma resposta que não está ok também é uma falha: throw new Error(...). No catch, troque o texto do vazio. O desenhar, no fim, mostra o aviso, porque não há ofertas.

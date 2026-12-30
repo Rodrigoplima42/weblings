@@ -1,0 +1,55 @@
+A foto maior que a tela
+
+A foto grande passa da tela do celular, e as miniaturas estão achatadas.
+
+- A foto grande nunca passa da caixa dela, nem fica maior que o tamanho original, de 800px. A proporção não muda.
+- As miniaturas são quadrados que preenchem a coluna. A imagem é cortada, e não espremida.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirante</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <img class="grande" src="serra.svg" alt="Serra ao entardecer" width="800" height="400">
+    <div class="miniaturas">
+      <img src="serra.svg" alt="Serra, vista 1">
+      <img src="serra.svg" alt="Serra, vista 2">
+      <img src="serra.svg" alt="Serra, vista 3">
+    </div>
+  </main>
+</body>
+</html>
+=== estilo.css ===
+body {
+  margin: 0;
+}
+
+.grande {
+  width: 800px;
+  height: 400px;
+}
+
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.miniaturas img {
+  width: 100%;
+  height: 100px;
+  object-fit: fill;
+}
+=== serra.svg ===
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#f7b267"/>
+  <circle cx="560" cy="170" r="60" fill="#fff0c9"/>
+  <path d="M0 300 L180 130 L330 270 L470 160 L640 290 L800 200 V400 H0 Z" fill="#5b2a86"/>
+  <path d="M0 360 L220 260 L460 350 L800 270 V400 H0 Z" fill="#2f1547"/>
+</svg>

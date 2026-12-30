@@ -1,0 +1,36 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clima</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button data-cidade="recife">Recife</button>
+  <button data-cidade="lima">Lima</button>
+  <button data-cidade="curitiba">Curitiba</button>
+  <p id="clima"></p>
+</body>
+</html>
+=== script.js ===
+const clima = document.querySelector("#clima");
+
+async function mostrar(cidade, nome) {
+  const resposta = await fetch(`${cidade}.json`);
+  if (!resposta.ok) {
+    clima.textContent = `Não achei o clima de ${nome}`;
+    return;
+  }
+  const { graus } = await resposta.json();
+  clima.textContent = `${nome}: ${graus} graus`;
+}
+
+for (const botao of document.querySelectorAll("button")) {
+  botao.addEventListener("click", () => mostrar(botao.dataset.cidade, botao.textContent));
+}
+=== recife.json ===
+{ "graus": 29 }
+=== curitiba.json ===
+{ "graus": 14 }

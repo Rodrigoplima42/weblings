@@ -1,0 +1,42 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button data-ordem="chegada">Chegada</button>
+  <button data-ordem="preco">Preço</button>
+  <button data-ordem="nome">Nome</button>
+  <ol id="produtos"></ol>
+</body>
+</html>
+=== script.js ===
+const produtos = [
+  { nome: "Uva", preco: 9 },
+  { nome: "Banana", preco: 6 },
+  { nome: "Água", preco: 10 },
+  { nome: "Jaca", preco: 25 },
+];
+
+const ordens = {
+  chegada: (lista) => lista,
+  preco: (lista) => lista.toSorted((a, b) => a.preco - b.preco),
+  nome: (lista) => lista.toSorted((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
+};
+
+function desenhar(ordem) {
+  document.querySelector("#produtos").replaceChildren(
+    ...ordens[ordem](produtos).map(({ nome, preco }) => {
+      const linha = document.createElement("li");
+      linha.textContent = `${nome}: R$ ${preco}`;
+      return linha;
+    }),
+  );
+}
+
+for (const botao of document.querySelectorAll("button")) botao.addEventListener("click", () => desenhar(botao.dataset.ordem));
+desenhar("chegada");

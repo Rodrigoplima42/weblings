@@ -1,0 +1,17 @@
+Crescer e encolher
+Cada item de um flex tem três valores:
+
+  flex-grow      quanto ele cresce com a sobra (0: não cresce)
+  flex-shrink    quanto ele encolhe quando falta (1: encolhe)
+  flex-basis     o tamanho de que ele parte (auto)
+
+O flex junta os três, e flex: 1 é o mais usado: cresce e fica com a sobra. Se dois itens têm flex: 1, dividem em partes iguais. Com flex: 2 e flex: 1, um fica com o dobro da sobra do outro.
+
+  .conteudo { flex: 1; }
+  .lateral { flex: 0 0 200px; }
+
+O segundo não cresce, não encolhe e tem 200px.
+
+Um item não encolhe abaixo do tamanho do conteúdo dele. O min-width: 0 tira esse limite.
+
+Onde se erra: ícones e bolinhas que ficam espremidos quando o texto ao lado cresce. O width deles é só um ponto de partida, e o flex os encolhe. Use flex-shrink: 0.

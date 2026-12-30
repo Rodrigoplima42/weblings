@@ -1,0 +1,35 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="abas">
+    <button aria-pressed="true"><span>🐟</span> <b>Peixes</b></button>
+    <button aria-pressed="false"><span>🐦</span> <b>Aves</b></button>
+    <button aria-pressed="false"><span>🐢</span> <b>Répteis</b></button>
+  </div>
+  <h2 id="titulo">Peixes</h2>
+</body>
+</html>
+=== estilo.css ===
+[aria-pressed="true"] {
+  background: #223f78;
+  color: white;
+}
+=== script.js ===
+const abas = document.querySelectorAll(".abas button");
+const titulo = document.querySelector("#titulo");
+
+function escolher(evento) {
+  const escolhida = evento.currentTarget;
+  titulo.textContent = escolhida.querySelector("b").textContent;
+  for (const aba of abas) aba.setAttribute("aria-pressed", aba === escolhida);
+}
+
+for (const aba of abas) aba.addEventListener("click", escolher);

@@ -1,0 +1,42 @@
+Enfeites que não estão no HTML
+
+As aspas em volta da frase e a estrela de cada item são enfeites. Eles não precisam estar no HTML: o CSS pode criá-los.
+
+- A frase ganha “ antes e ” depois.
+- Cada item da lista ganha "★ " antes, na cor #f0913a. O texto do item continua preto.
+- A lista perde as bolinhas.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frases</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <blockquote>Viver é muito perigoso</blockquote>
+  <ul>
+    <li>Grande Sertão: Veredas</li>
+    <li>Sagarana</li>
+  </ul>
+</body>
+</html>
+=== estilo.css ===
+ul {
+  list-style: none;
+}
+
+blockquote::before {
+  text: "“";
+}
+
+blockquote::before {
+  content: "”";
+}
+
+li {
+  content: "★ ";
+  color: #f0913a;
+}

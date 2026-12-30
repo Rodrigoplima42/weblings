@@ -1,0 +1,18 @@
+Grid: linhas e colunas
+O grid divide o elemento em linhas e colunas, e põe os filhos nas células, em ordem:
+
+  .painel {
+    display: grid;
+    grid-template-columns: 150px 1fr 1fr;
+    gap: 10px;
+  }
+
+São três colunas: a primeira tem 150px, e as outras duas dividem o que sobra. O fr é uma parte da sobra, já descontados os tamanhos fixos e o gap.
+
+O quarto filho vai para a segunda linha. As linhas aparecem conforme precisa, com a altura do conteúdo.
+
+Outros tamanhos: auto é o do conteúdo, e minmax(100px, 1fr) é um mínimo e um máximo.
+
+Flex ou grid? O flex arruma uma fila, e cada item tem o seu tamanho. O grid arruma uma grade, e o pai decide os tamanhos.
+
+Onde se erra: usar porcentagens com gap. 50% e 50% já são a largura toda, e o gap faz passar da tela. O fr faz essa conta.

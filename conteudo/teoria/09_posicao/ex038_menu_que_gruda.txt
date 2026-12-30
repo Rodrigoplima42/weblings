@@ -1,0 +1,14 @@
+Presos à tela
+O sticky é um meio-termo: o elemento fica no lugar dele até a página rolar e ele encostar na distância pedida. Aí gruda:
+
+  .titulo-da-tabela { position: sticky; top: 0; }
+
+Sem top, bottom, left ou right, ele nunca gruda. E ele só gruda enquanto o pai dele está na tela: um menu sozinho dentro de um header vai embora com o header.
+
+O fixed fica sempre no mesmo ponto da tela, e a página rola por baixo:
+
+  .voltar { position: fixed; right: 16px; bottom: 16px; }
+
+Ele sai da fila e não ocupa espaço. Deixe um padding no fim da página, para o botão não cobrir a última linha.
+
+Onde se erra: um sticky que não gruda por causa de um ancestral com overflow: hidden ou auto. Ele gruda dentro desse ancestral, que não rola.

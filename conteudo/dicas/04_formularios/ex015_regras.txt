@@ -1,0 +1,7 @@
+Cada regra é um atributo do input. O obrigatório é required.
+~
+minlength e maxlength dizem o menor e o maior tamanho do texto. Para um endereço, existe um type.
+~
+O pattern recebe um modelo, escrito como expressão regular. [0-9]{5} quer dizer "cinco algarismos".
+~
+O do CEP: pattern="[0-9]{5}-[0-9]{3}". O do site: type="url".

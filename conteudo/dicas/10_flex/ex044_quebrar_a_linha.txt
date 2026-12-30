@@ -1,0 +1,5 @@
+De início, um flex põe todos em uma linha só e encolhe quem for preciso. Há uma propriedade que deixa passar para a linha de baixo.
+~
+Ela é a flex-wrap, com o valor wrap.
+~
+No gap com dois valores, o primeiro é o espaço entre as linhas. Aqui ele é 0.

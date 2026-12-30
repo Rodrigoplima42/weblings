@@ -1,0 +1,37 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convidados</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p id="total"></p>
+  <ul id="convidados"></ul>
+  <button id="chamar">Chamar mais um</button>
+</body>
+</html>
+=== script.js ===
+const convidados = ["Bento", "Clara"];
+const fila = ["Dora", "Elias", "Flora"];
+const lista = document.querySelector("#convidados");
+
+function desenhar() {
+  lista.replaceChildren();
+  for (const nome of convidados) {
+    const linha = document.createElement("li");
+    linha.textContent = nome;
+    lista.append(linha);
+  }
+  document.querySelector("#total").textContent = `${convidados.length} na festa`;
+}
+
+document.querySelector("#chamar").addEventListener("click", () => {
+  if (fila.length === 0) return;
+  convidados.push(fila.shift());
+  desenhar();
+});
+
+desenhar();

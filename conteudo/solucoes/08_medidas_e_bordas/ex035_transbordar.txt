@@ -1,0 +1,37 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caixas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="caixa endereco">https://biblioteca.example/acervo/fotografias-antigas</div>
+  <div class="caixa recado">Oi! Passei aí hoje cedo e ninguém atendeu. Deixei o bolo com a vizinha do 12, que prometeu não comer. Volto amanhã para buscar a forma e a caixa das fotos.</div>
+  <div class="caixa titulo">Lista completa dos aniversariantes do mês</div>
+</body>
+</html>
+=== estilo.css ===
+.caixa {
+  width: 200px;
+  margin-bottom: 40px;
+  padding: 8px;
+  border: 2px solid #223f78;
+}
+
+.endereco {
+  overflow-wrap: anywhere;
+}
+
+.recado {
+  height: 80px;
+  overflow: auto;
+}
+
+.titulo {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

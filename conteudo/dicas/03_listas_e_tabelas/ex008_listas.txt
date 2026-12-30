@@ -1,0 +1,7 @@
+São dois elementos: um para lista com ordem, que mostra números, e outro para lista sem ordem.
+~
+ol é a lista com ordem (ordered), e ul, a sem ordem (unordered).
+~
+Uma lista de dentro fica dentro do li, antes do </li> dele, e não solta entre os itens.
+~
+O item fica assim: <li>Recheio, depois um <ul> com os dois <li>, o </ul> e só então o </li>.

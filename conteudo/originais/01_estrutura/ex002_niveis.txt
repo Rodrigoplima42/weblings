@@ -1,0 +1,30 @@
+Títulos fora de ordem
+
+Quem fez esta página escolheu cada título pelo tamanho da letra. Um leitor de tela, que lê a página em voz alta, usa os títulos como um sumário, e este sumário está bagunçado.
+
+- "Receitas da vó" é o título da página.
+- "Bolos" e "Sopas" são as duas partes dela.
+- "Bolo de fubá" e "Bolo de cenoura" ficam dentro de "Bolos", e "Sopa de abóbora", dentro de "Sopas".
+
+Troque só os níveis dos títulos. Os textos ficam como estão.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receitas da vó</title>
+</head>
+<body>
+  <h2>Receitas da vó</h2>
+  <h4>Bolos</h4>
+  <h2>Bolo de fubá</h2>
+  <p>Fica melhor no dia seguinte.</p>
+  <h5>Bolo de cenoura</h5>
+  <p>A cobertura é de chocolate.</p>
+  <h1>Sopas</h1>
+  <h4>Sopa de abóbora</h4>
+  <p>Com gengibre, para os dias frios.</p>
+</body>
+</html>

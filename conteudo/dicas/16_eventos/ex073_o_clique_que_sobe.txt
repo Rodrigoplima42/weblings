@@ -1,0 +1,7 @@
+O clique no botão também é um clique no cartão, porque o botão está dentro dele. O evento sobe do filho para o pai.
+~
+São dois pedidos diferentes ao evento: "não suba" e "não faça o que o navegador faria".
+~
+stopPropagation impede de subir, e preventDefault impede de abrir o link.
+~
+No "Apagar", receba o evento e chame evento.stopPropagation(). No link, troque por evento.preventDefault().

@@ -1,0 +1,29 @@
+Perguntas que abrem sem script
+
+Nas dúvidas da biblioteca, as respostas deviam começar escondidas e abrir com um clique na pergunta. O HTML faz isso sozinho.
+
+- Cada dúvida abre e fecha com um clique na pergunta.
+- A primeira já vem aberta, e a segunda, fechada.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dúvidas</title>
+</head>
+<body>
+  <h1>Dúvidas</h1>
+
+  <div>
+    <p>Quantos livros posso levar?</p>
+    <p>Até cinco, por duas semanas.</p>
+  </div>
+
+  <div>
+    <p>Posso renovar pela internet?</p>
+    <p>Sim, uma vez, se ninguém estiver na fila.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+O header é um caso de flex, e as ofertas, de grid. Você já escreveu os dois.
+~
+As colunas: repeat(auto-fit, minmax(220px, 1fr)).
+~
+No escuro, só as variáveis mudam: @media (prefers-color-scheme: dark) { :root { ... } }
+~
+Troque --fundo, --letra e --cartao, e ponha color-scheme: dark no mesmo lugar, para os campos acompanharem.

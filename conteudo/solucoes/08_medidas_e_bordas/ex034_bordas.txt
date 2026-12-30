@@ -1,0 +1,44 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="cartao">
+    <img class="foto" src="lia.svg" alt="Lia, de óculos">
+    <h2>Lia Souza</h2>
+    <p>Conta histórias do bairro.</p>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.cartao {
+  width: 260px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  text-align: center;
+}
+
+.foto {
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  border: 4px solid #f0913a;
+  border-radius: 50%;
+}
+
+h2 {
+  border-bottom: 2px dashed #8a97a5;
+}
+=== lia.svg ===
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+  <rect width="100" height="100" fill="#bfe3d6"/>
+  <circle cx="50" cy="42" r="20" fill="#a9714b"/>
+  <path d="M14 100 Q50 52 86 100 Z" fill="#5b2a86"/>
+  <path d="M34 42 h12 M54 42 h12" stroke="#1d2733" stroke-width="5"/>
+</svg>

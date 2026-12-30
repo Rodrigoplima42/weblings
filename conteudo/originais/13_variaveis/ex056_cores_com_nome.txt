@@ -1,0 +1,52 @@
+Uma cor em um lugar só
+
+A cor da marca aparece em vários lugares. Dê um nome a ela, para trocar tudo de uma vez.
+
+- A variável se chama --marca, vale #5b2a86 e serve para a página inteira.
+- O alto, o link e o botão usam a variável.
+- Dentro de .promocao, a mesma variável vale #b3261e, e o botão de lá muda sozinho.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papelaria</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>Papelaria Traço</header>
+  <p>Veja os <a href="#cadernos">cadernos novos</a>.</p>
+  <button>Comprar</button>
+  <section class="promocao">
+    <p>Só hoje: três pelo preço de dois.</p>
+    <button>Aproveitar</button>
+  </section>
+</body>
+</html>
+=== estilo.css ===
+header {
+  marca: #5b2a86;
+}
+
+header {
+  padding: 12px;
+  background: var(--marca);
+  color: white;
+}
+
+a {
+  color: --marca;
+}
+
+button {
+  border: 0;
+  padding: 8px 16px;
+  background: var(--marca);
+  color: white;
+}
+
+.promocao {
+  background: #b3261e;
+}

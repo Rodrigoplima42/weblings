@@ -1,0 +1,19 @@
+Do script para a página
+O document é a página, e o querySelector acha nela o primeiro elemento que combina com um seletor do CSS:
+
+  const titulo = document.querySelector("h1");
+  const aviso = document.querySelector(".aviso");
+  const total = document.querySelector("#total");
+
+O que volta é um objeto. Mexer nele muda a página na hora:
+
+  total.textContent = "42";
+  titulo.id = "topo";
+
+Se nada combina, o querySelector devolve null. O erro só aparece na linha seguinte, ao usar o null:
+
+  Cannot set properties of null
+
+Quando ler isso, confira o seletor, e não a linha do erro.
+
+Onde se erra: um nome de propriedade errado. O JavaScript deixa criar propriedades novas em qualquer objeto, e por isso não reclama. Se a linha roda e nada muda, desconfie do nome.

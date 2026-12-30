@@ -1,0 +1,13 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'python3'. Instale o Python 3.12 ou mais novo." >&2
+    exit 1
+fi
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+    echo "O weblings precisa do Python 3.12 ou mais novo (o seu é o $(python3 -V 2>&1 | cut -d' ' -f2))." >&2
+    exit 1
+fi
+
+PYTHONPYCACHEPREFIX="$raiz/.cache" exec python3 -X utf8 "$raiz/src/main.py" "$@"

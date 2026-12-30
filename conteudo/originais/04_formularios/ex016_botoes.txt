@@ -1,0 +1,26 @@
+O botão que envia sem querer
+
+No formulário da doação, "Ver exemplo" devia só abrir um exemplo, mas envia o formulário. E o "Enviar" não envia nada.
+
+- "Enviar" envia o formulário.
+- "Ver exemplo" não envia nem apaga nada.
+- "Limpar" devolve os campos ao que eram no começo.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doação</title>
+</head>
+<body>
+  <h1>Doe um livro</h1>
+  <form id="doacao">
+    <p><label>Título <input name="titulo"></label></p>
+    <button>Ver exemplo</button>
+    <button type="button">Limpar</button>
+  </form>
+  <button>Enviar</button>
+</body>
+</html>

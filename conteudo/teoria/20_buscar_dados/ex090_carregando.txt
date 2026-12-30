@@ -1,0 +1,22 @@
+Os três estados de uma busca
+Toda busca pode estar esperando, ter dado certo ou ter dado errado, e a página precisa mostrar os três:
+
+  aviso.textContent = "Salvando...";
+  try {
+    await salvar();
+    aviso.textContent = "Salvo.";
+  } catch {
+    aviso.textContent = "Não consegui salvar.";
+  } finally {
+    botao.disabled = false;
+  }
+
+O await dentro do try faz o erro da promessa cair no catch. Sem o await, ele escapa.
+
+O finally roda nos dois casos. É o lugar de desfazer o que se fez no começo: ligar o botão, esconder a rodinha.
+
+O role="status" faz o leitor de tela ler a mensagem quando ela muda, sem tirar a pessoa de onde está.
+
+Diga o que a pessoa pode fazer. "Sem conexão. Tente de novo." ajuda mais que "Erro inesperado".
+
+Onde se erra: ligar o botão de volta só no caminho bom. A pessoa vê a falha e não consegue tentar outra vez.

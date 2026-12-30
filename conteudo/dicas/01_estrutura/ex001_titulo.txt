@@ -1,0 +1,5 @@
+Compare o começo e o fim da linha do título. O que muda entre a marca que abre e a que fecha?
+~
+A marca que fecha tem uma barra: </p>, </title>, </body>.
+~
+No fim do título está escrito <h1>, e devia ser </h1>.

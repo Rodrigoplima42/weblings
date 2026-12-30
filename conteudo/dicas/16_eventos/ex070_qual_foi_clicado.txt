@@ -1,0 +1,7 @@
+A função recebe o evento, e ele sabe onde aconteceu.
+~
+O evento.target é o elemento exato em que se clicou, que pode ser o emoji. O evento.currentTarget é aquele em que você pôs o addEventListener.
+~
+const escolhida = evento.currentTarget;
+~
+Para marcar só uma, compare cada aba com a escolhida: aba === escolhida dá true ou false.

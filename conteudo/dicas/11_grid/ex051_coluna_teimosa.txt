@@ -1,0 +1,7 @@
+1fr não encolhe abaixo do conteúdo: ele quer dizer minmax(auto, 1fr). Que mínimo deixaria a coluna encolher?
+~
+minmax(0, 1fr) diz que o mínimo é zero.
+~
+Com a coluna no tamanho certo, o texto do pre sai por cima da outra. O overflow: auto põe a barra.
+~
+grid-template-columns: repeat(2, minmax(0, 1fr)); e, no pre, overflow: auto;

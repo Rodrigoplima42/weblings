@@ -1,0 +1,16 @@
+Os tipos de campo
+O input muda de cara e de comportamento com o type:
+
+  <input type="email" name="email">
+  <input type="number" name="idade" min="0" max="120">
+  <input type="time" name="hora">
+  <input type="color" name="cor">
+  <input type="checkbox" name="aceito">
+
+O date abre um calendário, o number só aceita números, e o password esconde o texto. No celular, o teclado muda para combinar.
+
+O min e o max valem para números e para datas. O value é o que já vem preenchido.
+
+Onde se erra: usar number para tudo o que tem algarismos. CPF, CEP e telefone não são quantidades: ninguém soma dois CEPs, e o number apagaria o zero da esquerda. Para eles, use um campo de texto com inputmode="numeric", que abre o teclado de números.
+
+O password só esconde o texto na tela. Quem protege a senha no caminho é o https.

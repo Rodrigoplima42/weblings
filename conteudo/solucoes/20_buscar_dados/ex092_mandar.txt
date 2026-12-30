@@ -1,0 +1,38 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mascote</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <form id="votar">
+    <label>Mascote <input name="nome" value="Quati" required></label>
+    <button>Votar</button>
+  </form>
+  <p id="aviso" role="status"></p>
+</body>
+</html>
+=== script.js ===
+const formulario = document.querySelector("#votar");
+const aviso = document.querySelector("#aviso");
+const botao = formulario.querySelector("button");
+
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  if (botao.disabled) return;
+  botao.disabled = true;
+  const nome = formulario.elements.nome.value;
+
+  const resposta = await fetch("votos.json", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome }),
+  });
+  aviso.textContent = resposta.ok ? `Obrigado! Você votou em ${nome}` : "Não consegui votar.";
+  botao.disabled = false;
+});
+=== votos.json ===
+[]

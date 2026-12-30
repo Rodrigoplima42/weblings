@@ -1,0 +1,29 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doar</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <p>
+    <button class="doar">Doar</button>
+    <button>Agora não</button>
+  </p>
+</body>
+</html>
+=== estilo.css ===
+.doar {
+  padding: 10px 20px;
+  border: 0;
+  background: #1f8f63;
+  color: white;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.doar:hover {
+  background: #17624a;
+  transform: scale(1.1);
+}

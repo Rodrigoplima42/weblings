@@ -1,0 +1,7 @@
+Os atributos data- não viram propriedades do elemento. Eles ficam todos em um objeto só: o dataset.
+~
+No dataset, o data- some, e cada traço vira uma maiúscula: data-em-estoque é dataset.emEstoque.
+~
+O valor é sempre um texto: "0" não é igual a 0 com o ===. Use Number( ).
+~
+O disabled está ligado só por existir, qualquer que seja o valor. No script, use botao.disabled = true.

@@ -1,0 +1,30 @@
+Pequeno, médio e grande ao mesmo tempo
+
+Na prévia, dá para marcar os três tamanhos de pizza de uma vez, e o pedido chega sem dizer qual foi.
+
+- Só um tamanho pode ficar marcado, e o médio já vem marcado.
+- O tamanho é enviado com o nome "tamanho" e o valor p, m ou g.
+- "Borda recheada" continua podendo ser marcada à parte, e é enviada com o nome "borda".
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza</title>
+</head>
+<body>
+  <h1>Monte a sua pizza</h1>
+  <form>
+    <fieldset>
+      <legend>Tamanho</legend>
+      <label><input type="radio" name="pequena"> Pequena</label>
+      <label><input type="radio" name="media"> Média</label>
+      <label><input type="radio" name="grande"> Grande</label>
+    </fieldset>
+    <p><label><input type="radio" name="borda"> Borda recheada</label></p>
+    <button>Pedir</button>
+  </form>
+</body>
+</html>

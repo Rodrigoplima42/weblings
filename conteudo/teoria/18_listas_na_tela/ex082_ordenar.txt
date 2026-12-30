@@ -1,0 +1,15 @@
+Pôr em ordem
+A função de ordenar recebe dois itens e devolve um número: negativo se o primeiro vem antes, positivo se vem depois, zero se tanto faz.
+
+  numeros.toSorted((a, b) => a - b);        do menor para o maior
+  numeros.toSorted((a, b) => b - a);        do maior para o menor
+
+Sem essa função, tudo é comparado como texto, e 10 vem antes de 9.
+
+O sort muda o array em que é chamado. O toSorted devolve um novo. O reverse e o splice também mudam o original, e têm os pares toReversed e toSpliced.
+
+Para palavras, o < e o > comparam os códigos das letras: as maiúsculas vêm antes das minúsculas, e as acentuadas, depois do z. O localeCompare segue o dicionário:
+
+  nomes.toSorted((a, b) => a.localeCompare(b, "pt-BR"));
+
+Onde se erra: chamar sort em um array que outra parte da página usa. Ele muda para todos, sem aviso.

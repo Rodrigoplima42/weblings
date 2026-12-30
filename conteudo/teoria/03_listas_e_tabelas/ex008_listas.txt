@@ -1,0 +1,23 @@
+Listas
+A ul mostra bolinhas e serve quando a ordem não importa. A ol mostra números e serve para passos e classificações. Nas duas, cada item é um li:
+
+  <ol>
+    <li>Abra a torneira.</li>
+    <li>Molhe as mãos.</li>
+  </ol>
+
+Uma lista pode ficar dentro de um item de outra:
+
+  <ul>
+    <li>Frutas
+      <ul>
+        <li>Caju</li>
+        <li>Manga</li>
+      </ul>
+    </li>
+    <li>Verduras</li>
+  </ul>
+
+O </li> de "Frutas" só vem depois da lista de dentro.
+
+Onde se erra: pôr a lista de dentro entre dois li. Dentro de ul e de ol, só pode haver li. E digitar os números na mão: a ol conta sozinha, e acerta quando um passo entra no meio.

@@ -1,0 +1,38 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gastos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <table>
+    <thead>
+      <tr><th>Mês</th><th>Gasto</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Janeiro</td><td>310</td></tr>
+      <tr><td>Fevereiro</td><td>280</td></tr>
+      <tr><td>Março</td><td>295</td></tr>
+      <tr><td>Abril</td><td>300</td></tr>
+      <tr><td>Total</td><td>1185</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
+=== estilo.css ===
+td,
+th {
+  padding: 6px 18px;
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: #e8eef5;
+}
+
+tbody tr:last-child {
+  font-weight: bold;
+}

@@ -1,0 +1,5 @@
+O navegador lê o HTML de cima para baixo e, ao achar um script, para tudo e o roda. O h1 já existia nessa hora?
+~
+Há um atributo do script que diz "baixe agora, mas só rode quando a página estiver pronta".
+~
+O atributo é o defer, sem valor: <script src="script.js" defer></script>

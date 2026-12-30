@@ -1,0 +1,35 @@
+A lista que já vem respondida
+
+No cadastro da oficina, quem não mexe na lista de cidades é inscrito em Aracaju, a primeira. E o campo de recado tem uma linha só.
+
+- A lista começa em "Escolha uma cidade", que não vale como resposta: sem escolher, o formulário não pode ser enviado.
+- Cada cidade é enviada pela sigla: AJU, BEL e CWB.
+- O recado é um campo de várias linhas, com 4 à mostra.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina</title>
+</head>
+<body>
+  <h1>Oficina de cerâmica</h1>
+  <form>
+    <p>
+      <label for="cidade">Cidade</label>
+      <select id="cidade" name="cidade">
+        <option>Aracaju</option>
+        <option>Belém</option>
+        <option>Curitiba</option>
+      </select>
+    </p>
+    <p>
+      <label for="recado">Recado</label>
+      <input id="recado" name="recado">
+    </p>
+    <button>Inscrever</button>
+  </form>
+</body>
+</html>

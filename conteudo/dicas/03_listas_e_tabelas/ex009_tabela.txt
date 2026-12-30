@@ -1,0 +1,7 @@
+O navegador põe as células na ordem em que elas aparecem. Se falta uma no meio, as seguintes andam para o lado.
+~
+A célula comum é td, e a de título é th.
+~
+No th, o atributo scope diz de quem ele é título: col, da coluna, ou row, da linha.
+~
+A primeira linha usa <th scope="col">, e o 104 e o 206, <th scope="row">.

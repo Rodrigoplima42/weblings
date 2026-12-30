@@ -1,0 +1,7 @@
+Todo botão dentro de um formulário envia, a não ser que o type dele diga outra coisa.
+~
+São três tipos: submit, que envia, reset, que limpa, e button, que não faz nada sozinho.
+~
+Um botão fora do <form> não pertence a formulário nenhum. Leve o "Enviar" para dentro.
+~
+"Ver exemplo" é type="button", e "Limpar", type="reset".

@@ -1,0 +1,35 @@
+Os cartões lado a lado
+
+Os três pratos deviam ficar em uma linha só, com 16px entre um e outro. Eles estão empilhados, e o nome e o preço, que deviam ficar um embaixo do outro, foram para o lado.
+
+Conserte só o estilo.css.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Pratos do dia</h1>
+  <div class="cartoes">
+    <article class="cartao"><h2>Moqueca</h2><p>R$ 42</p></article>
+    <article class="cartao"><h2>Feijoada</h2><p>R$ 38</p></article>
+    <article class="cartao"><h2>Galinhada</h2><p>R$ 35</p></article>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.cartao {
+  display: flex;
+  gap: 16px;
+}
+
+.cartao {
+  padding: 12px 20px;
+  border: 1px solid #8a97a5;
+  border-radius: 8px;
+}

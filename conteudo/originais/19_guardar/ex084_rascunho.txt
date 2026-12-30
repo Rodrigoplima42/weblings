@@ -1,0 +1,35 @@
+O rascunho perdido
+
+A página devia guardar o rascunho enquanto se escreve e trazê-lo de volta quando for aberta outra vez.
+
+- Na primeira visita, o campo está vazio.
+- O que se escreve fica guardado a cada letra.
+- "Apagar rascunho" esvazia o campo e o que estava guardado.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rascunho</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <textarea id="carta" aria-label="Carta"></textarea>
+  <button id="apagar">Apagar rascunho</button>
+</body>
+</html>
+=== script.js ===
+const carta = document.querySelector("#carta");
+
+carta.value = localStorage.getItem("rascunho");
+
+carta.addEventListener("input", () => {
+  localStorage.setItem("carta", carta);
+});
+
+document.querySelector("#apagar").addEventListener("click", () => {
+  carta.value = "";
+  carta.remove("carta");
+});

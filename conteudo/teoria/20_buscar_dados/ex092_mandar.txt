@@ -1,0 +1,22 @@
+Mandar dados
+O fetch também manda. O segundo argumento diz como:
+
+  await fetch("/recados", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ texto: "Oi!" }),
+  });
+
+O método diz a intenção:
+
+  GET       ler (o que vale se você não disser nada)
+  POST      criar
+  PUT       trocar
+  PATCH     mudar uma parte
+  DELETE    apagar
+
+O body precisa ser um texto, um FormData ou um arquivo. Um objeto comum vira "[object Object]". Com um FormData, não ponha o Content-Type: o navegador o escreve.
+
+Do outro lado, tem de haver um programa que receba. Um site só de arquivos não guarda nada. Aqui, a prévia finge que recebeu.
+
+Onde se erra: não pensar no clique duplo. Entre o clique e a resposta passa um tempo, e muita gente clica de novo. Desligue o botão durante a espera, e, se o pedido for sério, como um pagamento, quem recebe também precisa reconhecer a repetição.

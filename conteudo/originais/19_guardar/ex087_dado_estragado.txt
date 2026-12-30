@@ -1,0 +1,43 @@
+Quando o guardado está estragado
+
+O placar do jogo fica guardado. Se o que está lá não for o esperado, a página inteira para, e a pessoa nunca mais consegue jogar.
+
+- Sem nada guardado, ou com algo estragado, o placar começa em 0 vitórias e 0 derrotas.
+- Um placar antigo, que só tinha as vitórias, conta 0 derrotas.
+- Um placar bom continua de onde parou.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placar</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p>Vitórias: <span id="vitorias"></span></p>
+  <p>Derrotas: <span id="derrotas"></span></p>
+  <button id="ganhei">Ganhei</button>
+</body>
+</html>
+=== script.js ===
+function lerPlacar() {
+  const novo = { vitorias: 0, derrotas: 0 };
+  return JSON.parse(localStorage.getItem("placar"));
+}
+
+const placar = lerPlacar();
+
+function mostrar() {
+  document.querySelector("#vitorias").textContent = placar.vitorias;
+  document.querySelector("#derrotas").textContent = placar.derrotas;
+}
+
+document.querySelector("#ganhei").addEventListener("click", () => {
+  placar.vitorias += 1;
+  localStorage.setItem("placar", JSON.stringify(placar));
+  mostrar();
+});
+
+mostrar();

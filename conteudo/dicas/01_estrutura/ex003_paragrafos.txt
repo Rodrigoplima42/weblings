@@ -1,0 +1,5 @@
+Para o navegador, pular linha no código é o mesmo que dar um espaço. Quem separa os trechos são as marcas.
+~
+Um parágrafo começa com <p> e termina com </p>. Faltam três.
+~
+Dentro do endereço, <br> quebra a linha sem começar outro parágrafo. Ele não tem marca que fecha.

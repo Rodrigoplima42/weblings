@@ -1,0 +1,14 @@
+Colunas que se contam sozinhas
+Esta linha resolve a maior parte das galerias:
+
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+De dentro para fora:
+- minmax(150px, 1fr): cada coluna tem pelo menos 150px e cresce até dividir a sobra em partes iguais.
+- auto-fit: quantas dessas couberem na largura.
+
+Se a caixa tem 500px, cabem três. Com 320px, duas. Não é preciso saber o tamanho da tela, e funciona também em uma caixa estreita no meio de uma página larga.
+
+O auto-fill é quase igual. A diferença aparece quando há poucos itens: o auto-fit estica os que existem, e o auto-fill guarda o lugar das colunas vazias.
+
+Onde se erra: um mínimo maior que a tela. Com minmax(400px, 1fr), em um celular de 360px, a coluna passa da tela. O minmax(min(400px, 100%), 1fr) evita isso.

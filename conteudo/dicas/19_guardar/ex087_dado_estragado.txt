@@ -1,0 +1,7 @@
+O JSON.parse dá um erro quando o texto não é um JSON. Como seguir em frente, em vez de parar?
+~
+Ponha o parse dentro de um try, e devolva o placar novo no catch.
+~
+Para o placar antigo, junte os dois objetos: o novo primeiro, e o guardado por cima.
+~
+return { ...novo, ...JSON.parse(localStorage.getItem("placar")) }; Espalhar um null não dá erro, e a primeira visita também fica certa.

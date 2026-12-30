@@ -1,0 +1,7 @@
+Com a internet, já está certo. Sem ela, o await fetch dá um erro, e nenhuma das linhas de baixo roda.
+~
+Ponha as linhas que podem falhar dentro de um try, e a mensagem no catch.
+~
+O botão tem de voltar nos dois casos. O finally roda sempre, dando certo ou não.
+~
+try { buscar, desenhar e limpar o estado } catch { a mensagem } finally { botao.disabled = false; }

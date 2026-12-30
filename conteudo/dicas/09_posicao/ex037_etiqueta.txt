@@ -1,0 +1,7 @@
+As duas etiquetas estão no mesmo lugar, uma em cima da outra: a medida é contada a partir da página.
+~
+Um elemento absolute se mede a partir do pai mais próximo que tenha um position. O cartão não tem nenhum.
+~
+position: relative no cartão não o tira do lugar, e faz dele a referência.
+~
+No cartão, position: relative. Na etiqueta, right no lugar de left.

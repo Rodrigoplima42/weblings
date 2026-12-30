@@ -1,0 +1,18 @@
+Uma página, várias telas
+O @media guarda regras que só valem em certas telas:
+
+  .menu {
+    display: flex;
+  }
+
+  @media (max-width: 500px) {
+    .menu {
+      display: block;
+    }
+  }
+
+O max-width: 500px quer dizer "no máximo 500px de largura", ou seja, telas estreitas. O min-width é o contrário: de certa largura para cima. Também se escreve (width <= 500px).
+
+Fora do @media fica o que vale sempre. Dentro, só o que muda.
+
+Onde se erra: ler min-width como "telas pequenas". O min é o menor tamanho em que a regra vale, então ela pega as grandes. E o @media vem depois da regra que ele muda: com a mesma força, ganha a última.

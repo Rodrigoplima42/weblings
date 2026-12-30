@@ -1,0 +1,5 @@
+O que está dentro da função roda de novo a cada clique. Todas aquelas linhas deviam rodar de novo?
+~
+A variável curtidas nasce de novo, com 0, a cada clique.
+~
+Leve a linha let curtidas = 0; para fora, antes do addEventListener.

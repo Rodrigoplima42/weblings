@@ -1,0 +1,7 @@
+height: 100% é 100% da altura do pai, e o body só tem a altura do que está nele. É preciso uma unidade que olhe para a tela.
+~
+100vh é a altura inteira da tela. Para poder crescer, use com min-height.
+~
+O branco em volta é a margem que o navegador põe no body.
+~
+Para a barra, a porcentagem basta: width: 50% é metade do espaço de dentro da capa.

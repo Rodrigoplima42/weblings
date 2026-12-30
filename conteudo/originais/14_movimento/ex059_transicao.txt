@@ -1,0 +1,37 @@
+O botão que pula
+
+Ao passar o mouse, o botão muda de cor e cresce de uma vez. Ele devia mudar aos poucos, na ida e na volta, em 0,2 segundo.
+
+- A transição vale nas duas direções.
+- Só a cor de fundo e o transform têm transição.
+- Ao crescer, o botão não empurra os vizinhos.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doar</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <p>
+    <button class="doar">Doar</button>
+    <button>Agora não</button>
+  </p>
+</body>
+</html>
+=== estilo.css ===
+.doar {
+  padding: 10px 20px;
+  border: 0;
+  background: #1f8f63;
+  color: white;
+}
+
+.doar:hover {
+  background: #17624a;
+  padding: 14px 28px;
+  transition: 2ms;
+}

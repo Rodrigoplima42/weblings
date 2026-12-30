@@ -1,0 +1,14 @@
+Testar em mais de uma tela
+Não existe "a tela do celular": há de 320px a 430px, deitado e em pé, e janelas de computador pela metade. Em vez de acertar tamanhos, escolha regras que se ajustam:
+
+- flex-wrap deixa o que não cabe ir para baixo.
+- auto-fit conta as colunas.
+- max-width limita sem prender.
+
+Aí, arraste a beirada da janela devagar, do largo ao estreito. Onde algo quebrar, e só ali, ponha um @media.
+
+Se aparece uma barra de rolagem para o lado, algum elemento é mais largo que a tela. Procure um width fixo, uma palavra comprida ou uma imagem.
+
+As variáveis pagam o trabalho agora: o modo escuro inteiro são quatro linhas, porque nenhuma cor foi escrita direto.
+
+Onde se erra: esquecer que o header também muda de noite. A cor da marca foi escolhida para letra branca, e, se você a trocar, confira o contraste outra vez.

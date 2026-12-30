@@ -1,0 +1,7 @@
+O sort muda o próprio array. Depois dele, qual é a ordem de chegada?
+~
+O toSorted faz o mesmo, mas devolve um array novo e deixa o original em paz.
+~
+Os preços estão sendo comparados como textos, e "10" vem antes de "6". Para números, a.preco - b.preco.
+~
+Para nomes, a.nome.localeCompare(b.nome, "pt-BR") sabe onde fica o Á.

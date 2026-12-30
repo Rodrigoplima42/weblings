@@ -1,0 +1,32 @@
+Projeto, passo 1: a estrutura
+
+Nos últimos oito exercícios, você constrói uma página inteira: um mural em que os vizinhos trocam coisas. Cada passo já traz o anterior pronto.
+
+Comece pelo HTML. Troque as divs por elementos com sentido, nesta ordem:
+- Um header com o título da página, em h1, e um link "Oferecer algo" que leva à parte de id "oferecer".
+- Um main com duas section. A primeira tem o h2 "No mural" e uma lista de id "ofertas". Cada oferta é um item, com o nome em h3 e o resto em um p.
+- A segunda section tem o id "oferecer" e, por enquanto, só o h2 "Oferecer algo".
+- Um footer com a última frase, em um p.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mural de trocas</title>
+</head>
+<body>
+  <div>Mural de trocas</div>
+  <div>Oferecer algo</div>
+  <div>No mural</div>
+  <div>Vaso de barro</div>
+  <div>Planta, com Bia</div>
+  <div>Furadeira</div>
+  <div>Ferramenta, com Seu Raul</div>
+  <div>Torto Arado</div>
+  <div>Livro, com Inês</div>
+  <div>Oferecer algo</div>
+  <div>Feito pelos vizinhos da Rua do Sol.</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+De que é feita uma caixa
+Todo elemento é uma caixa, com quatro camadas, de dentro para fora:
+
+  conteúdo   o texto ou os filhos
+  padding    o espaço entre o conteúdo e a borda
+  border     a borda
+  margin     o espaço até os vizinhos
+
+De início, o width vale só para o conteúdo:
+
+  .caixa { width: 200px; padding: 10px; border: 5px solid; }
+
+Essa caixa ocupa 200 + 20 + 10 = 230px. E um filho com width: 100% e padding fica maior que o pai.
+
+Com box-sizing: border-box, o width passa a ser a largura até a borda, e o conteúdo encolhe para caber. A margin continua de fora.
+
+Quase todo site começa com esta regra:
+
+  * { box-sizing: border-box; }
+
+Onde se erra: acertar a conta na mão, com width: 256px. Funciona até alguém mudar o padding.

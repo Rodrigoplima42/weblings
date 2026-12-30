@@ -1,0 +1,7 @@
+As duas regras falam do fundo do mesmo botão. Qual dos dois seletores é mais específico?
+~
+Um id vale mais que qualquer quantidade de classes, e uma class vale mais que qualquer quantidade de marcas.
+~
+Enfraqueça a primeira regra, para ela não ter um id. Os dois botões já têm uma class que serve.
+~
+Troque #ofertas button por .botao. Com a mesma força, ganha a regra que vem depois.

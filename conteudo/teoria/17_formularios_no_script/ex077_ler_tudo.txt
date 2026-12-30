@@ -1,0 +1,20 @@
+Ler o formulário inteiro
+O FormData junta o que o formulário enviaria, pelo name de cada campo:
+
+  const dados = new FormData(formulario);
+
+  dados.get("nome")         o primeiro valor, ou null
+  dados.getAll("dia")       todos os valores, em um array
+  dados.has("aceito")       se veio
+
+Um campo sem name fica de fora. Um checkbox desmarcado também.
+
+Para um objeto comum:
+
+  const objeto = Object.fromEntries(dados);
+
+Se um nome se repete, só o último sobra no objeto. Para esses, use o getAll.
+
+Para um checkbox sozinho, a pergunta é campo.checked, que dá true ou false. O value dele é um texto fixo, que não diz se está marcado.
+
+Onde se erra: um querySelector para cada campo. Funciona, mas cresce com o formulário, e é fácil esquecer um. Com o FormData, basta pôr o name no HTML.

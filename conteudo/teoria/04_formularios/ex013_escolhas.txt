@@ -1,0 +1,17 @@
+Uma escolha ou várias
+O radio é para escolher uma opção entre várias. O que junta as opções é o name igual:
+
+  <label><input type="radio" name="periodo" value="manha" checked> Manhã</label>
+  <label><input type="radio" name="periodo" value="noite"> Noite</label>
+
+Se a segunda estiver marcada, o formulário envia periodo=noite.
+
+O checkbox é para o que liga e desliga por conta própria:
+
+  <label><input type="checkbox" name="presente"> É para presente</label>
+
+O checked é um atributo sem valor: basta estar escrito.
+
+O fieldset junta campos do mesmo assunto, e o legend dá o nome do grupo. O leitor de tela lê "Período, Manhã".
+
+Onde se erra: esquecer o value. Sem ele, o que se envia é a palavra "on", e quem recebe não sabe qual foi. E um radio sozinho não desmarca: para sim ou não, use o checkbox.

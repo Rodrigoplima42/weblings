@@ -1,0 +1,17 @@
+Aonde um link leva
+O elemento a, com o atributo href, faz um link:
+
+  <a href="contato.html">Contato</a>
+
+O que está no href decide o destino:
+
+  contato.html              um arquivo da mesma pasta
+  fotos/praia.html          um arquivo dentro da pasta fotos
+  ../index.html             um arquivo da pasta de fora
+  https://site.example      outro site
+  mailto:ana@site.example   um e-mail para esse endereço
+  tel:+5531999990000        uma ligação, no celular
+
+Um atributo fica dentro da marca que abre, com o valor entre aspas. O navegador ignora calado um atributo que não conhece.
+
+Onde se erra: escrever www.site.example sem o https://. No alto do navegador isso funciona, porque ele completa. Em um link, vira o nome de um arquivo que não existe.

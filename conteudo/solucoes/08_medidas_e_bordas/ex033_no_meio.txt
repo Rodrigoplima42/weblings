@@ -1,0 +1,31 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <h1>Diário da horta</h1>
+    <p>Na primeira semana só brotou o que eu não plantei. Na segunda, apareceram os rabanetes, todos ao mesmo tempo, e a vizinhança inteira comeu salada.</p>
+  </main>
+</body>
+</html>
+=== estilo.css ===
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+  background: #eef5e6;
+}

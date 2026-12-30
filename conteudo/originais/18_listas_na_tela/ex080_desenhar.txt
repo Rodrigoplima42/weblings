@@ -1,0 +1,43 @@
+A lista que dobra
+
+A lista de convidados é desenhada a partir de um array. A cada novo convidado, os antigos aparecem de novo.
+
+- Cada pessoa aparece uma vez só, na ordem do array.
+- A linha de cima diz quantos são, e acompanha a lista.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convidados</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p id="total"></p>
+  <ul id="convidados"></ul>
+  <button id="chamar">Chamar mais um</button>
+</body>
+</html>
+=== script.js ===
+const convidados = ["Bento", "Clara"];
+const fila = ["Dora", "Elias", "Flora"];
+const lista = document.querySelector("#convidados");
+
+function desenhar() {
+  for (const nome of convidados) {
+    const linha = document.createElement("li");
+    linha.textContent = nome;
+    lista.append(linha);
+  }
+}
+
+document.querySelector("#chamar").addEventListener("click", () => {
+  if (fila.length === 0) return;
+  convidados.push(fila.shift());
+  desenhar();
+});
+
+desenhar();
+document.querySelector("#total").textContent = `${convidados.length} na festa`;

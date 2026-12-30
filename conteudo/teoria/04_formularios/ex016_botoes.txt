@@ -1,0 +1,14 @@
+Os três tipos de botão
+O type do button diz o que ele faz em um formulário:
+
+  <button type="submit">Salvar</button>
+  <button type="reset">Desfazer</button>
+  <button type="button">Mostrar a senha</button>
+
+O submit envia, e é o que vale quando não se escreve nada. O reset devolve os campos aos valores do começo. O button não faz nada sozinho: espera um script.
+
+O botão que envia precisa estar dentro do form, ou apontar para o id dele, com form="pedido".
+
+Com um botão de enviar, o Enter em um campo também envia.
+
+Onde se erra: esquecer o type="button" em um botão que só mexe na página. Ele envia o formulário, a página recarrega, e parece que o script não funcionou.

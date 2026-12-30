@@ -1,0 +1,44 @@
+Quantas colunas couberem
+
+Em vez de escolher o número de colunas para cada tela, deixe o grid contar: tantas quantas couberem, cada uma com pelo menos 180px, e todas do mesmo tamanho.
+
+- Sem usar o @media.
+- Na tela larga, as colunas crescem até preencher a linha.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bichos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="bichos">
+    <div>Tatu</div>
+    <div>Tamanduá</div>
+    <div>Onça</div>
+    <div>Lobo-guará</div>
+    <div>Capivara</div>
+    <div>Anta</div>
+    <div>Quati</div>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+body {
+  margin: 0;
+}
+
+.bichos {
+  display: grid;
+  grid-template-columns: repeat(4, 180px);
+  gap: 12px;
+}
+
+.bichos div {
+  padding: 24px 0;
+  background: #d5ecd0;
+  text-align: center;
+}

@@ -1,0 +1,5 @@
+O que há guardado depois de desligar? E o que o Boolean diz dele?
+~
+Está guardado o texto "false". Para o JavaScript, qualquer texto que não seja vazio vale true.
+~
+Compare com o texto que você quer: localStorage.getItem("grande") === "true"

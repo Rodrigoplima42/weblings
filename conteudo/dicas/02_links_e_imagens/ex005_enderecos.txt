@@ -1,0 +1,7 @@
+Um endereço sem nada antes é o nome de um arquivo desta pasta. O navegador procuraria um arquivo chamado biblioteca.example.
+~
+Um site de fora precisa do endereço inteiro, com https://. E o e-mail tem um começo próprio, no lugar do https://.
+~
+O começo do e-mail é mailto:, sem barras.
+~
+O atributo que diz aonde o link leva é sempre o href. No terceiro, está escrito outro nome.

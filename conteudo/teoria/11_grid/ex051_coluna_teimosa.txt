@@ -1,0 +1,16 @@
+O tamanho mínimo escondido
+Os itens de um grid e de um flex não encolhem abaixo do conteúdo. É uma proteção: sem ela, o texto sumiria. Mas uma palavra comprida, um código ou uma imagem grande acaba mandando na página inteira.
+
+O 1fr é uma abreviação de minmax(auto, 1fr), e esse auto é o tamanho do conteúdo. Para a coluna poder encolher:
+
+  grid-template-columns: minmax(0, 1fr) 200px;
+
+No próprio item, min-width: 0 faz o mesmo:
+
+  .item { min-width: 0; }
+
+No flex, é igual: um item com flex: 1 e um texto comprido precisa de min-width: 0.
+
+Depois de encolher, é preciso dizer o que fazer com o que não cabe: rolar, quebrar ou cortar.
+
+Onde se erra: procurar o culpado na coluna que saiu da tela. Quase sempre é a vizinha, que não encolheu. As ferramentas do navegador ajudam: passe o mouse nos elementos e veja qual é o mais largo.

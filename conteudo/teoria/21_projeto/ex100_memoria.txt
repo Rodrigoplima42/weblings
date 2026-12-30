@@ -1,0 +1,21 @@
+A página inteira
+Você juntou todas as partes. O HTML diz o que é cada coisa. O CSS cuida da aparência, em qualquer tela e de noite. O script guarda os dados, desenha a partir deles e reage ao que a pessoa faz.
+
+A abertura de quase toda página viva é assim:
+
+  async function comecar() {
+    try {
+      dados = lerGuardados() ?? (await buscar());
+    } catch {
+      avisar();
+    }
+    desenhar();
+  }
+
+O throw cria um erro seu, que cai no mesmo catch dos outros. Assim, "não chegou" e "chegou errado" têm um tratamento só.
+
+O que está guardado vive neste navegador. Para os vizinhos verem as mesmas ofertas, é preciso um programa em um servidor, que recebe com POST e entrega com GET. O fetch desta página já saberia falar com ele.
+
+Para pôr a página no ar, basta um lugar que entregue arquivos: ela é só HTML, CSS e JavaScript.
+
+Onde se erra: tratar uma lista vazia como se fosse "nada guardado". Quem retirou a última oferta abre a página, e as três do começo voltam, como fantasmas.

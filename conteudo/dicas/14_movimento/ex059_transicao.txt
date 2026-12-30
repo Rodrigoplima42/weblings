@@ -1,0 +1,7 @@
+A transição está na regra do :hover, que só vale na ida. Onde ela valeria sempre?
+~
+Leve-a para a regra .doar. E 2ms são dois milésimos: 0,2 segundo é 0.2s, com ponto.
+~
+Diga o que muda, com vírgula: transition: background-color 0.2s, transform 0.2s;
+~
+Para crescer sem mexer nos vizinhos, use transform: scale(1.1) no lugar do padding.

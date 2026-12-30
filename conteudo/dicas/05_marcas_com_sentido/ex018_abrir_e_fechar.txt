@@ -1,0 +1,5 @@
+Há um elemento para o conjunto que abre e fecha, e outro para a parte que fica sempre à vista.
+~
+O conjunto é o details, e a pergunta, dentro dele, o summary.
+~
+Para começar aberto, o details tem o atributo open, sem valor.

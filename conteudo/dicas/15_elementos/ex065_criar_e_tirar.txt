@@ -1,0 +1,7 @@
+Quantas vezes o createElement("li") é chamado? Cada chamada cria um elemento, e ele só pode estar em um lugar.
+~
+Crie o li dentro da função do clique, para cada recado ter o seu.
+~
+O append põe no fim. Para pôr no começo, há o prepend.
+~
+No "Apagar", quem sai é a linha: linha.remove().

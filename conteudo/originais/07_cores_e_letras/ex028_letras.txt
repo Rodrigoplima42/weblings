@@ -1,0 +1,37 @@
+A letra que não obedece
+
+Este texto devia ser confortável de ler, e três linhas do CSS não fazem o que parecem.
+
+- A letra é Georgia ou, se o computador não a tiver, qualquer uma com serifa (serif).
+- O parágrafo tem letra de 1.125rem, que são 18px.
+- A altura da linha é 1.6 vez o tamanho da letra.
+- O nome do livro fica em itálico, sem mexer no HTML.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trecho</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Trecho do dia</h1>
+  <p>Em <span class="livro">Dom Casmurro</span>, Bentinho conta a própria história, já velho, e o leitor precisa decidir se acredita nele. O romance saiu em 1899 e até hoje se discute o que aconteceu de verdade.</p>
+</body>
+</html>
+=== estilo.css ===
+body {
+  font-family: serif, Georgia;
+}
+
+p {
+  max-width: 500px;
+  font-size: 1.125;
+  line-height: 1.6px;
+}
+
+.livro {
+  font-weight: italic;
+}

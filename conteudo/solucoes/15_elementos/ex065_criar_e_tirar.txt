@@ -1,0 +1,30 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recados</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button id="novo">Novo recado</button>
+  <ul id="recados"></ul>
+</body>
+</html>
+=== script.js ===
+const lista = document.querySelector("#recados");
+let numero = 0;
+
+document.querySelector("#novo").addEventListener("click", () => {
+  numero += 1;
+  const linha = document.createElement("li");
+  linha.textContent = `Recado ${numero} `;
+
+  const apagar = document.createElement("button");
+  apagar.textContent = "Apagar";
+  apagar.addEventListener("click", () => linha.remove());
+
+  linha.append(apagar);
+  lista.prepend(linha);
+});

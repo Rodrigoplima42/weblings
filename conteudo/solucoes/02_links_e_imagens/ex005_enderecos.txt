@@ -1,0 +1,17 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bairro Vivo</title>
+</head>
+<body>
+  <h1>Bairro Vivo</h1>
+  <ul>
+    <li><a href="https://biblioteca.example">Biblioteca</a></li>
+    <li><a href="mailto:oi@bairro.example">Escreva para nós</a></li>
+    <li><a href="agenda.html">Agenda</a></li>
+  </ul>
+</body>
+</html>

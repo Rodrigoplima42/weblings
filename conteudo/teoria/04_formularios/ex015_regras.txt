@@ -1,0 +1,19 @@
+Regras que o navegador confere
+Com estes atributos, o navegador só envia o formulário se o que foi escrito servir:
+
+  <input name="nome" required minlength="2">
+  <input name="placa" pattern="[A-Z]{3}[0-9]{4}" title="Três letras e quatro números">
+  <input type="email" name="email">
+
+O required recusa o campo vazio. O pattern compara o texto inteiro com um modelo:
+
+  [0-9]     um algarismo
+  [A-Z]     uma letra maiúscula
+  {3}       três vezes o que veio antes
+  -         o próprio traço
+
+O title explica o modelo na mensagem de erro. Sem ele, a pessoa só fica sabendo que "não é o formato pedido".
+
+Fora o required, as outras regras deixam passar o campo vazio.
+
+Onde se erra: confiar só nisso. É uma ajuda para quem preenche, e qualquer pessoa pode mandar dados sem passar pela página. Quem recebe precisa conferir de novo.

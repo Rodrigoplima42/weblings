@@ -1,0 +1,15 @@
+Esconder e mostrar sem script
+O details guarda um conteúdo que abre e fecha. O summary é o que fica à vista, e é nele que se clica:
+
+  <details>
+    <summary>Formas de pagamento</summary>
+    <p>Dinheiro, cartão e Pix.</p>
+  </details>
+
+Sem o atributo open, ele começa fechado. O navegador põe e tira o open conforme a pessoa clica.
+
+Também funciona pelo teclado, e o leitor de tela diz se está aberto ou fechado. É o tipo de coisa que dá trabalho refazer com div e script.
+
+O summary precisa ser o primeiro elemento dentro do details. Sem ele, o navegador inventa um, escrito "Detalhes".
+
+Onde se erra: esconder ali algo que todos precisam ler, como um aviso importante. Muita gente nunca abre.

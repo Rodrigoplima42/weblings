@@ -1,0 +1,7 @@
+O navegador leu <strong> como uma marca de verdade. Para mostrar os sinais, é preciso escrevê-los de outro jeito.
+~
+&lt; mostra <, &gt; mostra > e &amp; mostra &.
+~
+Para aparecer &lt; na página, escreva &amp;lt; no código: o &amp; vira &, e o resto fica como está.
+~
+A primeira frase: Use a marca &lt;strong&gt; para o que é <strong>importante</strong>.

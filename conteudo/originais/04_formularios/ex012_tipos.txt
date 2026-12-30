@@ -1,0 +1,26 @@
+O campo certo para cada dado
+
+Na reserva do restaurante, todos os campos aceitam qualquer texto. Escolha o tipo de cada um:
+
+- "Dia" é uma data.
+- "Pessoas" é um número, de 1 a 8, e já começa em 2.
+- "Senha do clube" não mostra o que se digita.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva</title>
+</head>
+<body>
+  <h1>Reserve a sua mesa</h1>
+  <form>
+    <p><label>Dia <input name="dia"></label></p>
+    <p><label>Pessoas <input name="pessoas"></label></p>
+    <p><label>Senha do clube <input name="senha"></label></p>
+    <button>Reservar</button>
+  </form>
+</body>
+</html>

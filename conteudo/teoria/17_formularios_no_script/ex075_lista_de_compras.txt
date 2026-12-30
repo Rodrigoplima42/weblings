@@ -1,0 +1,13 @@
+Formulários no script
+Ao enviar um formulário, o navegador manda os dados e abre a página de novo. Para o script cuidar de tudo, ele impede isso com o evento que recebe:
+
+  busca.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    console.log(campo.value);
+  });
+
+Ouvir o submit é melhor que ouvir o clique no botão: ele também acontece com o Enter, e só depois que as regras do HTML, como o required, foram conferidas.
+
+O trim tira os espaços do começo e do fim. Um campo só com espaços vira "".
+
+Onde se erra: usar o innerHTML com algo que alguém escreveu. Ele lê o texto como HTML, e uma pessoa mal-intencionada poderia pôr um script na sua página. O textContent mostra o texto como ele é.

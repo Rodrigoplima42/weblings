@@ -1,0 +1,36 @@
+A conta que não fecha
+
+O painel tem 300px, e o campo dentro dele devia ocupar a largura toda. Em vez disso, ele sai para fora.
+
+- O campo termina junto com o espaço de dentro do painel.
+- O painel tem 300px ao todo, contando o espaço e a borda.
+- Uma regra só, para todos os elementos, resolve os dois.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="painel">
+    <label for="usuario">Usuário</label>
+    <input id="usuario">
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.painel {
+  width: 300px;
+  padding: 20px;
+  border: 4px solid #223f78;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #8a97a5;
+}

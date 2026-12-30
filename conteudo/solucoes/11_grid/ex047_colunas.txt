@@ -1,0 +1,30 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <nav>Começo<br>Peças<br>Limpeza</nav>
+    <main>Antes de ligar a máquina, confira se a tomada é de 220 volts e se a mangueira está presa.</main>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.pagina {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+}
+
+nav {
+  background: #dfe9f5;
+}
+
+main {
+  background: #eef5e6;
+}

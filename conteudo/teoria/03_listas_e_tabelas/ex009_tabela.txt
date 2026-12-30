@@ -1,0 +1,23 @@
+Tabelas
+Uma tabela é feita de linhas (tr), e cada linha, de células. O th é uma célula de título, e o td, de dado:
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Cidade</th>
+        <th scope="col">Chuva</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Recife</th>
+        <td>40 mm</td>
+      </tr>
+    </tbody>
+  </table>
+
+O thead guarda as linhas de título, e o tbody, as de dados.
+
+O scope diz se o th é o título da coluna (col) ou da linha (row). Com ele, o leitor de tela diz "Recife, Chuva, 40 mm" em vez de só "40 mm".
+
+Onde se erra: deixar uma célula de fora quando não há dado. Não existe "célula da coluna 3": é a posição que conta, então a vazia também precisa estar lá. E tabela é para dados, não para montar a página em colunas, que é assunto do CSS.

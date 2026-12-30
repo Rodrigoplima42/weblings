@@ -1,0 +1,7 @@
+O z-index é a altura na pilha: o maior fica por cima. Mas a janela tem 30 e continua embaixo.
+~
+O z-index só vale para quem tem um position que não seja o static. A janela não tem nenhum.
+~
+Dê à janela position: fixed, com um top e um left.
+~
+O fundo precisa de um z-index entre o do menu, que é 10, e o da janela, que é 30.

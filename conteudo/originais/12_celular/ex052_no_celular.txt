@@ -1,0 +1,50 @@
+A galeria no celular
+
+A galeria devia ter três colunas na tela larga e uma só no celular, em telas de até 600px. Está ao contrário.
+
+Use o botão "Largura de celular", em cima da prévia, para ver os dois casos.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Fotos da viagem</h1>
+  <div class="fotos">
+    <div class="foto">Praia</div>
+    <div class="foto">Farol</div>
+    <div class="foto">Trilha</div>
+    <div class="foto">Feira</div>
+    <div class="foto">Barco</div>
+    <div class="foto">Pôr do sol</div>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+body {
+  font-family: sans-serif;
+}
+
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.foto {
+  padding: 32px 8px;
+  border-radius: 12px;
+  background: #cfe8f7;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .fotos {
+    grid-template-columns: 1fr;
+  }
+}

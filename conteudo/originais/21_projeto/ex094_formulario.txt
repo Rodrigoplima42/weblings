@@ -1,0 +1,50 @@
+Projeto, passo 2: o formulário
+
+Na parte "Oferecer algo", escreva o formulário de id "nova", com:
+- "O que é": um texto obrigatório de até 40 letras, enviado como "nome".
+- "Tipo": uma lista obrigatória, enviada como "tipo". Começa em "Escolha", que não vale como resposta, e tem Livro, Planta e Ferramenta.
+- "Seu nome": um texto obrigatório, enviado como "dono".
+- Um botão "Pôr no mural".
+
+Cada campo tem um rótulo ligado a ele.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mural de trocas</title>
+</head>
+<body>
+  <header>
+    <h1>Mural de trocas</h1>
+    <a href="#oferecer">Oferecer algo</a>
+  </header>
+  <main>
+    <section>
+      <h2>No mural</h2>
+      <ul id="ofertas">
+        <li>
+          <h3>Vaso de barro</h3>
+          <p>Planta, com Bia</p>
+        </li>
+        <li>
+          <h3>Furadeira</h3>
+          <p>Ferramenta, com Seu Raul</p>
+        </li>
+        <li>
+          <h3>Torto Arado</h3>
+          <p>Livro, com Inês</p>
+        </li>
+      </ul>
+    </section>
+    <section id="oferecer">
+      <h2>Oferecer algo</h2>
+    </section>
+  </main>
+  <footer>
+    <p>Feito pelos vizinhos da Rua do Sol.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artigo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <article>
+    <h1>O rio que mudou de lugar</h1>
+    <p class="autora">por Lia Souza</p>
+    <p class="texto">Quem olha o mapa antigo da cidade estranha: o rio passava do outro lado da igreja. A obra que mudou o curso dele levou onze anos e está contada em <a href="#fotos">fotos da época</a>, guardadas por uma família do bairro.</p>
+  </article>
+</body>
+</html>
+=== estilo.css ===
+h1 {
+  text-align: center;
+}
+
+.autora {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.texto {
+  max-width: 60ch;
+}
+
+a {
+  text-decoration: underline dotted;
+}

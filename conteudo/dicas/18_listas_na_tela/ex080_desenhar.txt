@@ -1,0 +1,7 @@
+O desenhar põe todos os nomes no fim da lista. O que já estava lá continua?
+~
+Antes de desenhar, esvazie a lista: lista.replaceChildren();
+~
+O total é escrito uma vez só, no fim do script. Que função roda a cada mudança?
+~
+Leve a linha do total para dentro do desenhar.

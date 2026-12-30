@@ -1,0 +1,14 @@
+Quem é quem
+Um item precisa de um nome que não mude. A posição muda quando se apaga, se ordena ou se filtra. Um id, não.
+
+  const contato = contatos.find((outro) => outro.id === 7);
+  contatos = contatos.filter((outro) => outro.id !== 7);
+  const posicao = contatos.findIndex((outro) => outro.id === 7);
+
+Os ids costumam vir de quem guarda os dados. Para criar um no navegador, crypto.randomUUID() dá um texto que não se repete.
+
+Se os dados estão no HTML, ponha o id em um data-id, e lembre que ele volta como texto: Number(linha.dataset.id).
+
+Para tirar um item, o filter faz um array novo. O splice(posicao, 1) tira do próprio array, e só serve se a posição for a de agora.
+
+Onde se erra: testar apagando só o último, ou só uma vez. A posição está certa até a primeira mudança. Teste apagando do meio, duas vezes.

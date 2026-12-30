@@ -1,0 +1,27 @@
+Mudar aos poucos
+A transition faz uma propriedade ir de um valor ao outro em um tempo:
+
+  .cartao {
+    transition: box-shadow 0.3s;
+  }
+
+  .cartao:hover {
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+  }
+
+Ela fica na regra normal, e não na do :hover. Assim vale para ir e para voltar.
+
+Os valores são a propriedade, o tempo e, se quiser, o ritmo e a espera:
+
+  transition: opacity 0.3s ease-out 0.1s;
+
+Entre 0.15s e 0.3s, a mudança parece natural. Mais que isso, a página parece lenta.
+
+O transform mexe no desenho sem mudar o lugar que o elemento ocupa:
+
+  transform: translateY(-4px);
+  transform: rotate(5deg) scale(1.2);
+
+Ele e o opacity são os mais leves de animar. Mudar width, padding ou top obriga o navegador a refazer a página a cada quadro.
+
+Onde se erra: tentar uma transição de display: none para block. Não há meio-termo entre os dois. Use opacity e visibility.

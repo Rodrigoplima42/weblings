@@ -1,0 +1,15 @@
+A margem que empurra
+Dentro de um flex, uma margem auto pega toda a sobra daquele lado. Ela empurra o item para longe:
+
+  .menu { display: flex; }
+  .menu .sair { margin-left: auto; }
+
+Aqui, o "sair" vai para a ponta direita, e os outros ficam juntos à esquerda.
+
+Em coluna, o margin-top: auto empurra para o fundo.
+
+Um elemento pode ser item de um flex e, ao mesmo tempo, um flex para os próprios filhos. Quase toda página é feita assim, uma caixa dentro da outra.
+
+De início, os itens de uma linha têm todos a altura do maior, por causa do align-items: stretch.
+
+Onde se erra: resolver com height: 250px. Fica alinhado com o texto de hoje, e transborda com o de amanhã.

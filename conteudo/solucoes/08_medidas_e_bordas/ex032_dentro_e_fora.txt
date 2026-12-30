@@ -1,0 +1,30 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avisos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Avisos</h1>
+  <div class="cartao">Biblioteca fechada na segunda.</div>
+  <div class="cartao">Aula de violão às 19h.</div>
+  <div class="cartao">Achado um guarda-chuva azul.</div>
+</body>
+</html>
+=== estilo.css ===
+h1 {
+  margin: 0;
+}
+
+.cartao {
+  padding: 16px 24px;
+  border: 1px solid #8a97a5;
+  border-radius: 8px;
+}
+
+.cartao + .cartao {
+  margin-top: 20px;
+}

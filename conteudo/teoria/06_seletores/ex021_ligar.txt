@@ -1,0 +1,17 @@
+Como o CSS chega à página
+O link, dentro do head, busca o arquivo de estilo:
+
+  <link rel="stylesheet" href="estilo.css">
+
+O arquivo tem regras. Cada uma diz a quem se aplica e o que muda:
+
+  p {
+    color: green;
+    font-size: 18px;
+  }
+
+O p é o seletor. Cada linha dentro das chaves tem uma propriedade, dois-pontos, um valor e um ponto e vírgula.
+
+O CSS também não mostra erros. Uma linha que o navegador não entende é ignorada, e as outras continuam valendo. Um ponto e vírgula que falta estraga também a linha de baixo.
+
+Onde se erra: procurar o problema no CSS quando o arquivo nem chegou. Se nenhuma regra vale, desconfie primeiro do link: o nome, a pasta e o rel.

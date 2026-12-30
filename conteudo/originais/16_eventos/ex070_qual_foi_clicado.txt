@@ -1,0 +1,43 @@
+Um código para três abas
+
+As três abas usam a mesma função, que não sabe qual delas foi clicada: ela mostra sempre "Peixes".
+
+- Clicar em uma aba mostra o nome dela no título.
+- Só a aba clicada fica com aria-pressed="true".
+- Clicar no emoji dentro do botão também funciona.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="abas">
+    <button aria-pressed="true"><span>🐟</span> <b>Peixes</b></button>
+    <button aria-pressed="false"><span>🐦</span> <b>Aves</b></button>
+    <button aria-pressed="false"><span>🐢</span> <b>Répteis</b></button>
+  </div>
+  <h2 id="titulo">Peixes</h2>
+</body>
+</html>
+=== estilo.css ===
+[aria-pressed="true"] {
+  background: #223f78;
+  color: white;
+}
+=== script.js ===
+const abas = document.querySelectorAll(".abas button");
+const titulo = document.querySelector("#titulo");
+
+function escolher(evento) {
+  const escolhida = document.querySelector(".abas button");
+  titulo.textContent = escolhida.querySelector("b").textContent;
+  for (const aba of abas) aba.setAttribute("aria-pressed", true);
+}
+
+for (const aba of abas) aba.addEventListener("click", escolher);

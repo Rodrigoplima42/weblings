@@ -1,0 +1,17 @@
+Escolher pela posição
+Estes seletores olham o lugar do elemento entre os irmãos, que são os filhos do mesmo pai:
+
+  li:first-child       o primeiro
+  li:last-child        o último
+  li:nth-child(3)      o terceiro
+  li:nth-child(even)   os pares
+  li:nth-child(odd)    os ímpares
+  li:nth-child(3n)     de três em três
+
+A conta começa em 1, e não em 0.
+
+O :not( ) escolhe quem fica de fora. Para uma linha entre os itens, menos depois do último:
+
+  li:not(:last-child) { border-bottom: 1px solid gray; }
+
+Onde se erra: achar que p:nth-child(2) é "o segundo p". É "um p que é o segundo filho". Se o primeiro filho for um título, ele pega o primeiro parágrafo. Para contar só os p, use p:nth-of-type(2).

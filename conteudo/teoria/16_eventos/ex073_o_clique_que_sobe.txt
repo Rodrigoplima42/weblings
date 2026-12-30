@@ -1,0 +1,20 @@
+Subir e fazer o de sempre
+Depois do elemento clicado, o evento passa pelo pai, pelo avô, e assim por diante. Duas funções mudam o que acontece:
+
+  evento.stopPropagation()    os de cima não ficam sabendo
+  evento.preventDefault()     o navegador não faz o que faria
+
+As coisas que o navegador faria: ir para o endereço de um link, enviar um formulário, marcar uma caixinha, escrever a letra no campo.
+
+Uma não substitui a outra. Com o stopPropagation em um link, a página muda do mesmo jeito.
+
+Em vez de impedir de subir, o pai pode olhar de onde o clique veio:
+
+  cartao.addEventListener("click", (evento) => {
+    if (evento.target.closest("button")) return;
+    abrir();
+  });
+
+É mais seguro: outras partes da página podem precisar daquele clique, como um menu que fecha quando se clica fora dele.
+
+Onde se erra: usar um link sem destino como botão, com href="#" e preventDefault. Se não leva a lugar nenhum, é um button.

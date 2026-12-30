@@ -1,0 +1,7 @@
+O setCustomValidity recebe a mensagem do problema. O que o navegador entende quando há uma mensagem?
+~
+Qualquer texto quer dizer "este campo está errado". Só o texto vazio diz que está certo.
+~
+Se a pessoa corrige o primeiro campo, quem chama o comparar?
+~
+Troque "Tudo certo" por "", e ouça o input dos dois campos.

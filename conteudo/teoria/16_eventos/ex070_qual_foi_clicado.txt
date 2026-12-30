@@ -1,0 +1,16 @@
+O evento conta o que houve
+A função de um evento recebe um objeto com os detalhes:
+
+  lista.addEventListener("click", (evento) => {
+    console.log(evento.type);            "click"
+    console.log(evento.target);          onde se clicou de verdade
+    console.log(evento.currentTarget);   quem estava esperando o clique
+  });
+
+Se há um span dentro do botão e a pessoa clica nele, o target é o span, e o currentTarget, o botão. Para saber qual botão foi, use o currentTarget.
+
+Uma função só pode servir a muitos elementos. Fica mais fácil de mudar do que três funções quase iguais.
+
+O currentTarget só vale enquanto o evento acontece. Depois de um await, ele é null: guarde-o antes em uma variável.
+
+Onde se erra: usar o target e testar clicando sempre no texto. Um dia alguém clica no desenho, e nada acontece.

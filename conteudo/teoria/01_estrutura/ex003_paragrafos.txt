@@ -1,0 +1,18 @@
+Espaços, parágrafos e quebras
+No HTML, qualquer sequência de espaços e quebras de linha vira um espaço só. Isso deixa você arrumar o código sem mudar a página.
+
+Quem separa o texto são os elementos:
+
+  <p>O primeiro assunto.</p>
+  <p>O segundo assunto.</p>
+
+O <br> quebra a linha dentro do mesmo parágrafo. Ele serve quando a quebra faz parte do texto, como em um poema ou em um endereço:
+
+  <p>
+    Batatinha quando nasce<br>
+    espalha a rama pelo chão
+  </p>
+
+O br não tem conteúdo, e por isso não tem marca que fecha. O img e o input também são assim.
+
+Onde se erra: usar dois <br> para fingir um parágrafo. Na tela parece igual, mas para o navegador continua sendo um texto só, e o CSS não consegue mudar o espaço entre as partes.

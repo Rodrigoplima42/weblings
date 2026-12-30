@@ -1,0 +1,24 @@
+Quem chega por último
+As respostas não chegam na ordem dos pedidos. Em uma busca que pede a cada letra, a resposta de "ca" pode chegar depois da de "casa" e ficar por cima.
+
+Um jeito é numerar os pedidos, e só aceitar o mais novo:
+
+  let vez = 0;
+
+  async function buscar(texto) {
+    const minha = ++vez;
+    const resposta = await fetch(`busca.json?q=${encodeURIComponent(texto)}`);
+    const achados = await resposta.json();
+    if (minha !== vez) return;
+    desenhar(achados);
+  }
+
+Outro é cancelar o anterior, com o AbortController:
+
+  controle?.abort();
+  controle = new AbortController();
+  await fetch(endereco, { signal: controle.signal });
+
+O fetch cancelado dá um erro chamado AbortError, que precisa de um catch.
+
+Onde se erra: testar com a internet rápida, em que tudo chega na ordem. As ferramentas do navegador têm uma opção para fingir uma conexão lenta. Esse defeito aparece às vezes, e por isso é dos mais difíceis de achar.

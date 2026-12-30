@@ -1,0 +1,15 @@
+A ordem de um arquivo de estilo
+Um arquivo que cresce fica mais fácil de achar quando vai do geral para o particular:
+
+1. O que vale para tudo: box-sizing, a letra, as variáveis.
+2. As caixas grandes: header, main, footer.
+3. As peças: cartões, botões, formulários.
+4. As exceções: telas, modo escuro.
+
+Assim, quando duas regras empatam, a mais particular vem depois e ganha.
+
+Escolha poucas medidas e repita: 8, 16, 24. A página parece arrumada mesmo sem ninguém saber por quê. O mesmo vale para as cores: uma da marca, uma de fundo, uma de letra.
+
+Para o contraste, o texto comum pede 4,5. Branco no amarelo ou cinza claro no branco quase nunca chegam lá.
+
+Onde se erra: acertar cada elemento sozinho, com um número diferente. Se o terceiro cartão precisa de uma regra só dele, desconfie da regra dos três.

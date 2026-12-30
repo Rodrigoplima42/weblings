@@ -1,0 +1,14 @@
+O elemento certo já vem pronto
+Um button recebe o foco com o Tab, funciona com Enter e com espaço, e se apresenta como botão ao leitor de tela. Uma div com um script de clique não faz nada disso.
+
+A escolha é simples:
+- Leva a outro lugar: um link, com a e href.
+- Faz algo nesta página: um button.
+
+O nome do botão é o texto dele. Quando só há um desenho, o aria-label diz o nome:
+
+  <button type="button" aria-label="Fechar">✕</button>
+
+Os atributos que começam com aria- mudam só o que é dito a quem usa um leitor de tela. Eles não mudam a aparência nem o que o elemento faz.
+
+Onde se erra: consertar com aria o que o elemento certo resolve. Uma div com role="button" se apresenta como botão, mas continua sem o foco e sem o Enter. E, se há um texto visível, ele já é o nome: não precisa de aria-label.

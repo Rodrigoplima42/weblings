@@ -1,0 +1,37 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bichos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="bichos">
+    <div>Tatu</div>
+    <div>Tamanduá</div>
+    <div>Onça</div>
+    <div>Lobo-guará</div>
+    <div>Capivara</div>
+    <div>Anta</div>
+    <div>Quati</div>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+body {
+  margin: 0;
+}
+
+.bichos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.bichos div {
+  padding: 24px 0;
+  background: #d5ecd0;
+  text-align: center;
+}

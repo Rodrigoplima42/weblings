@@ -1,0 +1,17 @@
+Arrumar o texto
+Algumas propriedades mudam só a aparência do texto, e o HTML continua como está:
+
+  text-align: center;            left, right, center, justify
+  text-transform: capitalize;    uppercase, lowercase, capitalize
+  letter-spacing: 1px;           entre as letras
+  word-spacing: 4px;             entre as palavras
+  text-indent: 2em;              o recuo da primeira linha
+
+O text-decoration junta várias coisas: a linha, o tipo e a cor.
+
+  text-decoration: underline wavy red;
+  text-decoration: none;
+
+Uma linha boa de ler tem de 45 a 75 letras. A unidade ch ajuda, porque acompanha o tamanho da letra.
+
+Onde se erra: usar text-align para centralizar uma caixa. Ele alinha o texto dentro dela, e não a caixa. E digitar em maiúsculas no HTML: alguns leitores de tela soletram a palavra, e mudar de ideia dá trabalho.

@@ -1,0 +1,19 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feira</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Feira do livro usado</h1>
+  <p>Sábado, das 9h às 17h, na praça.</p>
+</body>
+</html>
+=== estilo.css ===
+h1 {
+  font-size: clamp(28px, 6vw, 60px);
+  line-height: 1.1;
+}

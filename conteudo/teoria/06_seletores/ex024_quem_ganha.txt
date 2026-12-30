@@ -1,0 +1,16 @@
+Quando duas regras discordam
+Se duas regras mudam a mesma propriedade do mesmo elemento, o navegador escolhe assim:
+
+1. Ganha o seletor mais específico. Conte os ids, depois as classes, depois as marcas:
+
+  nav a          0 ids, 0 classes, 2 marcas
+  .menu a        0 ids, 1 class, 1 marca     ganha do de cima
+  #topo          1 id                        ganha dos dois
+
+2. Se empatar, ganha a que vem por último no arquivo.
+
+Só a propriedade em disputa é decidida assim. As outras linhas das duas regras continuam valendo.
+
+O jeito mais tranquilo de trabalhar é usar quase sempre uma class só por seletor. Assim todas têm a mesma força, e quem decide é a ordem.
+
+Onde se erra: usar !important para ganhar a briga. Ele passa na frente de tudo, e a próxima mudança vai precisar de outro. Em pouco tempo ninguém sabe mais quem manda.

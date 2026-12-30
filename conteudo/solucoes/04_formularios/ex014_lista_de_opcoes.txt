@@ -1,0 +1,28 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina</title>
+</head>
+<body>
+  <h1>Oficina de cerâmica</h1>
+  <form>
+    <p>
+      <label for="cidade">Cidade</label>
+      <select id="cidade" name="cidade" required>
+        <option value="">Escolha uma cidade</option>
+        <option value="AJU">Aracaju</option>
+        <option value="BEL">Belém</option>
+        <option value="CWB">Curitiba</option>
+      </select>
+    </p>
+    <p>
+      <label for="recado">Recado</label>
+      <textarea id="recado" name="recado" rows="4"></textarea>
+    </p>
+    <button>Inscrever</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,7 @@
+A animação tem duas partes: o @keyframes, que a descreve, e o animation, que a usa. O que liga uma à outra é o nome.
+~
+Um lado diz "ondas", e o outro, "balanco". E, para não parar, falta uma palavra no animation.
+~
+A palavra é infinite: animation: balanco 2s ease-in-out infinite;
+~
+Para quem pede menos movimento: @media (prefers-reduced-motion: reduce) { .barco { animation: none; } }

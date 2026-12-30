@@ -1,0 +1,42 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capa</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <section class="capa">
+    <h1>Festival de Inverno</h1>
+    <div class="barra"></div>
+    <p>De 10 a 20 de julho.</p>
+  </section>
+</body>
+</html>
+=== estilo.css ===
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.capa {
+  min-height: 100vh;
+  padding: 40px;
+  background: #223f78;
+  color: white;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.barra {
+  width: 50%;
+  height: 6px;
+  background: #f0913a;
+}

@@ -1,0 +1,19 @@
+Marca, class e id
+Há três jeitos básicos de escolher quem a regra muda:
+
+  p { }          todos os <p>
+  .destaque { }  quem tem class="destaque"
+  #menu { }      quem tem id="menu"
+
+Um elemento pode ter várias classes, separadas por espaço: class="cartao novo". Cada uma traz as regras dela.
+
+Dá para juntar, sem espaço, para exigir as duas coisas:
+
+  p.destaque { }      um <p> com a class destaque
+  .cartao.novo { }    quem tem as duas classes
+
+E a vírgula aplica a mesma regra a vários: h1, h2 { }.
+
+Para o CSS, prefira a class: ela pode se repetir, e o id, não.
+
+Onde se erra: escrever o ponto no HTML. Lá é só class="aviso". O ponto e o # existem no CSS e no querySelector, para dizer o que se procura.

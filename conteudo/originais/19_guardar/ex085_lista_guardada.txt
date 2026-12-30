@@ -1,0 +1,48 @@
+A lista que virou texto
+
+Os livros lidos deviam continuar na lista na próxima visita. Hoje, a página quebra ou volta com as letras separadas.
+
+- Cada livro novo entra na lista e fica guardado.
+- Ao abrir de novo, a lista está igual, na mesma ordem, também para um título com vírgula.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lidos</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <form id="novo">
+    <input id="titulo" aria-label="Título" required>
+    <button>Já li</button>
+  </form>
+  <ul id="lidos"></ul>
+</body>
+</html>
+=== script.js ===
+const campo = document.querySelector("#titulo");
+const guardados = localStorage.getItem("lidos");
+const lidos = [...(guardados ?? "")];
+
+function desenhar() {
+  document.querySelector("#lidos").replaceChildren(
+    ...lidos.map((titulo) => {
+      const linha = document.createElement("li");
+      linha.textContent = titulo;
+      return linha;
+    }),
+  );
+}
+
+document.querySelector("#novo").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  lidos.push(campo.value);
+  localStorage.setItem("lidos", lidos);
+  campo.value = "";
+  desenhar();
+});
+
+desenhar();

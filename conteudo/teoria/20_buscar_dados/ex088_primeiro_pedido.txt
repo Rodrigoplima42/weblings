@@ -1,0 +1,18 @@
+Buscar dados
+O fetch pede um endereço e devolve uma promessa: algo que ainda vai chegar. O await espera por ela, dentro de uma função async:
+
+  async function mostrarClima() {
+    const resposta = await fetch("clima.json");
+    const clima = await resposta.json();
+    console.log(clima.graus);
+  }
+
+São duas esperas. A primeira termina quando a resposta começa a chegar, já com o status. A segunda, quando o conteúdo inteiro chegou e foi lido.
+
+O json() lê o texto como JSON. Para o texto puro, text().
+
+Enquanto espera, a página continua viva: os botões funcionam. O await para só a função em que está.
+
+O arquivo .json é só dados: os nomes vão entre aspas duplas, e não há comentários nem vírgula depois do último item.
+
+Onde se erra: esquecer um await. A variável fica com a promessa, e tudo o que se lê dela é undefined. No console, aparece Promise, e esse é o sinal.

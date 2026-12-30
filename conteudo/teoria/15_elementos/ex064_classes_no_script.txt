@@ -1,0 +1,15 @@
+Mexer nas classes
+O jeito mais limpo de o script mudar a aparência é pôr e tirar classes. O CSS diz como cada uma é:
+
+  caixa.classList.add("aberta");
+  caixa.classList.remove("aberta");
+  caixa.classList.toggle("aberta");
+  caixa.classList.contains("aberta");
+
+O toggle devolve true se a class ficou, e false se saiu. Ele aceita uma segunda opção, que decide:
+
+  campo.classList.toggle("errado", campo.value === "");
+
+Também dá para mudar um estilo direto, com caixa.style.color = "red". Sirva-se disso só para valores que o script calcula, como a largura de uma barra. No script, os nomes perdem o traço: background-color vira backgroundColor.
+
+Onde se erra: usar o className, que troca todas as classes de uma vez. E guardar em uma variável à parte se está ligado ou não: um dia as duas coisas discordam. Pergunte à própria class.

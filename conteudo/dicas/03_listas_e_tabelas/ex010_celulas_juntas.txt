@@ -1,0 +1,5 @@
+Uma célula pode ocupar mais de uma coluna ou mais de uma linha. Há um atributo para cada caso.
+~
+colspan é quantas colunas a célula ocupa, e rowspan, quantas linhas.
+~
+O almoço vai para o lado: colspan="2". A natação vai para baixo: rowspan="2".

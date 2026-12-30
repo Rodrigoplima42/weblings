@@ -1,0 +1,17 @@
+Escrever uma cor
+Há vários jeitos de escrever a mesma cor:
+
+  color: tomato;
+  color: #ff6347;
+  color: rgb(255 99 71);
+  color: hsl(9 100% 64%);
+
+No #, cada par de letras é a quantidade de vermelho, de verde e de azul, contada de 00 a ff. No hsl, são o tom, de 0 a 360, a força e a luz: é mais fácil de ajustar à mão.
+
+Um quarto valor, depois da barra, é quanto a cor cobre, de 0 a 1:
+
+  background: rgb(0 0 0 / 0.3);
+
+O contraste compara o brilho da letra com o do fundo, de 1 a 21. Texto comum pede 4,5, e texto grande, 3. As ferramentas do navegador mostram esse número quando você clica em uma cor.
+
+Onde se erra: usar opacity para clarear só o fundo. Ele vale para tudo o que está dentro, e o texto some junto.

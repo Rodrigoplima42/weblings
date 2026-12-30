@@ -1,0 +1,7 @@
+O evento change espera a pessoa sair do campo. Qual acontece a cada mudança?
+~
+É o input. E, para a página já começar com o número certo, chame contar() uma vez no fim.
+~
+Quantas cabem ainda: LIMITE - recado.value.length.
+~
+Um if só liga. Para ligar e desligar com a mesma linha: classList.toggle("passou", resto < 0) e mandar.disabled = resto < 0.

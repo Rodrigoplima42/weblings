@@ -1,0 +1,37 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recado curto</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <label for="recado">Recado</label>
+  <textarea id="recado">Oi!</textarea>
+  <p id="faltam"></p>
+  <button id="mandar">Mandar</button>
+</body>
+</html>
+=== estilo.css ===
+.passou {
+  color: #b3261e;
+  font-weight: bold;
+}
+=== script.js ===
+const LIMITE = 40;
+const recado = document.querySelector("#recado");
+const faltam = document.querySelector("#faltam");
+const mandar = document.querySelector("#mandar");
+
+function contar() {
+  const resto = LIMITE - recado.value.length;
+  faltam.textContent = resto;
+  faltam.classList.toggle("passou", resto < 0);
+  mandar.disabled = resto < 0;
+}
+
+recado.addEventListener("input", contar);
+contar();

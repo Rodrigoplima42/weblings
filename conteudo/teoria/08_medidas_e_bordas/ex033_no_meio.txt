@@ -1,0 +1,15 @@
+Centralizar um bloco
+Um bloco ocupa a largura toda do pai. Com um limite, sobra espaço, e a margin auto divide a sobra em partes iguais:
+
+  .conteudo {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+O max-width só age quando há espaço demais. Em uma tela menor, o bloco volta a ocupar tudo, e a página não ganha uma barra de rolagem para o lado.
+
+Também existem min-width, min-height e max-height.
+
+O margin: 0 auto não funciona em um elemento que fica no meio do texto, como o a e o span: eles não são blocos. Para eles, use text-align no pai.
+
+Onde se erra: usar auto em cima e embaixo, esperando centralizar na altura. Ali, auto vale zero. Para a altura, o flex e o grid resolvem.

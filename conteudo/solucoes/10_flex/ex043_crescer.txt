@@ -1,0 +1,47 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Busca</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <form class="busca">
+    <span class="lupa"></span>
+    <input aria-label="O que você procura?">
+    <button>Procurar na loja inteira</button>
+  </form>
+</body>
+</html>
+=== estilo.css ===
+* {
+  box-sizing: border-box;
+}
+
+.busca {
+  display: flex;
+  gap: 8px;
+}
+
+.lupa {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: url(lupa.svg);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  white-space: nowrap;
+}
+=== lupa.svg ===
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="13" cy="13" r="9" fill="none" stroke="#223f78" stroke-width="4"/>
+  <path d="M20 20 L29 29" stroke="#223f78" stroke-width="4"/>
+</svg>

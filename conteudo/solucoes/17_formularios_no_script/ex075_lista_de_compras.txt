@@ -1,0 +1,34 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compras</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>Compras</h1>
+  <form id="formulario">
+    <label for="item">Item</label>
+    <input id="item" autocomplete="off">
+    <button>Adicionar</button>
+  </form>
+  <ul id="lista"></ul>
+</body>
+</html>
+=== script.js ===
+const formulario = document.querySelector("#formulario");
+const campo = document.querySelector("#item");
+const lista = document.querySelector("#lista");
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const item = campo.value.trim();
+  if (item === "") return;
+
+  const linha = document.createElement("li");
+  linha.textContent = item;
+  lista.append(linha);
+  campo.value = "";
+});

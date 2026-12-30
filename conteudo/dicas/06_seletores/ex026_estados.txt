@@ -1,0 +1,7 @@
+Há um espaço sobrando no seletor do mouse. O que "a :hover" quer dizer, com ele?
+~
+Com o espaço, é "algo dentro do a com o mouse em cima". Sem ele, é o próprio a.
+~
+O outline: none apagou o contorno que o navegador já mostrava. Dê a ele um tamanho, um tipo e uma cor.
+~
+nav a:focus-visible { outline: 3px solid #f0913a; }

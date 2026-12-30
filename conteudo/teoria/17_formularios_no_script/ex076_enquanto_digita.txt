@@ -1,0 +1,19 @@
+Acompanhar o que se escreve
+Dois eventos parecidos:
+
+  input     a cada mudança: digitar, colar, apagar, ditar
+  change    quando a mudança acaba, em geral ao sair do campo
+
+Para contar letras ou filtrar uma lista, use o input. Para conferir uma data, o change incomoda menos. Em caixinhas e listas de opções, os dois acontecem juntos.
+
+O keydown não serve para isso: ele vem antes de a letra entrar, e não vê quem cola com o mouse.
+
+Escreva a função como "deixe a tela de acordo com o que há agora", e não como "faça a mudança":
+
+  function atualizar() {
+    botao.disabled = campo.value === "";
+  }
+
+Assim ela serve para ligar, para desligar e também para o começo da página.
+
+Onde se erra: um if que liga algo, sem o caminho de volta. A página fica certa no primeiro teste e emperra no segundo.

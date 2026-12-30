@@ -1,0 +1,32 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav>
+    <a href="#casa">Casa</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</body>
+</html>
+=== estilo.css ===
+nav a {
+  display: inline-block;
+  padding: 10px 16px;
+  color: #223f78;
+}
+
+nav a:hover {
+  background: #223f78;
+  color: white;
+}
+
+nav a:focus-visible {
+  outline: 3px solid #f0913a;
+}

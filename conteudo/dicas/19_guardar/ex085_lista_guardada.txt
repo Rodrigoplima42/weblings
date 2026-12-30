@@ -1,0 +1,7 @@
+O localStorage só guarda texto. Um array vira os itens juntos, com vírgulas, e não dá para saber onde cada um termina.
+~
+O JSON é um texto que descreve arrays e objetos. JSON.stringify escreve, e JSON.parse lê.
+~
+Ao guardar: localStorage.setItem("lidos", JSON.stringify(lidos));
+~
+Ao ler, na primeira vez vem null: JSON.parse(guardados ?? "[]")

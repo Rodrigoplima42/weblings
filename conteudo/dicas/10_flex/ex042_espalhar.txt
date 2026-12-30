@@ -1,0 +1,5 @@
+São duas direções: ao longo da linha e de cima para baixo. Cada uma tem a sua propriedade.
+~
+justify-content arruma ao longo da linha, e align-items, na outra direção.
+~
+Os valores estão certos, e as propriedades, trocadas: justify-content: space-between e align-items: center.

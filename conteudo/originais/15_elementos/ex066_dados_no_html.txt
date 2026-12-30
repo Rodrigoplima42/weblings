@@ -1,0 +1,36 @@
+Dados guardados no HTML
+
+Cada produto traz o preço e o estoque em atributos que começam com data-. O script lê com os nomes errados.
+
+- Cada produto mostra, no fim, o preço: "Rede: R$ 120".
+- Quem tem estoque zero fica com o botão desligado.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <ul>
+    <li data-preco="120" data-em-estoque="3">Rede <button>Comprar</button></li>
+    <li data-preco="45" data-em-estoque="0">Moringa <button>Comprar</button></li>
+    <li data-preco="80" data-em-estoque="7">Cesto <button>Comprar</button></li>
+  </ul>
+  <ul id="precos"></ul>
+</body>
+</html>
+=== script.js ===
+for (const produto of document.querySelectorAll("li[data-preco]")) {
+  const nome = produto.firstChild.textContent.trim();
+  const linha = document.createElement("li");
+  linha.textContent = `${nome}: R$ ${produto.preco}`;
+  document.querySelector("#precos").append(linha);
+
+  if (produto.dataset["em-estoque"] === 0) {
+    produto.querySelector("button").setAttribute("disabled", false);
+  }
+}

@@ -1,0 +1,7 @@
+O nth-child conta os irmãos. "odd" são os ímpares: qual é a palavra para os pares?
+~
+A linha do thead também é um tr, e é a primeira do pai dela. Diga que você só quer as do tbody.
+~
+tbody tr:nth-child(even) para as pares. Não existe :last sozinho.
+~
+A última é tbody tr:last-child.

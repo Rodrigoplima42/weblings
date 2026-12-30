@@ -1,0 +1,7 @@
+Para o navegador, width é só a largura do conteúdo. O padding e a borda são somados por fora.
+~
+Há uma propriedade que muda essa conta, para o width incluir o padding e a borda.
+~
+É a box-sizing, com o valor border-box. O seletor * vale para todos os elementos.
+~
+* { box-sizing: border-box; }

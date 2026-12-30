@@ -1,0 +1,22 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curtidas</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button id="curtir">Curtir <span id="total">0</span></button>
+</body>
+</html>
+=== script.js ===
+const botao = document.querySelector("#curtir");
+const total = document.querySelector("#total");
+let curtidas = 0;
+
+botao.addEventListener("click", () => {
+  curtidas += 1;
+  total.textContent = curtidas;
+});

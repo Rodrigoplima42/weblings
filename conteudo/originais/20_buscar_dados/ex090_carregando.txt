@@ -1,0 +1,49 @@
+Enquanto não chega
+
+Enquanto as notícias vêm, a página não diz nada. E, sem internet, ela fica dizendo "Carregando..." para sempre.
+
+- Durante a espera, aparece "Carregando...", e o botão fica desligado.
+- Quando chegam, as notícias aparecem, e o estado fica vazio.
+- Sem internet, aparece "Sem conexão. Tente de novo."
+- Nos dois casos, o botão volta a funcionar.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button id="buscar">Buscar notícias</button>
+  <p id="estado" role="status"></p>
+  <ul id="noticias"></ul>
+</body>
+</html>
+=== script.js ===
+const botao = document.querySelector("#buscar");
+const estado = document.querySelector("#estado");
+const lista = document.querySelector("#noticias");
+
+function desenhar(noticias) {
+  lista.replaceChildren(
+    ...noticias.map((noticia) => {
+      const linha = document.createElement("li");
+      linha.textContent = noticia;
+      return linha;
+    }),
+  );
+}
+
+botao.addEventListener("click", async () => {
+  estado.textContent = "Carregando...";
+  botao.disabled = true;
+  const resposta = await fetch("noticias.json");
+  desenhar(await resposta.json());
+  estado.textContent = "";
+  botao.disabled = false;
+});
+=== noticias.json ===
+["Chove no sertão", "Feira muda de rua", "Time da vila é campeão"]

@@ -1,0 +1,38 @@
+Espaço por dentro, espaço por fora
+
+O texto está grudado na borda dos cartões, e os cartões, grudados um no outro.
+
+- Dentro de cada cartão, 16px em cima e embaixo, e 24px dos lados.
+- Entre um cartão e o seguinte, 20px.
+- O primeiro cartão não tem espaço em cima dele, além do que já vem do título.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avisos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Avisos</h1>
+  <div class="cartao">Biblioteca fechada na segunda.</div>
+  <div class="cartao">Aula de violão às 19h.</div>
+  <div class="cartao">Achado um guarda-chuva azul.</div>
+</body>
+</html>
+=== estilo.css ===
+h1 {
+  margin: 0;
+}
+
+.cartao {
+  margin: 24px 16px;
+  border: 1px solid #8a97a5;
+  border-radius: 8px;
+}
+
+.cartao {
+  padding-top: 20px;
+}

@@ -1,0 +1,7 @@
+width manda ter sempre 600px. Você quer "no máximo 600px".
+~
+Quando sobra espaço dos dois lados, a margem pode dividir a sobra. Que valor de margin faz isso?
+~
+margin: 0 auto deixa zero em cima e embaixo e divide a sobra entre os lados.
+~
+max-width: 600px; margin: 0 auto; padding: 0 16px;

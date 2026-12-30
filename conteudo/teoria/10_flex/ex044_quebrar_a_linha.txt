@@ -1,0 +1,18 @@
+Mais de uma linha
+O flex-wrap: wrap deixa os itens que não cabem passarem para a linha seguinte:
+
+  .fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+O gap aceita dois valores: entre as linhas e entre as colunas.
+
+  gap: 20px 8px;
+
+Cada linha se arruma sozinha: o que está em uma não se alinha com o que está na outra. Isso é bom para etiquetas e botões, de tamanhos diferentes. Para colunas alinhadas, use o grid.
+
+Um item também pode dizer de que tamanho quer partir. Com flex: 1 1 200px, cada um tem pelo menos uns 200px e cresce para preencher a linha.
+
+Onde se erra: esconder o que sobra com overflow: hidden. O problema some da sua tela, e quem tem uma tela menor não vê as últimas etiquetas.

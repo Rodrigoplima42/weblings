@@ -1,0 +1,7 @@
+O for só passou pelas tarefas que existiam naquela hora. Quem está sempre na página, desde o começo?
+~
+Um clique em um li também é um clique na lista. Ponha um addEventListener só, na lista.
+~
+O evento.target diz onde se clicou, que pode ser o b. O closest("li") sobe até o li que está em volta.
+~
+evento.target.closest("li")?.classList.toggle("feita"); o ?. cuida do clique no vazio, em que o closest devolve null.

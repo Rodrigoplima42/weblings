@@ -1,0 +1,23 @@
+O antes e o depois
+Todo elemento pode ganhar dois pedaços criados pelo CSS, um no começo e outro no fim do conteúdo:
+
+  .externo::after {
+    content: " ↗";
+    color: gray;
+  }
+
+O content é obrigatório, mesmo vazio. Com content: "", dá para desenhar uma forma:
+
+  h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: orange;
+  }
+
+São filhos do elemento, e herdam a letra e a cor dele. O img e o input não têm conteúdo, e por isso não têm ::before nem ::after.
+
+O list-style: none tira as bolinhas de uma lista.
+
+Onde se erra: pôr ali um texto que importa. Não dá para selecionar nem para achar com a busca do navegador, e a tradução não o alcança. Use só para enfeite.

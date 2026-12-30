@@ -1,0 +1,47 @@
+A regra que pega gente demais
+
+Os links do menu deviam ser brancos e sem sublinhado. A regra pegou também o link do texto, que ficou invisível.
+
+- No menu, os links são brancos e sem sublinhado.
+- No texto, o link volta a ser como o navegador faz: azul e sublinhado.
+- Só os itens que estão direto na lista "principal" têm a faixa azul à esquerda, e não os da lista de dentro.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museu</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav>
+    <a href="#visita">Visita</a>
+    <a href="#acervo">Acervo</a>
+  </nav>
+  <p>Compre antes pela <a href="#visita">página de ingressos</a>.</p>
+  <ul class="principal">
+    <li>Térreo
+      <ul>
+        <li>Pinturas</li>
+        <li>Café</li>
+      </ul>
+    </li>
+  </ul>
+</body>
+</html>
+=== estilo.css ===
+nav {
+  padding: 12px;
+  background: #223f78;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+.principal li {
+  border-left: 6px solid #223f78;
+}

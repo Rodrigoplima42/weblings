@@ -1,0 +1,22 @@
+O que não aparece na página
+
+O que fica no head não aparece no meio da página, mas muda como ela é aberta, lida e achada. Este foi copiado de um modelo em inglês.
+
+- O leitor de tela lê o texto com sotaque inglês: diga que a página é em português do Brasil.
+- A aba do navegador mostra "Document": o nome da página é "Trilhas da Serra".
+- No celular, tudo aparece minúsculo, como em uma tela de computador vista de longe.
+- Os buscadores precisam de uma descrição, de 50 a 160 letras.
+- O nome da trilha, "Sunset Trail", continua em inglês: marque isso.
+
+=== index.html ===
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Trilhas da Serra</h1>
+  <p>A mais bonita é a Sunset Trail, com 4 km e vista para o vale.</p>
+</body>
+</html>

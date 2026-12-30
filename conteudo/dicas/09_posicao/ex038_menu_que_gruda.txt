@@ -1,0 +1,7 @@
+O sticky precisa saber em que distância da borda deve grudar.
+~
+top: 0 no menu quer dizer "grude quando encostar no alto".
+~
+O absolute é medido na página e rola com ela. Qual position é preso à tela?
+~
+Na ajuda, position: fixed.

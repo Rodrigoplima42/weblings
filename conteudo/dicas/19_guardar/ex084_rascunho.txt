@@ -1,0 +1,7 @@
+Quem guarda e quem lê precisam usar o mesmo nome.
+~
+O localStorage só guarda textos. Um elemento vira "[object HTMLTextAreaElement]": guarde o value dele.
+~
+Para apagar um nome guardado: localStorage.removeItem("carta").
+~
+Quando não há nada, o getItem devolve null. O ?? "" põe um texto vazio no lugar.

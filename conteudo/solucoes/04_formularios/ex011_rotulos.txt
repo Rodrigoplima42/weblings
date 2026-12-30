@@ -1,0 +1,23 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novidades por e-mail</title>
+</head>
+<body>
+  <h1>Receba as novidades</h1>
+  <form>
+    <p>
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome">
+    </p>
+    <p>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email">
+    </p>
+    <button>Assinar</button>
+  </form>
+</body>
+</html>

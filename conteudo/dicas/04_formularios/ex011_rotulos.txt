@@ -1,0 +1,5 @@
+O label tem um atributo que diz o id do campo a que ele pertence.
+~
+Esse atributo é o for, e o valor dele tem de ser igual ao id do campo, letra por letra. Compare "email" e "e-mail".
+~
+No primeiro, <label for="nome">. No segundo, id="email". E o tipo do campo de e-mail é type="email".

@@ -1,0 +1,20 @@
+Claro e escuro
+O sistema da pessoa diz o que ela prefere, e o @media pergunta:
+
+  :root { --papel: white; }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --papel: #16202b; }
+  }
+
+Com as cores em variáveis, basta trocar os valores. As regras continuam as mesmas.
+
+O color-scheme: light dark diz ao navegador que a página sabe ser as duas coisas. Assim ele também escurece o que é dele: campos, botões, barras de rolagem.
+
+Com o color-scheme, há um atalho para uma cor só:
+
+  color: light-dark(#1d2733, #e4ebf1);
+
+Escuro não é o claro invertido. Um azul bom no branco some no preto, e o branco puro no preto puro cansa. Confira o contraste dos dois.
+
+Onde se erra: uma cor escrita direto em algum canto. No modo claro ninguém nota, e no escuro ela fica lá, brilhando. Teste sempre os dois.

@@ -1,0 +1,20 @@
+Vários elementos
+O querySelectorAll devolve todos os que combinam, em uma lista:
+
+  const itens = document.querySelectorAll("li");
+
+  for (const item of itens) {
+    item.classList.add("novo");
+  }
+
+  console.log(itens.length);
+
+Ela tem length e forEach, mas não é um array de verdade: não tem map nem filter. Para usá-los, copie para um array:
+
+  const textos = [...itens].map((item) => item.textContent);
+
+Se nada combina, ela vem vazia, e não null. O for não roda nenhuma vez, e nenhum erro aparece.
+
+A lista é uma foto do momento. Um li criado depois não entra nela.
+
+Onde se erra: tratar a lista como se fosse um elemento. lista.textContent = "x" não dá erro e não muda nada.

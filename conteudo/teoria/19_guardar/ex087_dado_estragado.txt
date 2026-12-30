@@ -1,0 +1,19 @@
+Não confie no que ficou guardado
+O que está no navegador da pessoa pode ter sido escrito por uma versão antiga da sua página, por outro script, ou por ela mesma. Leia como quem recebe de um estranho:
+
+  function lerConfig() {
+    const padrao = { som: true, nivel: 1 };
+    try {
+      return { ...padrao, ...JSON.parse(localStorage.getItem("config")) };
+    } catch {
+      return padrao;
+    }
+  }
+
+O try tenta. Se algo dentro dele dá erro, o catch assume, e o resto do script continua.
+
+O ... espalha as propriedades de um objeto em outro. Quem vem depois ganha. Assim, o que falta no guardado vem do padrão.
+
+Quando o formato muda, isso cobre propriedades novas. Para mudanças maiores, troque o nome guardado, como "placar2".
+
+Onde se erra: pôr o script inteiro em um try. O erro some, e você nunca fica sabendo o que quebrou. Cerque só a linha que pode falhar, e só se souber o que fazer no lugar.

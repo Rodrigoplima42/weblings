@@ -1,0 +1,41 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="planos">
+    <section class="plano">
+      <h2>Semente</h2>
+      <p>Uma aula por semana.</p>
+      <button>Escolher</button>
+    </section>
+    <section class="plano">
+      <h2>Árvore</h2>
+      <p>Três aulas por semana, material incluído, acesso à horta e um encontro por mês com a turma toda.</p>
+      <button>Escolher</button>
+    </section>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+.planos {
+  display: flex;
+  gap: 16px;
+}
+
+.plano {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  padding: 16px;
+  border: 1px solid #8a97a5;
+}
+
+button {
+  margin-top: auto;
+}

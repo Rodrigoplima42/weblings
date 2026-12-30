@@ -1,0 +1,7 @@
+O nome no src precisa ser igual ao do arquivo, inclusive o final.
+~
+A descrição de uma imagem fica no atributo alt.
+~
+O alt vazio, alt="", diz que a imagem é só enfeite. É diferente de não ter o alt.
+~
+No gato, ponha algo como alt="Gato laranja de olhos verdes, sentado".

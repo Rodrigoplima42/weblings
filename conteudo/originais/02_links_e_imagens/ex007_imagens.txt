@@ -1,0 +1,34 @@
+A foto quebrada
+
+A página tem duas imagens: o desenho do gato e um risco de enfeite. O gato não aparece, e quem não vê as imagens não sabe o que há nelas.
+
+- Faça o gato aparecer. O arquivo se chama gato.svg.
+- Descreva o gato para quem não o vê, com um texto que comece com "Gato".
+- O risco é só enfeite: a descrição dele deve ficar vazia.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adote um gato</title>
+</head>
+<body>
+  <h1>Adote um gato</h1>
+  <img src="gato.png" width="120" height="120">
+  <p>O Pipoca tem 2 anos e adora colo.</p>
+  <img src="risco.svg" width="200" height="8" alt="imagem">
+</body>
+</html>
+=== gato.svg ===
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <path d="M25 50 L25 12 L50 32 L70 32 L95 12 L95 50 Q95 110 60 110 Q25 110 25 50 Z" fill="#f0913a"/>
+  <circle cx="45" cy="62" r="7" fill="#3d9a50"/>
+  <circle cx="75" cy="62" r="7" fill="#3d9a50"/>
+  <path d="M54 78 L66 78 L60 85 Z" fill="#7a3b1d"/>
+</svg>
+=== risco.svg ===
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 8">
+  <path d="M0 4 Q25 0 50 4 T100 4 T150 4 T200 4" fill="none" stroke="#f0913a" stroke-width="2"/>
+</svg>

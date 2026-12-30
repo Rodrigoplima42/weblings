@@ -1,0 +1,7 @@
+Separe os dois trabalhos. O criarCartao só fabrica um li e o devolve com return. Ele não mexe na página.
+~
+No criarCartao: createElement("li"), createElement("h3") e createElement("p"), um textContent para cada texto, e cartao.append(titulo, detalhe).
+~
+O texto do p: `${tipo}, com ${dono}`
+~
+No desenhar, uma linha: lista.replaceChildren(...ofertas.map(criarCartao));

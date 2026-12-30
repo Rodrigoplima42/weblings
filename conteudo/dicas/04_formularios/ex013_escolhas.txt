@@ -1,0 +1,7 @@
+O navegador precisa saber que as três bolinhas são a mesma pergunta. O que elas têm de ter em comum?
+~
+Os botões radio com o mesmo name formam um grupo, e só um deles fica marcado.
+~
+O que é enviado é o value do marcado. E o que vem marcado de início tem o atributo checked.
+~
+Uma opção que liga e desliga sozinha é type="checkbox".

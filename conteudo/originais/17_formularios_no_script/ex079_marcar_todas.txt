@@ -1,0 +1,40 @@
+Marcar todas
+
+A caixa "Todas" devia marcar e desmarcar as outras, e acompanhar o que se faz nelas.
+
+- "Todas" marca as três, e desmarca as três.
+- Com as três marcadas uma a uma, "Todas" fica marcada.
+- Com só algumas, ela fica no meio-termo: indeterminate.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotos</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <label><input type="checkbox" id="todas"> Todas</label>
+  <ul>
+    <li><label><input type="checkbox" class="foto"> Praia</label></li>
+    <li><label><input type="checkbox" class="foto"> Serra</label></li>
+    <li><label><input type="checkbox" class="foto"> Feira</label></li>
+  </ul>
+</body>
+</html>
+=== script.js ===
+const todas = document.querySelector("#todas");
+const fotos = [...document.querySelectorAll(".foto")];
+
+todas.addEventListener("change", () => {
+  for (const foto of fotos) foto.setAttribute("checked", todas.checked);
+});
+
+for (const foto of fotos) {
+  foto.addEventListener("change", () => {
+    const marcadas = fotos.filter((outra) => outra.checked).length;
+    todas.checked = marcadas > 0;
+  });
+}

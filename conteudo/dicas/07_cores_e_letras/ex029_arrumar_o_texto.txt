@@ -1,0 +1,7 @@
+Leia os avisos embaixo do resultado: eles dizem quais linhas o navegador ignorou.
+~
+As propriedades são text-align, para alinhar, text-transform, para maiúsculas, e letter-spacing, para o espaço entre letras.
+~
+"No máximo" é max-width. O ch é a largura de um zero, e 60ch dá mais ou menos 60 letras.
+~
+No text-decoration, a linha e o tipo dela são duas palavras: underline dotted.

@@ -1,0 +1,35 @@
+Uma célula por duas
+
+Na grade de horários, "Almoço" devia ocupar os dois dias, e "Natação", as duas horas da tarde. As células ficaram pequenas, e sobraram buracos.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Grade de horários</h1>
+  <table>
+    <tr><th>Hora</th><th>Segunda</th><th>Terça</th></tr>
+    <tr><th>11h</th><td>Inglês</td><td>Dança</td></tr>
+    <tr><th>12h</th><td id="almoco">Almoço</td></tr>
+    <tr><th>14h</th><td id="natacao">Natação</td><td>Leitura</td></tr>
+    <tr><th>15h</th><td>Xadrez</td></tr>
+  </table>
+</body>
+</html>
+=== estilo.css ===
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 16px;
+  border: 1px solid #8a97a5;
+  text-align: center;
+}

@@ -1,0 +1,7 @@
+O overflow diz o que fazer com o que não cabe: visible deixa sair, hidden corta e auto põe uma barra quando precisa.
+~
+As reticências só aparecem quando a caixa corta o que sobra. Falta o corte no título.
+~
+Para quebrar uma palavra no meio, a propriedade é overflow-wrap, com o valor anywhere.
+~
+.recado com overflow: auto; .titulo com overflow: hidden; .endereco com overflow-wrap: anywhere.

@@ -1,0 +1,5 @@
+Um seletor sem nada antes procura uma marca com aquele nome, como <aviso>.
+~
+Um sinal quer dizer "class", e outro, "id". O segundo e o terceiro estão trocados.
+~
+O ponto é da class, e o # é do id: .aviso, .urgente e #rodape.

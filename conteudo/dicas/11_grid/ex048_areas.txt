@@ -1,0 +1,7 @@
+Cada texto entre aspas é uma linha da planta, e cada palavra, uma célula. Leia como um desenho.
+~
+Para uma peça ocupar duas colunas, repita o nome dela. O ponto é uma célula vazia.
+~
+Na segunda linha, o menu vem antes. E o nome no grid-area tem de ser um dos que estão na planta.
+~
+As linhas: "alto alto", "menu meio" e "pe pe". E main { grid-area: meio; }

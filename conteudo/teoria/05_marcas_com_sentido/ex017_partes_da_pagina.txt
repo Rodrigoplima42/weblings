@@ -1,0 +1,14 @@
+Marcas que dizem o que são
+A div e o span só agrupam: a div em bloco, o span no meio do texto. Quando existe uma marca com sentido, prefira-a:
+
+  <header>   o alto da página ou de uma parte
+  <nav>      links para andar pelo site
+  <main>     o assunto principal, um só por página
+  <article>  algo que faz sentido sozinho: uma notícia, um comentário
+  <section>  uma parte do assunto, com um título
+  <aside>    o que fica à margem do assunto
+  <footer>   o pé
+
+Na tela, elas aparecem iguais a uma div. A diferença é para quem lê o código, para os buscadores e para os leitores de tela, que deixam a pessoa pular direto para o main ou para o nav.
+
+Onde se erra: usar section no lugar de toda div. Se o trecho não tem um título, e existe só para o CSS, a div é o certo.

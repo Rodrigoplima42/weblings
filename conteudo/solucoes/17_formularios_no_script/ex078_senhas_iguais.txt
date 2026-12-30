@@ -1,0 +1,30 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conta nova</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <form id="conta">
+    <p><label>Senha <input type="password" name="senha" required minlength="6"></label></p>
+    <p><label>De novo <input type="password" name="outra" required></label></p>
+    <button>Criar conta</button>
+  </form>
+</body>
+</html>
+=== script.js ===
+const formulario = document.querySelector("#conta");
+const { senha, outra } = formulario.elements;
+
+function comparar() {
+  const iguais = senha.value === outra.value;
+  outra.setCustomValidity(iguais ? "" : "As senhas são diferentes");
+}
+
+senha.addEventListener("input", comparar);
+outra.addEventListener("input", comparar);
+
+formulario.addEventListener("submit", (evento) => evento.preventDefault());

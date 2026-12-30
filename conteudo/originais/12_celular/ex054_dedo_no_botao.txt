@@ -1,0 +1,44 @@
+Pequeno demais para o dedo
+
+No celular, o menu tem links minúsculos e grudados, e a pessoa toca no errado.
+
+Comece pelo celular, e depois mude para a tela grande:
+- Em qualquer tela, cada link tem pelo menos 44px de altura.
+- Em telas menores que 700px, os links ficam um embaixo do outro, e cada um ocupa a largura toda do menu.
+- De 700px para cima, ficam lado a lado, com 8px entre eles.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="menu">
+    <a href="#consertos">Consertos</a>
+    <a href="#pecas">Peças</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</body>
+</html>
+=== estilo.css ===
+.menu {
+  display: flex;
+  gap: 2px;
+}
+
+.menu a {
+  padding: 2px;
+  background: #223f78;
+  color: white;
+  line-height: 20px;
+}
+
+@media (min-width: 700px) {
+  .menu {
+    justify-content: center;
+  }
+}

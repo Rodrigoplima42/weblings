@@ -1,0 +1,7 @@
+Os parênteses chamam a função na hora. O addEventListener quer a função, para chamar depois.
+~
+Para uma função sem argumentos, passe só o nome: parar, e não parar().
+~
+O mostrar precisa de um texto. Embrulhe a chamada em outra função: () => mostrar("Tocando!")
+~
+E o nome do evento não tem o "on": é "click".

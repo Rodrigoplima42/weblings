@@ -1,0 +1,48 @@
+Difícil de ler
+
+O texto claro no fundo claro é bonito para quem fez, e invisível para quem lê no sol. A regra mais usada pede um contraste de pelo menos 4,5 entre a letra e o fundo.
+
+- O parágrafo e o botão precisam chegar a 4,5. As cores são com você.
+- A faixa em cima da foto é preta, com metade da transparência: 0.5. O texto dela continua todo branco.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pousada</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="foto">
+    <p class="faixa">Pousada do Vale</p>
+  </div>
+  <p class="texto">Quartos com vista para a serra e café da manhã feito na hora.</p>
+  <button>Reservar</button>
+</body>
+</html>
+=== estilo.css ===
+.foto {
+  padding-top: 80px;
+  background: linear-gradient(#7fb7d9, #3d7a4e);
+}
+
+.faixa {
+  margin: 0;
+  padding: 12px;
+  opacity: 0.5;
+  background: black;
+  color: white;
+}
+
+.texto {
+  color: #b5bcc4;
+}
+
+button {
+  padding: 8px 16px;
+  border: 0;
+  background: #8fd8c4;
+  color: white;
+}

@@ -1,0 +1,7 @@
+O elemento que recebe cliques, foco e a tecla Enter sem nenhum script é o button.
+~
+O nome de um botão é o texto dele. Aqui o texto é um desenho, então é preciso dizer o nome de outro jeito.
+~
+O atributo aria-label dá um nome para o leitor de tela, sem mudar o que aparece.
+~
+O primeiro: <button type="button" class="controle" aria-label="Voltar">⏮</button>

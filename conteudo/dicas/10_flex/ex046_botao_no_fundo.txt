@@ -1,0 +1,7 @@
+Primeiro, os dois cartões precisam ter a mesma altura. Quem está impedindo?
+~
+Sem o align-items: flex-start, os itens esticam até a altura do maior.
+~
+Agora sobra espaço dentro do cartão menor. Se ele também for um flex, em coluna, a margem auto do botão fica com essa sobra.
+~
+.plano com display: flex e flex-direction: column; button com margin-top: auto.

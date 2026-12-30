@@ -1,0 +1,33 @@
+O botão que não é botão
+
+O tocador de música tem três "botões" feitos de div e span. Com o mouse, parecem funcionar. Pelo teclado, ninguém chega neles, e o leitor de tela não diz para que servem.
+
+- Os três são botões de verdade, com a mesma class de antes.
+- O leitor de tela diz "Voltar", "Tocar" e "Avançar". Os desenhos continuam na página.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tocador</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Rádio Vila</h1>
+  <div class="controle">⏮</div>
+  <span class="controle">▶</span>
+  <div class="controle">⏭</div>
+</body>
+</html>
+=== estilo.css ===
+.controle {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #223f78;
+  color: white;
+  font-size: 22px;
+}

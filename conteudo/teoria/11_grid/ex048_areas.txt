@@ -1,0 +1,19 @@
+Desenhar com nomes
+O grid-template-areas é um desenho da página. Cada linha do desenho é um texto entre aspas:
+
+  .quadro {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+      "foto titulo titulo"
+      "foto texto  texto";
+  }
+
+  .quadro img { grid-area: foto; }
+  .quadro h2 { grid-area: titulo; }
+
+Um nome repetido junta as células, e o conjunto precisa formar um retângulo. O ponto é uma célula vazia. Todas as linhas têm o mesmo número de palavras: senão, o navegador ignora o desenho inteiro.
+
+A vantagem aparece no celular: dentro de um @media, basta desenhar outra planta.
+
+Onde se erra: um nome no grid-area que não está no desenho. Não há aviso: o navegador cria linhas e colunas a mais, e o elemento vai parar longe.

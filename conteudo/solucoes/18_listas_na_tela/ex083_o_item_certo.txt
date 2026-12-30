@@ -1,0 +1,45 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartas</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h2 id="titulo"></h2>
+  <ul id="cartas"></ul>
+</body>
+</html>
+=== script.js ===
+let cartas = [
+  { id: 11, assunto: "Convite" },
+  { id: 12, assunto: "Conta de luz" },
+  { id: 13, assunto: "Cartão-postal" },
+  { id: 14, assunto: "Propaganda" },
+];
+const lista = document.querySelector("#cartas");
+
+function mostrarTitulo() {
+  document.querySelector("#titulo").textContent = `${cartas.length} cartas`;
+}
+
+for (const carta of cartas) {
+  const linha = document.createElement("li");
+  linha.textContent = `${carta.assunto} `;
+
+  const apagar = document.createElement("button");
+  apagar.textContent = "✕";
+  apagar.setAttribute("aria-label", `Apagar ${carta.assunto}`);
+  apagar.addEventListener("click", () => {
+    cartas = cartas.filter((outra) => outra.id !== carta.id);
+    linha.remove();
+    mostrarTitulo();
+  });
+
+  linha.append(apagar);
+  lista.append(linha);
+}
+
+mostrarTitulo();

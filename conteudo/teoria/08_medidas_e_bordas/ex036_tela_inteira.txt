@@ -1,0 +1,18 @@
+Medidas que acompanham
+O px é fixo. Outras unidades acompanham alguma coisa:
+
+  50%      metade do pai
+  100vw    a largura da tela
+  100vh    a altura da tela
+  2rem     duas vezes a letra padrão da página
+  1.5em    uma vez e meia a letra do elemento
+
+A porcentagem na largura funciona sempre, porque a largura do pai já é conhecida. Na altura, ela só vale se o pai tiver uma altura definida. Senão, o navegador a ignora.
+
+No celular, a barra de endereço aparece e some, e a altura da tela muda. O 100dvh acompanha essa mudança.
+
+O body vem do navegador com uma margem de 8px. Quase todo site a tira:
+
+  body { margin: 0; }
+
+Onde se erra: usar height: 100vh em um bloco com texto. Em uma tela baixa, o texto não cabe e sai por baixo. O min-height garante a altura e deixa crescer.

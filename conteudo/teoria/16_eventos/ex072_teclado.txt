@@ -1,0 +1,21 @@
+O teclado
+O evento keydown acontece quando uma tecla é apertada, e o keyup, quando é solta. O evento.key diz qual foi:
+
+  "a"  "A"  "7"  " "           letras, números e o espaço
+  "Enter"  "Escape"  "Tab"
+  "ArrowUp"  "ArrowDown"  "ArrowLeft"  "ArrowRight"
+
+E há as que se seguram junto: evento.ctrlKey, evento.shiftKey, evento.altKey.
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.ctrlKey && evento.key === "s") {
+      evento.preventDefault();
+      salvar();
+    }
+  });
+
+O preventDefault impede o que o navegador faria, como abrir a janela de salvar. Só o chame para as teclas que você trata: senão, o Tab e as outras param de funcionar.
+
+Para dar a volta em uma lista, o resto da divisão ajuda. Com 4 itens, 4 % 4 é 0. No JavaScript, -1 % 4 é -1, e por isso se soma o tamanho antes.
+
+Onde se erra: um atalho de uma letra só, que dispara enquanto a pessoa escreve em um campo.

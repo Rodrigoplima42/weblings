@@ -1,0 +1,19 @@
+Esperar um clique
+O addEventListener guarda uma função para quando algo acontecer:
+
+  const porta = document.querySelector("#porta");
+
+  porta.addEventListener("click", () => {
+    porta.classList.toggle("aberta");
+  });
+
+O script segue em frente, e a função roda depois, uma vez para cada clique.
+
+Uma variável criada dentro da função nasce quando ela começa e some quando ela acaba. Para lembrar algo entre um clique e outro, crie a variável fora:
+
+  let vezes = 0;
+  porta.addEventListener("click", () => {
+    vezes += 1;
+  });
+
+Onde se erra: usar a página como memória, lendo o número do textContent para somar. Funciona até alguém escrever "12 curtidas" ali. Guarde o valor em uma variável e só mostre na página.

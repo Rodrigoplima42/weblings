@@ -1,0 +1,14 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mapas, distâncias e dicas das trilhas da serra, para caminhar com calma e segurança.">
+  <title>Trilhas da Serra</title>
+</head>
+<body>
+  <h1>Trilhas da Serra</h1>
+  <p>A mais bonita é a <span lang="en">Sunset Trail</span>, com 4 km e vista para o vale.</p>
+</body>
+</html>

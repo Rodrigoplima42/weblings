@@ -1,0 +1,7 @@
+O repeat aceita, no lugar do número, uma palavra que quer dizer "quantas couberem".
+~
+A palavra é auto-fit. E o tamanho não é fixo: tem um mínimo e um máximo.
+~
+minmax(180px, 1fr): no mínimo 180px, no máximo uma parte igual da sobra.
+~
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

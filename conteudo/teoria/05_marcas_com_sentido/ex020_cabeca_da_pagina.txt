@@ -1,0 +1,18 @@
+A cabeça da página
+O head guarda o que é sobre a página, e não o que está nela:
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Receitas simples para o dia a dia.">
+    <title>Receitas da Lia</title>
+  </head>
+
+- charset: como as letras foram gravadas. Sem ele, os acentos podem sair trocados.
+- viewport: no celular, usa a largura de verdade da tela. Sem ele, o celular finge ter uns 980px e encolhe tudo.
+- description: o resumo que os buscadores podem mostrar.
+- title: o nome na aba, nos favoritos e na busca.
+
+O lang do html decide a voz do leitor de tela, a tradução e a divisão das palavras. Um trecho em outra língua leva o seu próprio lang.
+
+Onde se erra: deixar o que veio no modelo. Como nada disso aparece na página, o engano pode ficar anos ali.

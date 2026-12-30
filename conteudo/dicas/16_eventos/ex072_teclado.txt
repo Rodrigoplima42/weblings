@@ -1,0 +1,7 @@
+Ponha um console.log(evento.key) na função e veja, nas ferramentas do navegador, o nome de cada tecla.
+~
+As setas se chamam ArrowRight e ArrowLeft.
+~
+Na linha do Esc há um = só. Isso não compara: a condição vale sempre, para qualquer tecla.
+~
+Para dar a volta, use o resto da divisão: (posicao + fotos.length) % fotos.length. Somar o tamanho antes evita o número negativo.

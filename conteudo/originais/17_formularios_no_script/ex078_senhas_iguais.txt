@@ -1,0 +1,36 @@
+As senhas têm de ser iguais
+
+O HTML sabe exigir um tamanho, mas não que dois campos sejam iguais. Isso é com o script. Este recusa até quando as senhas são iguais.
+
+- Com senhas diferentes, o formulário não é enviado, e o segundo campo diz "As senhas são diferentes".
+- Ao corrigir qualquer um dos dois campos, dá para enviar.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conta nova</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <form id="conta">
+    <p><label>Senha <input type="password" name="senha" required minlength="6"></label></p>
+    <p><label>De novo <input type="password" name="outra" required></label></p>
+    <button>Criar conta</button>
+  </form>
+</body>
+</html>
+=== script.js ===
+const formulario = document.querySelector("#conta");
+const { senha, outra } = formulario.elements;
+
+function comparar() {
+  const iguais = senha.value === outra.value;
+  outra.setCustomValidity(iguais ? "Tudo certo" : "As senhas são diferentes");
+}
+
+outra.addEventListener("input", comparar);
+
+formulario.addEventListener("submit", (evento) => evento.preventDefault());

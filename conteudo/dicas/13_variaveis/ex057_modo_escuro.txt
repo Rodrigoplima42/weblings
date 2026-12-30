@@ -1,0 +1,7 @@
+O @media também pergunta se a pessoa prefere o escuro. Confira o nome da pergunta.
+~
+É prefers-color-scheme: dark. Troque ali só o valor das variáveis, no :root.
+~
+O cartão tem a cor escrita direto, e não muda. E o azul do link some no fundo escuro: dê a ele um azul claro.
+~
+color-scheme: light dark, no :root, avisa que a página tem os dois modos, e os campos acompanham.

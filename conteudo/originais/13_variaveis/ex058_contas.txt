@@ -1,0 +1,59 @@
+Contas no CSS
+
+O menu do alto tem 64px, e o painel devia ocupar exatamente o resto da tela. A largura das duas fichas também está errada.
+
+- O menu e o painel, juntos, têm a altura da tela, sem sobrar nem passar.
+- As duas fichas dividem a linha, com 20px entre elas.
+- As duas medidas vêm das variáveis: se elas mudarem, as contas acompanham.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>Painel da estufa</header>
+  <main>
+    <div class="ficha">Temperatura</div><div class="ficha">Umidade</div>
+  </main>
+</body>
+</html>
+=== estilo.css ===
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --alto: 64px;
+  --espaco: 20px;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  height: var(--alto);
+  background: #17624a;
+  color: white;
+}
+
+main {
+  height: calc(100vh-var(--alto));
+  background: #eef5e6;
+}
+
+.ficha {
+  float: left;
+  width: calc(50% - var(--espaco));
+  height: 100px;
+  background: white;
+}
+
+.ficha:first-child {
+  margin-right: var(--espaco);
+}

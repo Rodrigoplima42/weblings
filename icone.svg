@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="weblings">
+  <title>weblings</title>
+  <circle cx="120" cy="120" r="112" fill="#A9D8F5"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#6FAFD6" stroke-width="6"/>
+  <!-- penugem -->
+  <path d="M112 42 C104 30 106 20 114 16 C113 24 117 28 121 32 C122 24 128 18 136 19 C131 25 131 34 129 42 Z" fill="#FFD84F" stroke="#A8741A" stroke-width="3" stroke-linejoin="round"/>
+  <!-- asas -->
+  <path d="M74 128 C56 124 44 132 40 146 H84 Z M166 128 C184 124 196 132 200 146 H156 Z" fill="#F5C233" stroke="#A8741A" stroke-width="3" stroke-linejoin="round"/>
+  <!-- cabeça -->
+  <path d="M120 38 C152 38 172 60 172 90 C172 104 167 113 167 128 C167 154 148 168 120 168 C92 168 73 154 73 128 C73 113 68 104 68 90 C68 60 88 38 120 38 Z" fill="#FFD84F" stroke="#A8741A" stroke-width="3"/>
+  <!-- bochechas -->
+  <ellipse cx="84" cy="105" rx="9" ry="6" fill="#FFAE7A"/><ellipse cx="156" cy="105" rx="9" ry="6" fill="#FFAE7A"/>
+  <!-- olhos -->
+  <circle cx="97" cy="84" r="10" fill="#2A2F38"/><circle cx="143" cy="84" r="10" fill="#2A2F38"/>
+  <circle cx="100.500" cy="80" r="3.600" fill="#FFFFFF"/><circle cx="146.500" cy="80" r="3.600" fill="#FFFFFF"/>
+  <!-- bico -->
+  <path d="M98 112 C98 102 109 95 120 95 C131 95 142 102 142 112 C142 122 131 127 120 127 C109 127 98 122 98 112 Z" fill="#FF9838" stroke="#A5520F" stroke-width="3"/>
+  <path d="M100 113 C108 118 132 118 140 113" fill="none" stroke="#A5520F" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="114" cy="103" r="1.800" fill="#A5520F"/><circle cx="126" cy="103" r="1.800" fill="#A5520F"/>
+  <!-- terminal -->
+  <rect x="36" y="138" width="168" height="80" rx="12" fill="#1C2733" stroke="#46586B" stroke-width="3"/>
+  <circle cx="52" cy="151" r="3.6" fill="#FF6B5E"/><circle cx="64" cy="151" r="3.6" fill="#FFC043"/><circle cx="76" cy="151" r="3.6" fill="#3DD68C"/>
+  <path d="M54 169 l10 10 M64 169 l-10 10" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 174 H128" stroke="#5B6B7C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 197 l6 6 l10 -12" fill="none" stroke="#3DD68C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 197 H160" stroke="#3DD68C" stroke-width="6" stroke-linecap="round"/>
+  <!-- pés, com as membranas -->
+  <path d="M97 126 L84 147 Q89 152 93 147 Q97 153 101 147 Q105 152 110 147 Z M143 126 L130 147 Q135 152 139 147 Q143 153 147 147 Q151 152 156 147 Z" fill="#FF9838" stroke="#A5520F" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

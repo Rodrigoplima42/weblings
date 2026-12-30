@@ -1,0 +1,7 @@
+Compare os dois textos depois de deixá-los do mesmo jeito: tudo minúsculo, sem acento, sem espaço nas pontas.
+~
+texto.normalize("NFD") separa cada letra do acento dela, e aí dá para apagar os acentos com um replace.
+~
+texto.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase().trim() Ponha em uma função e use nos dois lados.
+~
+A frase some quando há resultado: hidden = achadas.length > 0.

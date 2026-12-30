@@ -1,0 +1,25 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soma</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p><label>Almoço <input id="almoco" type="number" step="0.01" value="10"></label></p>
+  <p><label>Suco <input id="suco" type="number" step="0.01" value="5"></label></p>
+  <button id="somar">Somar</button>
+  <p id="total">Total: </p>
+</body>
+</html>
+=== script.js ===
+const almoco = document.querySelector("#almoco");
+const suco = document.querySelector("#suco");
+const total = document.querySelector("#total");
+
+document.querySelector("#somar").addEventListener("click", () => {
+  const soma = Number(almoco.value) + Number(suco.value);
+  total.textContent = `Total: ${soma.toFixed(2).replace(".", ",")}`;
+});

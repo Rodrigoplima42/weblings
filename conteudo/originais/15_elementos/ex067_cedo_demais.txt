@@ -1,0 +1,22 @@
+O script que chegou antes
+
+O script está certo, mas roda antes de a página existir, e não acha nada. O problema está no index.html.
+
+- A saudação aparece: "Boas-vindas à biblioteca!".
+- O script continua no head, e o script.js não muda.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca</title>
+  <script src="script.js"></script>
+</head>
+<body>
+  <h1 id="saudacao">...</h1>
+</body>
+</html>
+=== script.js ===
+document.querySelector("#saudacao").textContent = "Boas-vindas à biblioteca!";

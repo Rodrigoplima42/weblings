@@ -1,0 +1,29 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastel</title>
+</head>
+<body>
+  <h1>Pastel de feira</h1>
+  <h2>Ingredientes</h2>
+  <ul id="ingredientes">
+    <li>Massa</li>
+    <li>Óleo</li>
+    <li>Recheio
+      <ul>
+        <li>Queijo</li>
+        <li>Goiabada</li>
+      </ul>
+    </li>
+  </ul>
+  <h2>Preparo</h2>
+  <ol id="preparo">
+    <li>Corte a massa em círculos.</li>
+    <li>Ponha o recheio e feche.</li>
+    <li>Frite em óleo quente.</li>
+  </ol>
+</body>
+</html>

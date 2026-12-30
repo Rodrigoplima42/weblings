@@ -1,0 +1,45 @@
+O menu que vai embora
+
+Role a prévia: o menu devia grudar no alto da tela, e some com o resto. O botão "Ajuda" devia ficar sempre no canto de baixo, à direita.
+
+- O menu gruda no alto quando a página rola.
+- "Ajuda" fica a 20px de baixo e a 20px da direita da tela, sempre.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Guia da cidade</h1>
+  <nav>Centro · Praias · Comida</nav>
+  <main>
+    <p>O centro tem o mercado, a igreja e a feira de sábado.</p>
+    <p>As praias do norte são mais calmas.</p>
+    <p>Prove o caldinho de sururu.</p>
+  </main>
+  <button class="ajuda">Ajuda</button>
+</body>
+</html>
+=== estilo.css ===
+nav {
+  position: sticky;
+  padding: 12px;
+  background: #223f78;
+  color: white;
+}
+
+main p {
+  margin: 0;
+  padding: 200px 0;
+}
+
+.ajuda {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}

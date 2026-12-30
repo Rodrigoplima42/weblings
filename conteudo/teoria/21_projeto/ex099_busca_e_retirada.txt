@@ -1,0 +1,18 @@
+O que é dado e o que é vista
+Há duas coisas diferentes na tela. As ofertas são os dados. A busca é só um jeito de olhar para eles.
+
+Se cada um fica no seu lugar, tudo combina sozinho:
+
+  function desenhar() {
+    const visiveis = tarefas.filter(combinaComABusca);
+    lista.replaceChildren(...visiveis.map(criarLinha));
+    aviso.hidden = visiveis.length > 0;
+  }
+
+Qualquer mudança, nos dados ou na busca, chama a mesma função. Retirar no meio de uma busca funciona sem nenhum código a mais.
+
+A função criada dentro do criarCartao lembra o id daquela oferta. Por isso cada botão sabe a quem pertence.
+
+Um "Retirar" repetido em dez cartões é confuso para quem ouve a página. Um aria-label com o nome da oferta ajuda.
+
+Onde se erra: guardar o resultado do filtro por cima do array. A busca vira uma tesoura: o que ela escondeu não volta mais.

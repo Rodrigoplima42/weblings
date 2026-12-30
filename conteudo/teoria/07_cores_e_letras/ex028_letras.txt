@@ -1,0 +1,18 @@
+O que mexe nas letras
+O font-family é uma lista. O navegador usa a primeira que o computador tiver, então a última deve ser uma família geral, que sempre existe:
+
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+
+As mais comuns são serif, sans-serif, monospace e system-ui. Um nome com espaço vai entre aspas.
+
+O font-size pede uma unidade:
+- px é um tamanho fixo.
+- rem é quantas vezes o tamanho padrão do navegador, que costuma ser 16px. Se a pessoa aumentar esse padrão, o seu texto aumenta junto.
+- em é quantas vezes o tamanho da letra do pai.
+
+O line-height sem unidade acompanha a letra. De 1.4 a 1.7 costuma ser bom para texto corrido.
+
+  font-weight: bold;      ou de 100 a 900
+  font-style: italic;
+
+Onde se erra: esquecer a unidade. font-size: 18 não é nada, e a linha é ignorada. O zero é a exceção: 0 não precisa de unidade.

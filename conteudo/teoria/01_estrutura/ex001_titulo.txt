@@ -1,0 +1,11 @@
+Marcas que abrem e fecham
+O HTML diz o que é cada pedaço do texto. Uma marca abre, outra igual, com uma barra, fecha:
+
+  <h2>Horários</h2>
+  <p>De segunda a sábado.</p>
+
+O conjunto da marca que abre, do conteúdo e da marca que fecha é um elemento. Um elemento pode ter outros dentro dele.
+
+O navegador nunca mostra um erro de HTML. Quando falta algo, ele adivinha o que você quis dizer e continua. Por isso o jeito de achar o engano é olhar a página e procurar onde ela começa a ficar estranha.
+
+Onde se erra: esquecer a barra. <h2> no lugar de </h2> não fecha nada: abre outro título dentro do primeiro, e tudo o que vem depois fica lá dentro.

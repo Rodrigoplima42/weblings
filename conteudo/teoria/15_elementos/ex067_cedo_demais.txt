@@ -1,0 +1,14 @@
+Quando o script roda
+O navegador monta a página enquanto lê. Um script no meio do caminho para a leitura, roda, e só então ela continua. O que vem depois dele ainda não existe.
+
+  <script src="a.js"></script>         para tudo e roda na hora
+  <script src="b.js" defer></script>   roda quando a página está pronta
+  <script src="c.js" async></script>   roda assim que chegar, em qualquer ordem
+
+O defer é o melhor para quase tudo: o arquivo vem enquanto a página é montada, e vários scripts rodam na ordem em que aparecem. O type="module" já funciona assim, sem precisar do defer.
+
+Em códigos antigos, você vai ver o script no fim do body, ou tudo dentro de um DOMContentLoaded. São outros jeitos de esperar a página.
+
+O defer só vale para scripts com src. Em um script escrito no próprio HTML, ele é ignorado.
+
+Onde se erra: ver "of null" e procurar o engano no seletor, que está certo. Se o elemento existe na página, pergunte quando o script rodou.

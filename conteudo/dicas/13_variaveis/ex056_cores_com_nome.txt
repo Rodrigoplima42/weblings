@@ -1,0 +1,7 @@
+O nome de uma variável do CSS começa sempre com dois traços. E ela vale para quem está dentro do elemento em que foi criada.
+~
+O :root é a página inteira. É lá que ficam as variáveis de todos.
+~
+Para usar, escreva var(--marca). O nome sozinho não é uma cor.
+~
+Na promoção, não pinte o fundo: dê outro valor à variável, com --marca: #b3261e.

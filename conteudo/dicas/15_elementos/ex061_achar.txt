@@ -1,0 +1,7 @@
+O querySelector recebe um seletor, igual aos do CSS. O que "prato" procura, sem nada antes?
+~
+Ele procura uma marca <prato>. Para o id, falta um sinal.
+~
+document.querySelector("#prato"). E, no preço, compare o nome da propriedade com o da linha de cima.
+~
+A propriedade é textContent. Escrever em preco.text não dá erro: só cria um nome novo que a página não usa.

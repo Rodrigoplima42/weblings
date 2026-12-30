@@ -1,0 +1,7 @@
+O value de um campo é sempre um texto, mesmo em type="number". E o + entre textos junta um no outro.
+~
+Number("10") transforma o texto em número. Um campo vazio, "", vira 0.
+~
+Para duas casas, o número tem o toFixed(2), que devolve um texto com ponto.
+~
+soma.toFixed(2).replace(".", ",")

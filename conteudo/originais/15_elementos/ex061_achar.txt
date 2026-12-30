@@ -1,0 +1,27 @@
+Procurando no lugar errado
+
+O script devia escrever o prato do dia e o preço, e nada muda. O console mostra o motivo do primeiro engano. Depois dele, há outro.
+
+- O prato vira "Baião de dois".
+- O preço vira "R$ 28".
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurante</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>Restaurante da Dona Zefa</h1>
+  <p>Hoje tem <strong id="prato">...</strong>, por <span class="preco">...</span>.</p>
+</body>
+</html>
+=== script.js ===
+const prato = document.querySelector("prato");
+const preco = document.querySelector(".preco");
+
+prato.textContent = "Baião de dois";
+preco.text = "R$ 28";

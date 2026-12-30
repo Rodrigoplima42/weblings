@@ -1,0 +1,29 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Condomínio</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Mural</h1>
+  <p class="aviso">A piscina reabre no sábado.</p>
+  <p class="aviso urgente">Vai faltar água hoje à tarde.</p>
+  <p>A festa junina foi um sucesso.</p>
+  <p id="rodape">Atualizado pela portaria.</p>
+</body>
+</html>
+=== estilo.css ===
+.aviso {
+  background: #ffe9a8;
+}
+
+.urgente {
+  color: #b3261e;
+}
+
+#rodape {
+  font-size: 13px;
+}

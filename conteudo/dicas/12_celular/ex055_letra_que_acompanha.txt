@@ -1,0 +1,5 @@
+O clamp recebe três valores: o mínimo, o preferido e o máximo. Em que ordem eles estão?
+~
+O preferido é o que muda com a tela, e fica no meio.
+~
+font-size: clamp(28px, 6vw, 60px);

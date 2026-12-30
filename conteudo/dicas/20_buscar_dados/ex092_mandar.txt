@@ -1,0 +1,7 @@
+Para mandar algo, o método é POST. E o conteúdo vai em uma opção que não se chama data.
+~
+O conteúdo é o body, e precisa ser um texto: JSON.stringify({ nome }).
+~
+O cabeçalho: headers: { "Content-Type": "application/json" }
+~
+Para um voto só, desligue o botão antes do fetch e ligue de novo no fim. Um envio que chegue com ele desligado pode sair com um return.

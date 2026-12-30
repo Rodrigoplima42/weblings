@@ -1,0 +1,7 @@
+O ::before cria algo antes do texto do elemento, e o ::after, depois. A frase usa duas vezes o mesmo.
+~
+O que aparece ali é a propriedade content. Sem ela, nada é criado.
+~
+No li, a cor pintou o texto inteiro, e o content foi ignorado: ele só vale em ::before e ::after.
+~
+li::before { content: "★ "; color: #f0913a; }

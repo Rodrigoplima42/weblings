@@ -1,0 +1,7 @@
+O className é o texto inteiro do atributo class. Escrever nele troca tudo o que havia.
+~
+O classList mexe em uma class de cada vez: add, remove, toggle e contains.
+~
+O toggle põe se não tem e tira se tem. Ele devolve true quando pôs.
+~
+const ligado = aviso.classList.toggle("destaque"); e use ligado para escolher o texto do botão.

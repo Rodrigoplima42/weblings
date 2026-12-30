@@ -1,0 +1,7 @@
+Uma borda precisa de três coisas: o tamanho, o tipo e a cor. Qual falta na foto?
+~
+Sem o tipo, como solid ou dashed, não há borda.
+~
+Um círculo é um quadrado com os cantos arredondados pela metade: 50%.
+~
+A sombra é box-shadow: para o lado, para baixo, o quanto espalha e a cor. E border-bottom é só a borda de baixo.

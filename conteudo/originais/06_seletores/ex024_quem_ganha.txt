@@ -1,0 +1,35 @@
+Duas regras, um botão
+
+O botão "Comprar" devia ser verde, e a regra dele está lá. Mas outra regra manda mais.
+
+- "Comprar" é verde, e "Ver mais" continua cinza.
+- Não use o !important, nem mexa no HTML.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="ofertas" id="ofertas">
+    <h2>Rede de algodão</h2>
+    <button class="botao">Ver mais</button>
+    <button class="botao comprar">Comprar</button>
+  </div>
+</body>
+</html>
+=== estilo.css ===
+#ofertas button {
+  padding: 8px 16px;
+  border: 0;
+  background: #dfe4ea;
+}
+
+.comprar {
+  background: #1f8f63;
+  color: white;
+}

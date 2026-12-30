@@ -1,0 +1,5 @@
+Pense no sumário de um livro: o nome do livro, os capítulos e, dentro de cada um, as partes dele.
+~
+O número é o nível, e não o tamanho. O título da página é o h1, e o que está logo abaixo dele é o h2.
+~
+"Bolos" e "Sopas" são h2. As três receitas são h3.

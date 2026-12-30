@@ -1,0 +1,17 @@
+O atributo e a propriedade
+Em um campo, o que está escrito no HTML é o valor do começo. O valor de agora está na propriedade:
+
+  <input value="Ana">
+
+  campo.getAttribute("value")    "Ana", sempre
+  campo.value                    o que está escrito agora
+
+Com o checked é igual. O setAttribute muda o começo, e, depois que a pessoa mexe na caixa, ela deixa de olhar para ele. Para mudar o estado, use sempre a propriedade:
+
+  caixa.checked = true;
+
+O indeterminate é o traço no lugar do ✓. Ele só existe como propriedade, e é só aparência: a caixa continua marcada ou não.
+
+Mudar o checked pelo script não dispara o evento change. Se outra parte da página depende dele, chame-a você.
+
+Onde se erra: testar só uma vez. Com o setAttribute, o primeiro clique funciona, e o problema aparece depois que alguém mexe nas caixas.

@@ -1,0 +1,7 @@
+Em um flex, cada item pode crescer com a sobra ou encolher quando falta. Quem deve crescer aqui?
+~
+flex: 1 quer dizer "fique com a sobra". Ele está no item errado.
+~
+Para um item não encolher, flex-shrink: 0.
+~
+Na lupa, flex-shrink: 0. No input, flex: 1 e min-width: 0, para poder ficar estreito. No button, tire o flex e use white-space: nowrap, para o texto não quebrar.

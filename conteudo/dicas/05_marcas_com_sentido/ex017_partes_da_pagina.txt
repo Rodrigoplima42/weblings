@@ -1,0 +1,5 @@
+Comece pela div de fora: ela junta o título e o menu, e fica no alto. Que nome ela tem na lista do enunciado?
+~
+Ao trocar a marca que abre, troque também a que fecha, lá embaixo.
+~
+A ordem, de cima para baixo: header, com um nav dentro; main, com dois article dentro; footer.

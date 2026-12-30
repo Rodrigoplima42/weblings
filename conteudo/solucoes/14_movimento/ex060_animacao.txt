@@ -1,0 +1,32 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porto</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Passeio de barco</h1>
+  <div class="barco">⛵</div>
+</body>
+</html>
+=== estilo.css ===
+@keyframes balanco {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.barco {
+  width: 60px;
+  font-size: 48px;
+  animation: balanco 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barco {
+    animation: none;
+  }
+}

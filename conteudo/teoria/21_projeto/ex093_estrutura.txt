@@ -1,0 +1,19 @@
+Começar uma página do zero
+Antes de escrever marcas, responda no papel: o que é o alto, o que é o assunto, o que se repete, o que é o pé.
+
+  <header>...</header>
+  <main>
+    <section>
+      <h2>Receitas</h2>
+      <ul>...</ul>
+    </section>
+  </main>
+  <footer>...</footer>
+
+O que se repete quase sempre é uma lista. Um ul diz ao leitor de tela quantos itens há, e o script vai saber onde pôr os próximos.
+
+Dê id ao que vai ser destino de um link ou alvo do script, e class ao que vai ter estilo.
+
+Deixe o visual para depois. Uma página bem montada se lê bem mesmo sem nenhum CSS, e esse é um bom teste.
+
+Onde se erra: começar pelas cores e ir enfiando divs até ficar parecido. Mudar a estrutura depois é o que mais dá trabalho.

@@ -1,0 +1,33 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Não encontrada</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="vazio">
+    <strong>404</strong>
+    <p>Esta página saiu para passear.</p>
+    <a href="#inicio">Voltar ao começo</a>
+  </main>
+</body>
+</html>
+=== estilo.css ===
+body {
+  margin: 0;
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+p {
+  margin: 8px;
+}

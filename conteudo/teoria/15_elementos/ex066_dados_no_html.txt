@@ -1,0 +1,21 @@
+Atributos e dados
+Quando o HTML precisa levar um dado para o script, use um atributo que comece com data-:
+
+  <button data-cor="azul" data-numero-do-pedido="31">Ver</button>
+
+No script, eles estão no dataset:
+
+  botao.dataset.cor              "azul"
+  botao.dataset.numeroDoPedido   "31"
+
+O valor é sempre um texto. Para um número, converta.
+
+Os outros atributos quase sempre têm uma propriedade com o mesmo nome: link.href, foto.alt, campo.value. O getAttribute e o setAttribute leem e escrevem qualquer um, como está no HTML.
+
+Alguns atributos são de liga e desliga: disabled, checked, hidden, required. Basta existirem para valer:
+
+  <button disabled="false">      está desligado!
+
+Nas propriedades, funciona como se espera: botao.disabled = false.
+
+Onde se erra: guardar ali algo que a pessoa não pode ver ou mudar. Qualquer um abre as ferramentas do navegador e troca o data-preco. Quem cobra precisa conferir o preço por conta própria.

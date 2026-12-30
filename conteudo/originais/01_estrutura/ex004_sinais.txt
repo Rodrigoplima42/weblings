@@ -1,0 +1,22 @@
+O texto que desapareceu
+
+Esta página ensina HTML, mas uma palavra sumiu da primeira frase, e a segunda ficou toda em negrito.
+
+- A primeira frase deve mostrar: Use a marca <strong> para o que é importante.
+- A segunda deve mostrar: O sinal &lt; vira < na página.
+- Só a palavra "importante" fica em negrito.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula de HTML</title>
+</head>
+<body>
+  <h1>Aula de HTML</h1>
+  <p id="primeira">Use a marca <strong> para o que é importante.</p>
+  <p id="segunda">O sinal &lt; vira < na página.</p>
+</body>
+</html>

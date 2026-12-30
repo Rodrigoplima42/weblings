@@ -1,0 +1,15 @@
+Padding e margin
+O padding afasta o conteúdo da borda, e tem a cor de fundo do elemento. A margin afasta o elemento dos vizinhos, e é transparente.
+
+Os dois aceitam de um a quatro valores:
+
+  padding: 10px;                 os quatro lados
+  padding: 10px 20px;            em cima e embaixo, lados
+  padding: 10px 20px 30px;       em cima, lados, embaixo
+  padding: 10px 20px 30px 40px;  em cima, direita, embaixo, esquerda
+
+Ou um lado só: padding-left, margin-bottom.
+
+As margens de cima e de baixo de dois vizinhos não se somam: vale a maior. Se um tem margin-bottom: 30px e o seguinte margin-top: 20px, o espaço entre eles é 30px. Dentro de flex e de grid, elas se somam.
+
+Onde se erra: pôr margin em todos e estranhar o espaço que sobra no primeiro ou no último. O seletor A + B resolve, e, em flex e grid, o gap, que é só entre os itens.

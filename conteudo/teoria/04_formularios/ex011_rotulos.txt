@@ -1,0 +1,15 @@
+Rótulos e campos
+O label é o nome de um campo. O for dele aponta para o id do campo:
+
+  <label for="cidade">Cidade</label>
+  <input id="cidade" name="cidade">
+
+Também funciona pôr o campo dentro do label, e aí não é preciso o for:
+
+  <label>Cidade <input name="cidade"></label>
+
+Com o rótulo ligado, clicar nele leva ao campo, e o leitor de tela diz o nome do campo quando a pessoa chega nele.
+
+O id liga o rótulo, e o name é o nome com que o valor é enviado. São coisas diferentes, embora costumem ser iguais.
+
+Onde se erra: usar só o placeholder como nome do campo. Ele some assim que a pessoa começa a escrever.

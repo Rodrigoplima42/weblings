@@ -1,0 +1,5 @@
+O display: flex arruma os filhos do elemento que o recebe. Quem está recebendo?
+~
+Quem precisa ficar lado a lado são os cartões. O pai deles é a div com a class cartoes.
+~
+Troque o seletor da primeira regra: .cartoes, no plural.

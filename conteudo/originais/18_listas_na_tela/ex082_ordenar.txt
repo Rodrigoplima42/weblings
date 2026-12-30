@@ -1,0 +1,50 @@
+Do mais barato ao mais caro
+
+A tabela devia ser ordenada pelo preço ou pelo nome, e voltar à ordem de chegada. O preço sai em uma ordem estranha, e "Chegada" não volta ao que era.
+
+- "Preço": do menor para o maior.
+- "Nome": em ordem alfabética do português, com "Água" antes de "Banana".
+- "Chegada": a ordem original.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button data-ordem="chegada">Chegada</button>
+  <button data-ordem="preco">Preço</button>
+  <button data-ordem="nome">Nome</button>
+  <ol id="produtos"></ol>
+</body>
+</html>
+=== script.js ===
+const produtos = [
+  { nome: "Uva", preco: 9 },
+  { nome: "Banana", preco: 6 },
+  { nome: "Água", preco: 10 },
+  { nome: "Jaca", preco: 25 },
+];
+
+const ordens = {
+  chegada: (lista) => lista,
+  preco: (lista) => lista.sort((a, b) => (String(a.preco) > String(b.preco) ? 1 : -1)),
+  nome: (lista) => lista.sort((a, b) => (a.nome > b.nome ? 1 : -1)),
+};
+
+function desenhar(ordem) {
+  document.querySelector("#produtos").replaceChildren(
+    ...ordens[ordem](produtos).map(({ nome, preco }) => {
+      const linha = document.createElement("li");
+      linha.textContent = `${nome}: R$ ${preco}`;
+      return linha;
+    }),
+  );
+}
+
+for (const botao of document.querySelectorAll("button")) botao.addEventListener("click", () => desenhar(botao.dataset.ordem));
+desenhar("chegada");

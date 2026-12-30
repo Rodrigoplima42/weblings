@@ -1,0 +1,46 @@
+A capa que enche a tela
+
+A capa devia ocupar a altura inteira da tela, qualquer que seja ela, e a barra, a metade da largura da capa. Hoje a capa tem só a altura do texto.
+
+- A capa tem pelo menos a altura da tela. Se o texto for maior, ela cresce.
+- A barra tem metade da largura da capa.
+- Em volta da capa não há nenhum espaço branco.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capa</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <section class="capa">
+    <h1>Festival de Inverno</h1>
+    <div class="barra"></div>
+    <p>De 10 a 20 de julho.</p>
+  </section>
+</body>
+</html>
+=== estilo.css ===
+* {
+  box-sizing: border-box;
+}
+
+.capa {
+  height: 100%;
+  padding: 40px;
+  background: #223f78;
+  color: white;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.barra {
+  width: 50px;
+  height: 6px;
+  background: #f0913a;
+}

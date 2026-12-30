@@ -1,0 +1,39 @@
+O alto da página
+
+No alto do site, o nome fica à esquerda e o menu, à direita, com o meio dos dois na mesma altura. Hoje está tudo encostado à esquerda e desalinhado.
+
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ateliê</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <strong class="nome">Ateliê Nanquim</strong>
+    <nav>
+      <a href="#obras">Obras</a>
+      <a href="#aulas">Aulas</a>
+    </nav>
+  </header>
+</body>
+</html>
+=== estilo.css ===
+.topo {
+  display: flex;
+  align-items: space-between;
+  justify-content: center;
+  padding: 16px 24px;
+  background: #ffdda6;
+}
+
+.nome {
+  font-size: 40px;
+}
+
+nav a {
+  margin-left: 16px;
+}

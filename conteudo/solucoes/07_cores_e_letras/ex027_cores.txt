@@ -1,0 +1,40 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pousada</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="foto">
+    <p class="faixa">Pousada do Vale</p>
+  </div>
+  <p class="texto">Quartos com vista para a serra e café da manhã feito na hora.</p>
+  <button>Reservar</button>
+</body>
+</html>
+=== estilo.css ===
+.foto {
+  padding-top: 80px;
+  background: linear-gradient(#7fb7d9, #3d7a4e);
+}
+
+.faixa {
+  margin: 0;
+  padding: 12px;
+  background: rgb(0 0 0 / 0.5);
+  color: white;
+}
+
+.texto {
+  color: #4a5561;
+}
+
+button {
+  padding: 8px 16px;
+  border: 0;
+  background: #17624a;
+  color: white;
+}

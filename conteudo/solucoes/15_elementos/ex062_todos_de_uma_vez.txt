@@ -1,0 +1,26 @@
+=== index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feira</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <ul>
+    <li>Banana <span class="preco">6</span></li>
+    <li>Manga <span class="preco">9</span></li>
+    <li>Caju <span class="preco">12</span></li>
+  </ul>
+  <p id="quantos"></p>
+</body>
+</html>
+=== script.js ===
+const precos = document.querySelectorAll(".preco");
+
+for (const preco of precos) {
+  preco.textContent = `R$ ${preco.textContent}`;
+}
+
+document.querySelector("#quantos").textContent = `${precos.length} produtos`;

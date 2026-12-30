@@ -1,0 +1,16 @@
+Listas de opções e textos longos
+O select mostra uma lista de opções:
+
+  <select name="tamanho" required>
+    <option value="">Escolha um tamanho</option>
+    <option value="p">Pequeno</option>
+    <option value="g">Grande</option>
+  </select>
+
+O value é o que o formulário envia. Sem ele, vai o texto da opção. Uma opção com value="" conta como "nada escolhido", e o required a recusa.
+
+O textarea é um campo de várias linhas. O que ele traz preenchido fica entre as marcas, e não em um value:
+
+  <textarea name="bilhete" rows="3">Oi, Ana!</textarea>
+
+Onde se erra: deixar a primeira opção de verdade como a que vem escolhida. Quem passa batido manda uma resposta que não deu. E quebrar a linha entre <textarea> e </textarea>: esses espaços aparecem dentro do campo.
