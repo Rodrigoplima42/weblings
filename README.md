@@ -33,6 +33,8 @@ São 100 exercícios, do primeiro título a uma página inteira, construída nos
 
 Precisa do Python 3.12 ou mais novo e de um navegador: o Chrome, o Chromium ou o Firefox.
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-web.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
